@@ -19,7 +19,7 @@ estado: borrador
   - El orden por `creationDate` existe en el backend pero la pantalla no lo ofrece (solo Descripción y Fecha).
   - Desde el listado de cuentas, el nombre de la cuenta abre `/dashboard/journal?accountId=...` (CU-001-001). Desde la búsqueda global, "Ver los N resultados" abre `/dashboard/journal?q=...` (CU-002-005).
   - El chatbot también consulta movimientos (`ReadAiToolAdapter.getLatestJournalEntries`, `getJournalEntriesBetweenDates`, `searchJournalEntries`): eso queda en CU-003-002.
-- Pendiente: captura de la pantalla (cu-002-003-pantalla.png).
+- Capturas de la aplicación en producción (`release/0.0.6`) con datos ficticios, tomadas el 15/12/2026; están en `imagenes/prototipo/` (ver 10.5.4).
 
 ## Respuesta
 
@@ -134,7 +134,9 @@ estado: borrador
 
 **Prototipo de la interfaz de usuario**
 
-*Captura pendiente.*
+![CU-002-003 · Listado de movimientos](../../imagenes/prototipo/cu-002-003-pantalla.png)
+
+![CU-002-003 · Filtros del listado de movimientos](../../imagenes/prototipo/cu-002-003-filtros.png)
 
 | Campo | Tipo | Obligatorio | Validación |
 | --- | --- | --- | --- |

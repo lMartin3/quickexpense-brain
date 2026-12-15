@@ -20,7 +20,7 @@ estado: borrador
   - Proveedor: `CurrencyApiClient` (`quickexpense.currency-api.url` y `token`); `CurrencyApiExchangeRateProvider` solo usa el historial del último mes (`/last-month`); caché de 10 min para cotizaciones y 1 h para inflación. Si el API no responde o no está configurada, los proveedores devuelven "sin datos", así que el usuario ve el mismo error que cuando falta el dato.
   - Los mensajes de error del backend se muestran tal cual en la página (texto en inglés, por ejemplo "No inflation data available for 2026-12"). Duda: ¿se traducen antes de la entrega?
 - El asistente por chat ofrece las dos consultas (`calculateArsInflation` y `getArsUsdExchangeRate` en `ReadAiToolAdapter`): se documentan en CU-003-002. El reporte de gastos (CU-007-002) usa la misma fuente de inflación.
-- Pendiente: captura de la pantalla (cu-006-001-pantalla.png).
+- Capturas de la aplicación en producción (`release/0.0.6`) con datos ficticios, tomadas el 15/12/2026; están en `imagenes/prototipo/` (ver 10.5.4).
 
 ## Respuesta
 
@@ -121,7 +121,11 @@ estado: borrador
 
 **Prototipo de la interfaz de usuario**
 
-*Captura pendiente.*
+![CU-006-001 · Calculadora de inflación](../../imagenes/prototipo/cu-006-001-pantalla.png)
+
+![CU-006-001 · Calculadora de inflación sin datos para el mes elegido](../../imagenes/prototipo/cu-006-001-error.png)
+
+![CU-006-001 · Tipo de cambio del dólar](../../imagenes/prototipo/cu-006-001-tipo-cambio.png)
 
 Calculadora de inflación:
 

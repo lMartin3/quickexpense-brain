@@ -22,7 +22,7 @@ estado: borrador
   - Cuentas ofrecidas: `isVisibleAccount` (sin cuentas de sistema ni de patrimonio), salvo las que ya están en el asiento.
 - Relación corregida con autorización del autor: CU-005-004 extiende los pasos de guardado de movimientos compatibles de CU-002-001, CU-002-002 y CU-002-004; el suscriptor real es `MatchRecurringExpenseOnJournalEntrySaved`.
 - Duda para el autor: el formulario no limita la cantidad de líneas ni el largo de la descripción; el backend tampoco tiene un máximo de descripción en el dominio.
-- Pendiente: captura de la pantalla (cu-002-001-pantalla.png).
+- Capturas de la aplicación en producción (`release/0.0.6`) con datos ficticios, tomadas el 15/12/2026; están en `imagenes/prototipo/` (ver 10.5.4).
 
 ## Respuesta
 
@@ -151,7 +151,9 @@ estado: borrador
 
 **Prototipo de la interfaz de usuario**
 
-*Captura pendiente.*
+![CU-002-001 · Movimiento nuevo con tres líneas](../../imagenes/prototipo/cu-002-001-pantalla.png)
+
+![CU-002-001 · Error por un movimiento que no balancea](../../imagenes/prototipo/cu-002-001-error.png)
 
 | Campo | Tipo | Obligatorio | Validación |
 | --- | --- | --- | --- |

@@ -20,7 +20,7 @@ estado: borrador
   - Frontend: `/dashboard/settings` ("Configuración", `src/app/dashboard/settings/EditSettings.tsx`). La página tiene tres bloques: conexión con Telegram (`TelegramConnection.tsx`, CU-003-003), preferencias de notificación (`NotificationSettings.tsx`, CU-008-002) y el formulario de este CU (espacio predeterminado del bot, interruptor del asistente, idioma; botones "Guardar" y "Restablecer"). `useSaveUserSettings` siempre manda los tres campos (lee los actuales antes de guardar).
   - El idioma también se cambia desde el menú del usuario de la barra lateral (`nav-user.tsx`), que guarda al instante; si falla, muestra "No se pudo guardar tu preferencia de idioma". En las páginas sin sesión, `LanguageToggle` solo cambia la cookie del navegador y no guarda nada en el servidor.
   - Idiomas ofrecidos: "Predeterminado del navegador" (guarda `null`), English y Español (`src/i18n/config.ts`). Un código guardado que el frontend no soporta se muestra igual para no borrarlo.
-- Pendiente: captura de la pantalla (cu-004-007-pantalla.png).
+- Capturas de la aplicación en producción (`release/0.0.6`) con datos ficticios, tomadas el 15/12/2026; están en `imagenes/prototipo/` (ver 10.5.4).
 
 ## Respuesta
 
@@ -117,7 +117,7 @@ estado: borrador
 
 **Prototipo de la interfaz de usuario**
 
-*Captura pendiente.*
+![CU-004-007 · Preferencias del usuario](../../imagenes/prototipo/cu-004-007-pantalla.png)
 
 | Campo | Tipo | Obligatorio | Validación |
 | --- | --- | --- | --- |

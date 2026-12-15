@@ -43,7 +43,7 @@ estado: borrador
   - El frontend no deja elegir fechas posteriores a hoy en el rango personalizado, pero el backend sí las acepta. "Este mes" incluye los días que faltan del mes y se compara con el mes anterior completo.
   - La comparación de "Este año" (1 de enero a hoy contra el mismo tramo del año anterior) usa la inflación interanual.
   - El código no nombra la fuente de la inflación (la obtiene de la API de indicadores). En la descripción dice "inflación publicada"; si se quiere nombrar al INDEC, confirmarlo y citarlo.
-- Pendiente: captura de la pantalla (cu-007-002-pantalla.png).
+- Capturas de la aplicación en producción (`release/0.0.6`) con datos ficticios, tomadas el 15/12/2026; están en `imagenes/prototipo/` (ver 10.5.4).
 
 ## Respuesta
 
@@ -180,7 +180,9 @@ estado: borrador
 
 **Prototipo de la interfaz de usuario**
 
-*Captura pendiente.*
+![CU-007-002 · Reporte de gastos comparado con la inflación](../../imagenes/prototipo/cu-007-002-pantalla.png)
+
+![CU-007-002 · Gráficos del reporte de gastos](../../imagenes/prototipo/cu-007-002-graficos.png)
 
 | Campo | Tipo | Obligatorio | Validación |
 | --- | --- | --- | --- |

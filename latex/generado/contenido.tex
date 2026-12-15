@@ -4571,8 +4571,8 @@ Casos de uso & CU-001-001 \\
 \item
   \textbf{CA-01.1.} Dado un usuario con rol Miembro, cuando crea una
   cuenta de activo en ARS con un saldo inicial de \$10.000, entonces la
-  cuenta aparece en el listado con ese saldo y el saldo inicial queda
-  registrado como un movimiento.
+  cuenta aparece en el listado, su saldo es de \$10.000 y el saldo
+  inicial queda registrado como un movimiento.
 \item
   \textbf{CA-01.2.} Dada una cuenta existente, cuando el usuario la
   modifica, entonces puede cambiar su nombre, descripción y categoría,
@@ -4586,6 +4586,11 @@ Casos de uso & CU-001-001 \\
   \textbf{CA-01.4.} Dado un usuario con rol Solo lectura, cuando abre
   las cuentas, entonces las ve, pero no puede crearlas, modificarlas ni
   eliminarlas.
+\item
+  \textbf{CA-01.5.} Dadas cuentas con distintas categorías y una sin
+  categoría, cuando el usuario abre el listado de cuentas, entonces las
+  ve agrupadas por categoría, y la que no tiene categoría, en el grupo
+  ``Sin categoría'' al final.
 \end{itemize}
 
 \subparagraph*{RF-02 Organizar cuentas y movimientos en
@@ -7032,14 +7037,28 @@ Uso}
 \textbf{Historial de revisión de la especificación}
 
 {\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}llll@{}}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2432}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2432}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2432}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2432}}@{}}
 \toprule\noalign{}
-Versión & Responsable & Descripción de la Revisión & Fecha \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Versión
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Responsable
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Descripción de la Revisión
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fecha
+\end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
 1.0 & Martín Luraschi & Versión inicial & 14/12/2026 \\
+1.1 & Martín Luraschi & Listado agrupado por categoría, a partir de la
+revisión con usuarios (10.5.5) & 15/12/2026 \\
 \end{longtable}
 }
 
@@ -7124,9 +7143,11 @@ Acción
 \bottomrule\noalign{}
 \endlastfoot
 1 & Usuario & Selecciona ``Cuentas'' en el menú. \\
-2 & Sistema & Muestra las cuentas del espacio de trabajo ordenadas por
-nombre, con pestañas por tipo (Todas, Activo, Pasivo, Ingreso, Gasto) y
-la cantidad de cuentas de cada una. \\
+2 & Sistema & Muestra las cuentas del espacio de trabajo agrupadas por
+categoría, en grupos que se pueden contraer, ordenados por el nombre de
+la categoría y con las cuentas sin categoría al final, en el grupo ``Sin
+categoría''; arriba, pestañas por tipo (Todas, Activo, Pasivo, Ingreso,
+Gasto) con la cantidad de cuentas de cada una. \\
 3 & Usuario & Selecciona ``Nueva cuenta''. \\
 4 & Sistema & Muestra el formulario de alta, con el tipo de cuenta de la
 pestaña activa ya seleccionado. \\
@@ -7441,7 +7462,23 @@ formulario y conserva los datos cargados. \\
 
 \textbf{Prototipo de la interfaz de usuario}
 
-\emph{Captura pendiente.}
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-001-001 · Listado de cuentas agrupadas por categoría}]{cu-001-001-pantalla.png}}
+\caption{CU-001-001 · Listado de cuentas agrupadas por categoría}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-001-001 · Errores de validación al crear una cuenta}]{cu-001-001-error.png}}
+\caption{CU-001-001 · Errores de validación al crear una cuenta}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-001-001 · Formulario de una cuenta nueva}]{cu-001-001-formulario.png}}
+\caption{CU-001-001 · Formulario de una cuenta nueva}
+\end{figure}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -7883,7 +7920,17 @@ formulario y conserva los datos cargados. \\
 
 \textbf{Prototipo de la interfaz de usuario}
 
-\emph{Captura pendiente.}
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-001-002 · Listado de categorías de cuentas}]{cu-001-002-pantalla.png}}
+\caption{CU-001-002 · Listado de categorías de cuentas}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-001-002 · Formulario de una categoría de cuentas}]{cu-001-002-formulario.png}}
+\caption{CU-001-002 · Formulario de una categoría de cuentas}
+\end{figure}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -8339,7 +8386,17 @@ formulario y conserva los datos cargados. \\
 
 \textbf{Prototipo de la interfaz de usuario}
 
-\emph{Captura pendiente.}
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-001-003 · Listado de categorías de movimientos}]{cu-001-003-pantalla.png}}
+\caption{CU-001-003 · Listado de categorías de movimientos}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-001-003 · Edición de una categoría de movimientos}]{cu-001-003-formulario.png}}
+\caption{CU-001-003 · Edición de una categoría de movimientos}
+\end{figure}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -8784,7 +8841,17 @@ se encontró. \\
 
 \textbf{Prototipo de la interfaz de usuario}
 
-\emph{Captura pendiente.}
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-002-001 · Movimiento nuevo con tres líneas}]{cu-002-001-pantalla.png}}
+\caption{CU-002-001 · Movimiento nuevo con tres líneas}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-002-001 · Error por un movimiento que no balancea}]{cu-002-001-error.png}}
+\caption{CU-002-001 · Error por un movimiento que no balancea}
+\end{figure}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -9172,7 +9239,11 @@ encontró y conserva los datos cargados. \\
 
 \textbf{Prototipo de la interfaz de usuario}
 
-\emph{Captura pendiente.}
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-002-002 · Carga rápida de un gasto}]{cu-002-002-pantalla.png}}
+\caption{CU-002-002 · Carga rápida de un gasto}
+\end{figure}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -9570,7 +9641,17 @@ Acción
 
 \textbf{Prototipo de la interfaz de usuario}
 
-\emph{Captura pendiente.}
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-002-003 · Listado de movimientos}]{cu-002-003-pantalla.png}}
+\caption{CU-002-003 · Listado de movimientos}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-002-003 · Filtros del listado de movimientos}]{cu-002-003-filtros.png}}
+\caption{CU-002-003 · Filtros del listado de movimientos}
+\end{figure}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -10025,7 +10106,17 @@ pendiente y la confirma (CU-005-004). \\
 
 \textbf{Prototipo de la interfaz de usuario}
 
-\emph{Captura pendiente.}
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-002-004 · Edición de un movimiento}]{cu-002-004-pantalla.png}}
+\caption{CU-002-004 · Edición de un movimiento}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-002-004 · Confirmación para eliminar un movimiento}]{cu-002-004-eliminar.png}}
+\caption{CU-002-004 · Confirmación para eliminar un movimiento}
+\end{figure}
 
 La modificación usa el mismo formulario que el registro de un movimiento
 (ver CU-002-001), cargado con los datos actuales y con el título
@@ -10328,7 +10419,11 @@ filtrado por el texto buscado. \\
 
 \textbf{Prototipo de la interfaz de usuario}
 
-\emph{Captura pendiente.}
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-002-005 · Búsqueda en el espacio de trabajo}]{cu-002-005-pantalla.png}}
+\caption{CU-002-005 · Búsqueda en el espacio de trabajo}
+\end{figure}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -11188,7 +11283,12 @@ respuesta. \\
 
 \textbf{Prototipo de la interfaz de usuario}
 
-\emph{Captura pendiente.}
+\begin{figure}
+\centering
+\includegraphics[width=\linewidth,height=11cm,keepaspectratio,alt={CU-003-001 · Registro de un gasto en Telegram, con confirmación previa}]{cu-003-001-pantalla.jpg}
+\caption{CU-003-001 · Registro de un gasto en Telegram, con confirmación
+previa}
+\end{figure}
 
 Ejemplo ilustrativo de conversación en Telegram:
 
@@ -11658,7 +11758,12 @@ caminos 10.a y 10.b de CU-003-001. \\
 
 \textbf{Prototipo de la interfaz de usuario}
 
-\emph{Captura pendiente.}
+\begin{figure}
+\centering
+\includegraphics[width=\linewidth,height=11cm,keepaspectratio,alt={CU-003-002 · Consulta de un saldo por texto y de las cuentas por nota de voz en Telegram}]{cu-003-002-pantalla.jpg}
+\caption{CU-003-002 · Consulta de un saldo por texto y de las cuentas
+por nota de voz en Telegram}
+\end{figure}
 
 Ejemplo ilustrativo de conversación en Telegram:
 
@@ -12221,7 +12326,17 @@ dónde guardar lo que le envía. \\
 
 \textbf{Prototipo de la interfaz de usuario}
 
-\emph{Captura pendiente.}
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-003-003 · Sección de Telegram sin cuenta vinculada}]{cu-003-003-pantalla.png}}
+\caption{CU-003-003 · Sección de Telegram sin cuenta vinculada}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-003-003 · Enlace de vinculación generado}]{cu-003-003-enlace.png}}
+\caption{CU-003-003 · Enlace de vinculación generado}
+\end{figure}
 
 La tarjeta Telegram de la página de Configuración no tiene campos para
 completar: según el estado, muestra el botón ``Conectar Telegram'', los
@@ -12465,7 +12580,17 @@ uso. \\
 
 \textbf{Prototipo de la interfaz de usuario}
 
-\emph{Captura pendiente.}
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-004-001 · Página de inicio de la aplicación}]{cu-004-001-pantalla.png}}
+\caption{CU-004-001 · Página de inicio de la aplicación}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-004-001 · Inicio de sesión en el servidor de identidad}]{cu-004-001-keycloak.png}}
+\caption{CU-004-001 · Inicio de sesión en el servidor de identidad}
+\end{figure}
 
 La página de inicio no tiene formulario propio: muestra el título
 ``Panel de QuickExpense'', el botón ``Iniciar sesión con Keycloak'' y
@@ -12834,7 +12959,17 @@ el error en el formulario. \\
 
 \textbf{Prototipo de la interfaz de usuario}
 
-\emph{Captura pendiente.}
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-004-002 · Configuración del espacio de trabajo}]{cu-004-002-pantalla.png}}
+\caption{CU-004-002 · Configuración del espacio de trabajo}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-004-002 · Creación de un espacio de trabajo}]{cu-004-002-crear.png}}
+\caption{CU-004-002 · Creación de un espacio de trabajo}
+\end{figure}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -13104,7 +13239,11 @@ los datos. \\
 
 \textbf{Prototipo de la interfaz de usuario}
 
-\emph{Captura pendiente.}
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-004-003 · Selector de espacio de trabajo}]{cu-004-003-pantalla.png}}
+\caption{CU-004-003 · Selector de espacio de trabajo}
+\end{figure}
 
 El caso de uso no tiene formulario: el selector de la barra lateral
 muestra el espacio activo (nombre, color y descripción) y, al abrirse,
@@ -13598,7 +13737,17 @@ medio (3.c). \\
 
 \textbf{Prototipo de la interfaz de usuario}
 
-\emph{Captura pendiente.}
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-004-004 · Invitación de un miembro por correo electrónico}]{cu-004-004-pantalla.png}}
+\caption{CU-004-004 · Invitación de un miembro por correo electrónico}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-004-004 · Invitación pendiente en la gestión de miembros}]{cu-004-004-pendiente.png}}
+\caption{CU-004-004 · Invitación pendiente en la gestión de miembros}
+\end{figure}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -14083,7 +14232,12 @@ invitación y no notifica a quien la envió. \\
 
 \textbf{Prototipo de la interfaz de usuario}
 
-\emph{Captura pendiente.}
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-004-005 · Miembro incorporado después de aceptar la invitación}]{cu-004-005-pantalla.png}}
+\caption{CU-004-005 · Miembro incorporado después de aceptar la
+invitación}
+\end{figure}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -14476,7 +14630,23 @@ mal'' con el motivo. \\
 
 \textbf{Prototipo de la interfaz de usuario}
 
-\emph{Captura pendiente.}
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-004-006 · Gestión de miembros}]{cu-004-006-pantalla.png}}
+\caption{CU-004-006 · Gestión de miembros}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-004-006 · Cambio del rol de un miembro}]{cu-004-006-rol.png}}
+\caption{CU-004-006 · Cambio del rol de un miembro}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-004-006 · Cambio del rol de una invitación pendiente}]{cu-004-006-rol-invitacion.png}}
+\caption{CU-004-006 · Cambio del rol de una invitación pendiente}
+\end{figure}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -14817,7 +14987,11 @@ que ingresó el usuario. \\
 
 \textbf{Prototipo de la interfaz de usuario}
 
-\emph{Captura pendiente.}
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-004-007 · Preferencias del usuario}]{cu-004-007-pantalla.png}}
+\caption{CU-004-007 · Preferencias del usuario}
+\end{figure}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -15174,7 +15348,17 @@ el estado anterior, con la opción ``Ocultar JSON''. \\
 
 \textbf{Prototipo de la interfaz de usuario}
 
-\emph{Captura pendiente.}
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-004-008 · Registro de auditoría}]{cu-004-008-pantalla.png}}
+\caption{CU-004-008 · Registro de auditoría}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-004-008 · Detalle de una entrada del registro de auditoría}]{cu-004-008-detalle.png}}
+\caption{CU-004-008 · Detalle de una entrada del registro de auditoría}
+\end{figure}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -15740,7 +15924,17 @@ no pertenece al espacio. \\
 
 \textbf{Prototipo de la interfaz de usuario}
 
-\emph{Captura pendiente.}
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-005-001 · Listado de gastos recurrentes}]{cu-005-001-pantalla.png}}
+\caption{CU-005-001 · Listado de gastos recurrentes}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-005-001 · Formulario de un gasto recurrente}]{cu-005-001-formulario.png}}
+\caption{CU-005-001 · Formulario de un gasto recurrente}
+\end{figure}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -16245,7 +16439,23 @@ ocurrencia del gasto o que ya existe una ocurrencia para esa fecha. \\
 
 \textbf{Prototipo de la interfaz de usuario}
 
-\emph{Captura pendiente.}
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-005-002 · Gasto recurrente con una ocurrencia pendiente}]{cu-005-002-pantalla.png}}
+\caption{CU-005-002 · Gasto recurrente con una ocurrencia pendiente}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-005-002 · Confirmación del pago de una ocurrencia}]{cu-005-002-confirmar.png}}
+\caption{CU-005-002 · Confirmación del pago de una ocurrencia}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-005-002 · Ocurrencia omitida}]{cu-005-002-omitir.png}}
+\caption{CU-005-002 · Ocurrencia omitida}
+\end{figure}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -16610,7 +16820,11 @@ disponibles. \\
 
 \textbf{Prototipo de la interfaz de usuario}
 
-\emph{Captura pendiente.}
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-005-003 · Ocurrencia pendiente generada}]{cu-005-003-pantalla.png}}
+\caption{CU-005-003 · Ocurrencia pendiente generada}
+\end{figure}
 
 El proceso no tiene pantalla propia. Cada miembro recibe una
 notificación con el título ``Vence'' seguido del nombre del gasto y,
@@ -16964,7 +17178,12 @@ quedó guardado. \\
 
 \textbf{Prototipo de la interfaz de usuario}
 
-\emph{Captura pendiente.}
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-005-004 · Ocurrencia confirmada automáticamente por un movimiento}]{cu-005-004-pantalla.png}}
+\caption{CU-005-004 · Ocurrencia confirmada automáticamente por un
+movimiento}
+\end{figure}
 
 El caso de uso no tiene pantalla propia: el resultado se ve en la tabla
 ``Ocurrencias'' del detalle del gasto recurrente, donde la ocurrencia
@@ -17288,7 +17507,24 @@ datos de inflación y no hace el cálculo. \\
 
 \textbf{Prototipo de la interfaz de usuario}
 
-\emph{Captura pendiente.}
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-006-001 · Calculadora de inflación}]{cu-006-001-pantalla.png}}
+\caption{CU-006-001 · Calculadora de inflación}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-006-001 · Calculadora de inflación sin datos para el mes elegido}]{cu-006-001-error.png}}
+\caption{CU-006-001 · Calculadora de inflación sin datos para el mes
+elegido}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-006-001 · Tipo de cambio del dólar}]{cu-006-001-tipo-cambio.png}}
+\caption{CU-006-001 · Tipo de cambio del dólar}
+\end{figure}
 
 Calculadora de inflación:
 
@@ -17560,7 +17796,11 @@ saldos. \\
 
 \textbf{Prototipo de la interfaz de usuario}
 
-\emph{Captura pendiente.}
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-007-001 · Evolución de saldos}]{cu-007-001-pantalla.png}}
+\caption{CU-007-001 · Evolución de saldos}
+\end{figure}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -18056,7 +18296,17 @@ gastos. \\
 
 \textbf{Prototipo de la interfaz de usuario}
 
-\emph{Captura pendiente.}
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-007-002 · Reporte de gastos comparado con la inflación}]{cu-007-002-pantalla.png}}
+\caption{CU-007-002 · Reporte de gastos comparado con la inflación}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-007-002 · Gráficos del reporte de gastos}]{cu-007-002-graficos.png}}
+\caption{CU-007-002 · Gráficos del reporte de gastos}
+\end{figure}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -18596,7 +18846,19 @@ que la inflación, con el PDF actualizado por email y Telegram. \\
 
 \textbf{Prototipo de la interfaz de usuario}
 
-\emph{Captura pendiente.}
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-007-003 · Activación del reporte mensual en el espacio de trabajo}]{cu-007-003-pantalla.png}}
+\caption{CU-007-003 · Activación del reporte mensual en el espacio de
+trabajo}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-007-003 · Canales del reporte mensual en las preferencias de notificación}]{cu-007-003-notificacion.png}}
+\caption{CU-007-003 · Canales del reporte mensual en las preferencias de
+notificación}
+\end{figure}
 
 El proceso no tiene pantalla propia; los miembros reciben tres tipos de
 notificación (textos en español; ejemplo ilustrativo con el espacio
@@ -19077,7 +19339,29 @@ la invitación, donde el usuario la acepta o la rechaza (CU-004-005). \\
 
 \textbf{Prototipo de la interfaz de usuario}
 
-\emph{Captura pendiente.}
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-008-001 · Bandeja de notificaciones}]{cu-008-001-pantalla.png}}
+\caption{CU-008-001 · Bandeja de notificaciones}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-008-001 · Notificaciones recientes desde la campana}]{cu-008-001-campana.png}}
+\caption{CU-008-001 · Notificaciones recientes desde la campana}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-008-001 · Campana sin notificaciones}]{cu-008-001-campana-vacia.png}}
+\caption{CU-008-001 · Campana sin notificaciones}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-008-001 · Bandeja de notificaciones vacía}]{cu-008-001-vacio.png}}
+\caption{CU-008-001 · Bandeja de notificaciones vacía}
+\end{figure}
 
 La campana del encabezado despliega las ocho notificaciones más
 recientes con el botón ``Marcar todo como leído'' y el enlace ``Ver
@@ -19472,7 +19756,11 @@ conocido o sus datos no son válidos). \\
 
 \textbf{Prototipo de la interfaz de usuario}
 
-\emph{Captura pendiente.}
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-008-002 · Preferencias de notificación por canal}]{cu-008-002-pantalla.png}}
+\caption{CU-008-002 · Preferencias de notificación por canal}
+\end{figure}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -20279,7 +20567,29 @@ motivo y no aplica ningún cambio. \\
 
 \textbf{Prototipo de la interfaz de usuario}
 
-\emph{Captura pendiente.}
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-009-001 · Conciliación en borrador con el ajuste de saldo}]{cu-009-001-pantalla.png}}
+\caption{CU-009-001 · Conciliación en borrador con el ajuste de saldo}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-009-001 · Confirmación para aplicar la conciliación}]{cu-009-001-confirmacion.png}}
+\caption{CU-009-001 · Confirmación para aplicar la conciliación}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-009-001 · Conciliación nueva con el saldo real}]{cu-009-001-formulario.png}}
+\caption{CU-009-001 · Conciliación nueva con el saldo real}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-009-001 · Listado de conciliaciones}]{cu-009-001-lista.png}}
+\caption{CU-009-001 · Listado de conciliaciones}
+\end{figure}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -20874,7 +21184,29 @@ y no aplica ningún cambio. \\
 
 \textbf{Prototipo de la interfaz de usuario}
 
-\emph{Captura pendiente.}
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-009-002 · Resumen leído y saldos comparados}]{cu-009-002-pantalla.png}}
+\caption{CU-009-002 · Resumen leído y saldos comparados}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-009-002 · Conciliación con un resumen pegado como texto}]{cu-009-002-formulario.png}}
+\caption{CU-009-002 · Conciliación con un resumen pegado como texto}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-009-002 · Lectura del resumen en curso}]{cu-009-002-leyendo.png}}
+\caption{CU-009-002 · Lectura del resumen en curso}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-009-002 · Revisión de los cambios propuestos}]{cu-009-002-revision.png}}
+\caption{CU-009-002 · Revisión de los cambios propuestos}
+\end{figure}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -21370,7 +21702,12 @@ todos los miembros y vuelve a contar los días desde esa conciliación. \\
 
 \textbf{Prototipo de la interfaz de usuario}
 
-\emph{Captura pendiente.}
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CU-009-003 · Recordatorio de conciliación en la configuración de la cuenta}]{cu-009-003-pantalla.png}}
+\caption{CU-009-003 · Recordatorio de conciliación en la configuración
+de la cuenta}
+\end{figure}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -21502,6 +21839,239 @@ originales; la aplicación de los elementos aceptados produce los
 cambios. Cada cuenta puede tener un recordatorio de conciliación
 configurado.
 
+\subsubsection*{10.5.4 Prototipo de la interfaz de
+usuario}\label{prototipo-de-la-interfaz-de-usuario}
+\addcontentsline{toc}{subsubsection}{10.5.4 Prototipo de la interfaz de
+usuario}
+
+El prototipo de la interfaz es la propia aplicación web. Como el
+desarrollo es iterativo y la base funcional ya estaba en uso (ver 9.1),
+las pantallas se construyeron y se ajustaron junto con las
+especificaciones de los casos de uso, y funcionan como prototipo
+evolutivo: cada ficha (ver 10.5.2) incluye las capturas de sus pantallas
+y una tabla con los campos, su obligatoriedad y su validación, que es la
+especificación que el prototipo materializa. Las capturas se tomaron el
+15 de diciembre de 2026 en el entorno de producción, con una cuenta y
+datos ficticios: un espacio de trabajo ``Hogar'' con cuentas en pesos y
+en dólares, unos dos meses y medio de movimientos, gastos recurrentes y
+conciliaciones.
+
+\textbf{Navegación.} La aplicación se organiza alrededor de una barra
+lateral, que reúne las pantallas en cuatro grupos, y de una barra
+superior con la búsqueda (CU-002-005) y la campana de notificaciones
+(CU-008-001):
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{General:} Inicio, Notificaciones y Configuración.
+\item
+  \textbf{Espacio de trabajo:} Configuración del espacio, Gestión de
+  miembros y Registro de auditoría.
+\item
+  \textbf{Finanzas:} Saldos, Informes, Cuentas, Libro diario, Gastos
+  recurrentes y Conciliaciones.
+\item
+  \textbf{Herramientas:} Calculadora de inflación y Tipo de cambio del
+  dólar.
+\end{itemize}
+
+En la parte superior de la barra lateral está el selector del espacio de
+trabajo activo (CU-004-003); todas las pantallas del grupo Finanzas
+muestran los datos de ese espacio.
+
+\textbf{Pantallas, casos de uso y actores.} El actor de todas las
+pantallas es el Usuario. El actor Tiempo no usa pantallas: el resultado
+de sus casos de uso se ve en las notificaciones, en las ocurrencias de
+los gastos recurrentes y en la configuración que los habilita.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2440}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1550}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2220}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3770}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Pantalla
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Casos de uso
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Actores secundarios
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Estados representados
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Página de inicio e inicio de sesión & CU-004-001 & Keycloak &
+Presentación; formulario de acceso \\
+Selector y creación de espacios de trabajo & CU-004-002; CU-004-003 &
+Ninguno & Selector abierto; formulario de creación \\
+Configuración del espacio & CU-004-002; CU-007-003 & Ninguno &
+Formulario; activación del reporte mensual \\
+Gestión de miembros & CU-004-004; CU-004-005; CU-004-006 & Servidor de
+correo & Invitación; invitación pendiente; cambio de rol; miembro
+incorporado \\
+Registro de auditoría & CU-004-008 & Ninguno & Listado; detalle de una
+entrada \\
+Configuración del usuario & CU-003-003; CU-004-007; CU-008-002 &
+Telegram; Servicio de push del navegador & Preferencias; Telegram sin
+vincular y enlace generado; canales por tipo de notificación \\
+Notificaciones y campana & CU-008-001; CU-005-003 & Ninguno & Listado;
+sin notificaciones \\
+Cuentas & CU-001-001; CU-009-003 & Ninguno & Listado; formulario;
+errores de validación; recordatorio de conciliación \\
+Categorías de cuentas y de movimientos & CU-001-002; CU-001-003 &
+Ninguno & Listado; formulario \\
+Libro diario & CU-002-003; CU-002-004 & Ninguno & Listado; filtros;
+confirmación de eliminación \\
+Movimiento & CU-002-001; CU-002-004 & Ninguno & Alta con varias líneas;
+error de balance; edición \\
+Carga rápida & CU-002-002; CU-005-004 & Ninguno & Formulario \\
+Búsqueda & CU-002-005 & Ninguno & Resultados \\
+Gastos recurrentes & CU-005-001; CU-005-002; CU-005-003; CU-005-004 &
+Ninguno & Listado; formulario; ocurrencia pendiente; confirmación;
+omisión; confirmación automática \\
+Saldos & CU-007-001 & Ninguno & Saldos actuales y evolución \\
+Informes & CU-007-002 & API de indicadores & Reporte; gráficos \\
+Calculadora de inflación y tipo de cambio & CU-006-001 & API de
+indicadores & Resultado; mes sin datos; cotización \\
+Conciliaciones & CU-009-001; CU-009-002 & API de Anthropic & Listado;
+saldo real; resumen pegado; lectura del resumen; revisión de cambios;
+confirmación \\
+Conversación de Telegram & CU-003-001; CU-003-002; CU-009-001;
+CU-009-002 & Telegram; API de Anthropic; API de transcripción; API de
+indicadores & Registro con confirmación; consulta por texto y por nota
+de voz \\
+\end{longtable}
+}
+
+\textbf{Uso desde el celular.} La interfaz se adapta al ancho de la
+pantalla (RNF-11): en el celular, la barra lateral se oculta detrás de
+un botón y los listados se muestran como tarjetas. Este diseño surgió de
+la revisión con usuarios (ver más abajo): en las versiones anteriores,
+los listados se veían en el celular igual que en una computadora, como
+tablas que obligaban a desplazarse horizontalmente para leer cada fila.
+Por eso se reemplazaron por tarjetas, que muestran los mismos datos en
+el ancho de la pantalla, y la condición quedó como criterio de
+aceptación del requerimiento (CA-RNF-11.1).
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Carga rápida, libro diario y saldos en el celular}]{movil.png}}
+\caption{Carga rápida, libro diario y saldos en el celular}
+\end{figure}
+
+\textbf{Conversaciones con el asistente.} Las interacciones por Telegram
+no tienen pantallas propias de la aplicación: se ven en el chat con el
+bot. Las fichas de CU-003-001 y CU-003-002 incluyen una captura de una
+conversación real con la cuenta de prueba (el registro de un gasto con
+su confirmación, y una consulta por texto y otra por nota de voz), y
+todas las fichas del chatbot incluyen un ejemplo ilustrativo de la
+conversación.
+
+\textbf{Revisión con usuarios.} A principios de diciembre de 2026 se
+revisó el prototipo, en la versión 0.0.4, con tres testers de la etapa
+Alpha: María (23 años), Matías y Dolores (22 años), los tres
+estudiantes. La revisión se hizo en una sesión guiada, en la que cada
+participante usó la aplicación con la guía del autor, que observaba cómo
+la usaban. Las observaciones y las decisiones fueron:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3140}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1850}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3140}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1850}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Observación
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Origen
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Decisión
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Estado
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+En el celular, las tablas obligan a desplazarse horizontalmente: todo lo
+que en la computadora se muestra en tablas tiene que mostrarse de otra
+forma & Lo dijeron los participantes y el autor lo observó durante la
+sesión & En el celular, los listados se muestran como tarjetas y los
+gráficos del reporte se adaptan al ancho; se agregó como criterio de
+RNF-11 & Implementado (15/12/2026) \\
+Las cuentas no estaban organizadas por categoría & Comentario de los
+participantes & El listado de cuentas se agrupa por categoría, en grupos
+que se pueden contraer & Implementado (15/12/2026) \\
+El saldo debería mostrarse en la pantalla principal & Comentario de los
+participantes & Se registra como mejora para una versión posterior; el
+saldo se consulta en la pantalla Saldos & Pendiente \\
+\end{longtable}
+}
+
+Las capturas de este punto y de las fichas de casos de uso corresponden
+a la versión posterior a la revisión, que ya incorpora las dos primeras
+decisiones.
+
+\subsubsection*{10.5.5 Revisión de requerimientos (hito
+RRR)}\label{revisiuxf3n-de-requerimientos-hito-rrr}
+\addcontentsline{toc}{subsubsection}{10.5.5 Revisión de requerimientos
+(hito RRR)}
+
+La revisión de requerimientos se hizo a principios de diciembre de 2026,
+en la misma sesión guiada en la que se revisó el prototipo (ver 10.5.4).
+Participaron tres testers de la etapa Alpha, María (23 años), Matías y
+Dolores (22 años), los tres estudiantes, que representan al segmento
+principal del producto (ver 4.2), y el autor.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0999}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1658}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1658}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2827}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2827}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Fecha
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Participantes
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Artefactos revisados
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Observaciones
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Decisiones
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Principios de diciembre de 2026 & María, Matías y Dolores (testers de la
+Alpha) y el autor & Prototipo, versión 0.0.4, en una sesión guiada & En
+el celular, las tablas obligan a desplazarse horizontalmente & Listados
+como tarjetas en el celular; se mantiene como criterio de RNF-11
+(CA-RNF-11.1) \\
+& & & Las cuentas no están organizadas por categoría & El listado de
+cuentas se agrupa por categoría: se agregó al escenario principal de
+CU-001-001 y como criterio CA-01.5 de RF-01 \\
+& & & El saldo debería estar en la pantalla principal & Mejora para una
+versión posterior; no se agrega a los requerimientos de esta versión \\
+\end{longtable}
+}
+
+Las observaciones no cambiaron el alcance (ver 10.4.5) ni el modelo de
+dominio (ver 10.5.3): se refieren a cómo se presentan los datos, no a
+qué datos maneja el sistema. Las dos primeras se incorporaron a los
+requerimientos y al prototipo, cuyas capturas ya reflejan los cambios;
+la tercera queda registrada para después. Con esto, los casos de uso, el
+modelo de dominio y el prototipo capturan los requerimientos revisados.
+
 \subcapitulo{10.6 Diseño preliminar (hito PDR)}
 
 \subsubsection*{10.6.1 Diagramas de
@@ -21511,35 +22081,111 @@ robustez}\label{diagramas-de-robustez}
 Los diagramas de robustez describen los nueve casos de uso que componen
 los cuatro grupos core: gestión financiera mediante el chatbot, reportes
 de gastos y envío mensual, gastos recurrentes y reconocimiento de pagos,
-y conciliación manual o con resumen. Cada figura conserva la
-identificación de los pasos del curso básico y de sus alternativas. El
-alcance de este conjunto son los core y sus procesos relacionados; no
-representa todavía la robustez de las otras fichas del catálogo.
+y conciliación manual o con resumen. Las referencias a pasos y las
+aclaraciones de colaboración se incluyen en los rótulos de los elementos
+para evitar superposiciones con las flechas ortogonales. Las
+alternativas y restricciones se detallan fuera de las figuras, en la
+tabla final.
 
-Las fronteras representan pantallas e interfaces con actores externos;
+Las figuras se leen de izquierda a derecha: actor iniciador, interfaces,
+controles y entidades. Las fronteras representan pantallas e interfaces;
 los controles, acciones del sistema; las entidades, conceptos del modelo
-de dominio de 10.5.3. Los enlaces admitidos son actor--frontera,
-frontera--control, control--entidad y control--control. Las reglas de
-persistencia, la cola técnica y los algoritmos se asignan en las
-secuencias de 10.7.1, sin incorporarlos como entidades de negocio.
+de dominio de 10.5.3. Los servicios externos se representan mediante
+rectángulos conectados a sus interfaces, sin símbolo de actor: colaboran
+a pedido del sistema y no inician el caso de uso. El usuario sigue
+siendo el iniciador de los mensajes y comandos enviados por Telegram. En
+los procesos programados, Tiempo es el disparador; los usuarios
+notificados se identifican como destinatarios.
+
+Las comunicaciones de robustez son actor--frontera, frontera--control,
+control--entidad y control--control; las colaboraciones externas se
+explicitan con enlaces entre las interfaces y los servicios
+correspondientes. Las reglas de persistencia y las colas técnicas se
+tratan como responsabilidades de controles o interfaces, sin
+incorporarlas como entidades de negocio. El detalle de implementación se
+desarrolla en las secuencias de 10.7.1.
 
 \subparagraph*{Gestión financiera mediante el
 chatbot}\label{robustez-chatbot}
 
-\begin{figure}
+\begingroup
+\edef\diagrammaxheight{\the\dimexpr\textwidth-3\baselineskip\relax}
+\begin{sidewaysfigure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Robustez de CU-003-001 Gestionar datos financieros mediante el chatbot}]{robustez-cu-003-001.pdf}}
-\caption{Robustez de CU-003-001 Gestionar datos financieros mediante el
-chatbot}
-\end{figure}
+\includegraphics[width=\textheight,height=\diagrammaxheight,keepaspectratio]{robustez-cu-003-001.pdf}
+\caption{Robustez de CU-003-001 Gestionar datos financieros mediante el chatbot}
+\end{sidewaysfigure}
+\endgroup
 
-La conversación es la frontera de entrada y salida del usuario. Las
-interfaces de Telegram, de interpretación y de transcripción separan las
+El usuario inicia el caso mediante la conversación de Telegram, que es
+su frontera de entrada y salida; la recepción de un mensaje por la API
+no convierte a Telegram en el actor iniciador. Las interfaces de
+Telegram, de interpretación y de transcripción separan las
 colaboraciones externas. El control de ejecución reúne la autorización,
 la aplicación de reglas y el registro del resultado; no implica que el
 modelo de lenguaje pueda eludir las validaciones del dominio. Las
 consultas, el reconocimiento automático de pagos y la conciliación
 remiten a sus casos relacionados.
+
+\subparagraph*{Gastos recurrentes}\label{robustez-gastos-recurrentes}
+
+\begingroup
+\edef\diagrammaxheight{\the\dimexpr\textwidth-3\baselineskip\relax}
+\begin{sidewaysfigure}
+\centering
+\includegraphics[width=\textheight,height=\diagrammaxheight,keepaspectratio]{robustez-cu-005-001.pdf}
+\caption{Robustez de CU-005-001 Gestionar gasto recurrente}
+\end{sidewaysfigure}
+\endgroup
+
+La gestión permite consultar, crear, modificar, pausar, reactivar y
+eliminar la definición. Al cambiar el calendario se revisan las
+ocurrencias pendientes, conservando las confirmadas y omitidas. Eliminar
+un gasto no elimina los movimientos de los pagos ya registrados.
+
+\begingroup
+\edef\diagrammaxheight{\the\dimexpr\textwidth-3\baselineskip\relax}
+\begin{sidewaysfigure}
+\centering
+\includegraphics[width=\textheight,height=\diagrammaxheight,keepaspectratio]{robustez-cu-005-002.pdf}
+\caption{Robustez de CU-005-002 Confirmar u omitir el pago de un gasto recurrente}
+\end{sidewaysfigure}
+\endgroup
+
+La confirmación manual exige vincular un movimiento válido del pago. Su
+monto y fecha reales provienen de ese movimiento. Omitir una ocurrencia
+o volverla a pendiente elimina el vínculo y los datos reales de la
+ocurrencia, conservando el movimiento.
+
+\begingroup
+\edef\diagrammaxheight{\the\dimexpr\textwidth-3\baselineskip\relax}
+\begin{sidewaysfigure}
+\centering
+\includegraphics[width=\textheight,height=\diagrammaxheight,keepaspectratio]{robustez-cu-005-003.pdf}
+\caption{Robustez de CU-005-003 Generar ocurrencias pendientes de gastos
+recurrentes}
+\end{sidewaysfigure}
+\endgroup
+
+La generación y la notificación son controles distintos: una ocurrencia
+puede existir antes de que llegue la hora de avisarla. Un fallo aislado
+no detiene el procesamiento de los demás gastos. Antes de notificar se
+excluyen los pagos resueltos y las definiciones pausadas.
+
+\begingroup
+\edef\diagrammaxheight{\the\dimexpr\textwidth-3\baselineskip\relax}
+\begin{sidewaysfigure}
+\centering
+\includegraphics[width=\textheight,height=\diagrammaxheight,keepaspectratio]{robustez-cu-005-004.pdf}
+\caption{Robustez de CU-005-004 Reconocer automáticamente el pago de un gasto
+recurrente}
+\end{sidewaysfigure}
+\endgroup
+
+El reconocimiento se inicia al guardar un movimiento desde cualquiera de
+los canales. No reemplaza la confirmación manual: si no hay candidato
+inequívoco, no confirma una ocurrencia. La asignación técnica utiliza un
+suscriptor del evento del movimiento, detallado en 10.7.1.
 
 \subparagraph*{Reportes de gastos}\label{robustez-reportes}
 
@@ -21557,12 +22203,14 @@ moneda. La falta o el rezago del índice de inflación modifica la
 comparación presentada, pero no impide consultar los gastos. La descarga
 utiliza el mismo período que el informe solicitado.
 
-\begin{figure}
+\begingroup
+\edef\diagrammaxheight{\the\dimexpr\textwidth-3\baselineskip\relax}
+\begin{sidewaysfigure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Robustez de CU-007-003 Enviar el reporte mensual automáticamente}]{robustez-cu-007-003.pdf}}
-\caption{Robustez de CU-007-003 Enviar el reporte mensual
-automáticamente}
-\end{figure}
+\includegraphics[width=\textheight,height=\diagrammaxheight,keepaspectratio]{robustez-cu-007-003.pdf}
+\caption{Robustez de CU-007-003 Enviar el reporte mensual automáticamente}
+\end{sidewaysfigure}
+\endgroup
 
 El envío programado y la consulta interactiva comparten la generación
 del reporte, pero tienen disparadores diferentes. El primero selecciona
@@ -21571,62 +22219,16 @@ prepara el eventual reenvío cuando se conoce la inflación del mes. Las
 preferencias y la disponibilidad de canales determinan la entrega a cada
 miembro.
 
-\subparagraph*{Gastos recurrentes}\label{robustez-gastos-recurrentes}
-
-\begin{figure}
-\centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Robustez de CU-005-001 Gestionar gasto recurrente}]{robustez-cu-005-001.pdf}}
-\caption{Robustez de CU-005-001 Gestionar gasto recurrente}
-\end{figure}
-
-La gestión permite consultar, crear, modificar, pausar, reactivar y
-eliminar la definición. Al cambiar el calendario se revisan las
-ocurrencias pendientes, conservando las confirmadas y omitidas. Eliminar
-un gasto no elimina los movimientos de los pagos ya registrados.
-
-\begin{figure}
-\centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Robustez de CU-005-002 Confirmar u omitir el pago de un gasto recurrente}]{robustez-cu-005-002.pdf}}
-\caption{Robustez de CU-005-002 Confirmar u omitir el pago de un gasto
-recurrente}
-\end{figure}
-
-La confirmación manual exige vincular un movimiento válido del pago. Su
-monto y fecha reales provienen de ese movimiento. Omitir una ocurrencia
-o volverla a pendiente elimina el vínculo y los datos reales de la
-ocurrencia, conservando el movimiento.
-
-\begin{figure}
-\centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Robustez de CU-005-003 Generar ocurrencias pendientes de gastos recurrentes}]{robustez-cu-005-003.pdf}}
-\caption{Robustez de CU-005-003 Generar ocurrencias pendientes de gastos
-recurrentes}
-\end{figure}
-
-La generación y la notificación son controles distintos: una ocurrencia
-puede existir antes de que llegue la hora de avisarla. Un fallo aislado
-no detiene el procesamiento de los demás gastos. Antes de notificar se
-excluyen los pagos resueltos y las definiciones pausadas.
-
-\begin{figure}
-\centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Robustez de CU-005-004 Reconocer automáticamente el pago de un gasto recurrente}]{robustez-cu-005-004.pdf}}
-\caption{Robustez de CU-005-004 Reconocer automáticamente el pago de un
-gasto recurrente}
-\end{figure}
-
-El reconocimiento se inicia al guardar un movimiento desde cualquiera de
-los canales. No reemplaza la confirmación manual: si no hay candidato
-inequívoco, no confirma una ocurrencia. La asignación técnica utiliza un
-suscriptor del evento del movimiento, detallado en 10.7.1.
-
 \subparagraph*{Conciliación}\label{robustez-conciliacion}
 
-\begin{figure}
+\begingroup
+\edef\diagrammaxheight{\the\dimexpr\textwidth-3\baselineskip\relax}
+\begin{sidewaysfigure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Robustez de CU-009-001 Conciliar cuenta}]{robustez-cu-009-001.pdf}}
+\includegraphics[width=\textheight,height=\diagrammaxheight,keepaspectratio]{robustez-cu-009-001.pdf}
 \caption{Robustez de CU-009-001 Conciliar cuenta}
-\end{figure}
+\end{sidewaysfigure}
+\endgroup
 
 El borrador y sus propuestas se revisan antes de modificar la cuenta. La
 aplicación valida y ejecuta los elementos aceptados en conjunto; el
@@ -21634,12 +22236,15 @@ descarte conserva los movimientos originales. El control de
 interpretación del chat conduce a las mismas operaciones de conciliación
 que la interfaz web.
 
-\begin{figure}
+\begingroup
+\edef\diagrammaxheight{\the\dimexpr\textwidth-3\baselineskip\relax}
+\begin{sidewaysfigure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Robustez de CU-009-002 Conciliar cuenta con un resumen bancario o de tarjeta}]{robustez-cu-009-002.pdf}}
-\caption{Robustez de CU-009-002 Conciliar cuenta con un resumen bancario
-o de tarjeta}
-\end{figure}
+\includegraphics[width=\textheight,height=\diagrammaxheight,keepaspectratio]{robustez-cu-009-002.pdf}
+\caption{Robustez de CU-009-002 Conciliar cuenta con un resumen bancario o de
+tarjeta}
+\end{sidewaysfigure}
+\endgroup
 
 La extracción del resumen produce datos a comparar; no aplica
 movimientos. El control de comparación prepara propuestas que el usuario
@@ -21647,12 +22252,16 @@ puede aceptar, rechazar o completar. La revisión y aplicación continúan
 en CU-009-001. Si un movimiento de base cambió después de leer el
 resumen, no se aplican cambios parciales.
 
+\clearpage
+
 \subparagraph*{Alternativas y restricciones por
 control}\label{robustez-alternativas}
 
 El detalle de alternativas se conserva en esta tabla para que las
 figuras se concentren en las responsabilidades y sus conexiones. Los
-identificadores remiten a las fichas de los casos de uso.
+identificadores remiten a las fichas de los casos de uso. La validación,
+los errores y la cancelación se asignan a los controles correspondientes
+y se comunican por sus interfaces, sin introducir entidades técnicas.
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -21982,6 +22591,233 @@ los servicios por SSH. El diagrama conserva la ubicación informada por
 el autor y la contrasta con los archivos de despliegue disponibles, sin
 afirmar una inspección remota. Referencia del código: backend
 \path{3fe4f39} y frontend \path{86cca2e}, \path{release/0.0.5}.
+
+\paragraph*{10.6.2.3 Decisiones de
+arquitectura}\label{decisiones-de-arquitectura}
+\addcontentsline{toc}{paragraph}{10.6.2.3 Decisiones de arquitectura}
+
+Las decisiones de arquitectura responden a tres condiciones del
+proyecto: un equipo de una sola persona, que tiene que llegar a la
+versión Alpha en un plazo corto (ver 5.2); un servicio para consumidores
+que guarda datos financieros personales, en el que la seguridad y la
+exactitud son críticas; y un costo de operación bajo, con una escala
+esperada moderada y sin picos de demanda (ver 8.2). La tabla resume cada
+decisión con los requerimientos que la justifican y los atributos de
+calidad que atiende; a continuación se detalla cada una.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0780}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3590}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2020}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3590}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+N.°
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Decisión
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Requerimientos
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Atributos de calidad
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+AD-01 & Monolito modular con arquitectura hexagonal & RNF-14; RNF-18 &
+Cambio; comprobabilidad; costo de operación \\
+AD-02 & Kotlin y Spring Boot en el backend & RNF-01 a RNF-03; plazo de
+la Alpha & Cambio; seguridad \\
+AD-03 & PostgreSQL con seguridad a nivel de fila & RNF-01; RNF-02; RF-08
+a RF-10 & Seguridad; integridad \\
+AD-04 & Servidor de identidad externo (Keycloak) & RNF-03; RF-08 &
+Seguridad; cambio; costo \\
+AD-05 & Asistente con llamadas a herramientas y modelos según la tarea &
+RF-05; RF-06; RF-20; RNF-08; RNF-09 & Rendimiento; costo;
+comprobabilidad \\
+AD-06 & Canal de mensajería intercambiable & RNF-13; RF-05 a RF-07 &
+Cambio \\
+AD-07 & Cola de mensajes en la base de datos & RNF-15 & Fiabilidad;
+costo de operación \\
+AD-08 & Partida doble con montos decimales exactos & RNF-18; RF-03;
+RF-20 & Corrección; integridad \\
+AD-09 & Notificaciones en tiempo real con SSE y LISTEN/NOTIFY & RF-19 &
+Simplicidad; seguridad \\
+AD-10 & Tareas programadas con bloqueo distribuido & RNF-16; RF-13;
+RF-18; RF-21 & Fiabilidad; escalabilidad \\
+AD-11 & API de indicadores como servicio aparte & RF-15 a RF-18 &
+Cambio \\
+AD-12 & Almacenamiento de archivos propio con el protocolo de S3 &
+RNF-01; RF-05; RF-20 & Privacidad; portabilidad \\
+AD-13 & Servidor dedicado con contenedores, monitoreo y copias externas
+& RNF-04; RNF-07; RNF-14; RNF-17 & Disponibilidad; recuperabilidad;
+costo \\
+\end{longtable}
+}
+
+\textbf{AD-01. Monolito modular con arquitectura hexagonal.} El backend
+se divide en dos módulos: \path{expense}, que contiene las reglas de
+negocio, las entidades y los casos de aplicación sin depender de ningún
+framework, y \path{web}, que contiene los adaptadores (controladores,
+persistencia, mensajería y servicios externos). Dentro del núcleo, los
+componentes se conectan de forma explícita, sin la inyección de
+dependencias de Spring; Spring solo se usa en el borde, por ejemplo para
+construir los buses de comandos y de eventos. Así, las reglas de
+negocio, que son la parte más crítica del sistema, son más fáciles de
+leer, de modificar y de probar, y la forma en que interactúan sus
+componentes no queda oculta en el comportamiento del framework. Se
+prefirió un monolito a los microservicios porque es más simple de
+desarrollar, de ejecutar localmente, de alojar y de monitorear. Los
+microservicios habrían obligado a garantizar la atomicidad de
+operaciones repartidas entre servicios que se comunican por HTTP o gRPC,
+y a montar una infraestructura más compleja, como un clúster de
+Kubernetes. Sus ventajas (equipos grandes trabajando en paralelo,
+escalado parcial, aislamiento de fallos y versiones más pequeñas) no
+aplican a un único desarrollador, sin picos de demanda y con una
+instancia que alcanza para la disponibilidad pedida (RNF-14). Si en el
+futuro alguna función exigente, como la generación de reportes o las
+tareas masivas, necesitara escalar por separado, se podría extraer a un
+servicio aparte o a una función en la nube que cobre por uso,
+manteniendo el monolito principal.
+
+\textbf{AD-02. Kotlin y Spring Boot.} Spring Boot es un framework con
+más de una década de desarrollo, construido sobre Spring, que tiene más
+de dos: está muy probado en producción, tiene una comunidad amplia,
+documentación extensa y bibliotecas para casi cualquier necesidad, como
+la seguridad con OAuth2 (RNF-03), el acceso a datos, el correo o los
+modelos de lenguaje, lo que evita desarrollarlas desde cero. Frameworks
+más recientes, como NestJS, son atractivos pero cambian con frecuencia,
+y el proyecto necesita una base estable que perdure. Además, los
+asistentes de programación con IA cuentan con mucho material sobre
+Spring. Kotlin aprovecha todo el ecosistema de Java con una sintaxis más
+moderna: seguridad frente a nulos, clases de datos, funciones de
+extensión, parámetros con nombre y con valores por defecto. Se consideró
+Go, por su velocidad de compilación y de ejecución, su simplicidad y su
+manejo de errores, pero se descartó porque la velocidad de desarrollo
+era prioritaria para llegar a la Alpha, el autor no lo conocía y muchas
+funciones que Spring resuelve con bibliotecas habría que desarrollarlas.
+
+\textbf{AD-03. PostgreSQL con seguridad a nivel de fila.} Los datos son
+relacionales, con una estructura rígida en la que la integridad es
+fundamental, y PostgreSQL es el motor de código abierto más usado y
+extensible, con restricciones que motores más simples, como MySQL, no
+ofrecen. El aislamiento entre espacios de trabajo (RNF-01) se garantiza
+en la propia base con seguridad a nivel de fila (\emph{row level
+security}, RLS): cada consulta solo ve las filas del espacio de trabajo
+de la solicitud. Confiar solo en controles dentro de la aplicación es
+riesgoso, porque tarde o temprano una función omite un control, y las
+pruebas tienen el mismo límite: algún caso queda sin probar o con datos
+que no reflejan la realidad. Se descartaron un esquema o una base de
+datos por usuario, que complican la cantidad de conexiones, los costos
+(sobre todo en una nube), la creación de cada usuario, el acceso al
+sistema y, sobre todo, la colaboración entre usuarios en espacios
+compartidos.
+
+\textbf{AD-04. Servidor de identidad externo.} La autenticación se
+delega en Keycloak (ver 10.6.2.2), que ofrece inicio de sesión con
+proveedores como Google o GitHub, segundo factor, \emph{passkeys} y
+cambio de contraseña. Desarrollar esas funciones en la aplicación la
+habría vuelto más compleja y las habría mezclado con los conceptos del
+negocio; además, la aplicación no guarda contraseñas. Se evaluó Auth0,
+que ofrece lo mismo como servicio, pero su precio crece demasiado al
+superar cierta cantidad de usuarios.
+
+\textbf{AD-05. Asistente con llamadas a herramientas.} El asistente usa
+la llamada a herramientas (\emph{tool calling}) del modelo de lenguaje:
+el modelo elige entre las operaciones que la aplicación le expone, y la
+aplicación las ejecuta con los mismos permisos y validaciones que la
+interfaz web. No se usa un servidor MCP, porque MCP sirve para que
+agentes y sistemas externos llamen a las herramientas, y aquí el agente
+está integrado en la propia aplicación. Se usan los modelos de Anthropic
+porque el autor ya tenía experiencia con ellos y crédito cargado para
+otro proyecto; el acceso pasa por Spring AI, por lo que el proveedor se
+puede cambiar. Cada tarea usa el modelo más barato que la resuelve
+(RNF-09): un modelo liviano para el chat, uno más potente para leer
+resúmenes y otro para transcribir audios. En la conciliación con un
+resumen, el modelo solo transcribe el resumen y la comparación con los
+movimientos la hace el sistema sin IA (CU-009-002), lo que la vuelve
+predecible y comprobable.
+
+\textbf{AD-06. Canal de mensajería intercambiable.} El asistente no
+depende de Telegram: la mensajería se conecta a través de una interfaz,
+para sumar WhatsApp en el lanzamiento (RNF-13) y, más adelante, un chat
+integrado en la propia aplicación, sin modificar el núcleo. Además,
+evita atarse a un proveedor y permite usar más de un canal a la vez.
+
+\textbf{AD-07. Cola de mensajes en la base de datos.} Los mensajes al
+asistente se guardan en una bandeja de entrada en PostgreSQL y se
+procesan desde ahí en orden dentro de cada conversación, de modo que no
+se pierden por una falla transitoria ni se procesan dos veces (RNF-15).
+PostgreSQL maneja sin problemas colas de este tamaño; agregar un
+servicio de colas, como RabbitMQ, sumaría complejidad de operación con
+poco beneficio, que solo se justificaría a una escala mucho mayor.
+
+\textbf{AD-08. Partida doble con montos decimales exactos.} Desde el
+inicio, la contabilidad se lleva por partida doble y los montos se
+representan con decimales de precisión arbitraria (\path{BigDecimal}),
+nunca con números de punto flotante. Es la forma correcta de llevar una
+contabilidad precisa (RNF-18): cada movimiento balancea, los saldos
+siempre cierran y no se muestra al usuario información incoherente. La
+precisión arbitraria cubre las monedas tradicionales y también las
+criptomonedas, en las que una milésima puede ser significativa.
+
+\textbf{AD-09. Notificaciones en tiempo real con SSE.} Las
+notificaciones llegan al navegador por \emph{server-sent events} (SSE),
+que es una solicitud HTTP GET: es más simple que WebSocket, se balancea
+con facilidad y no obliga a exponer ni a procesar un protocolo distinto
+en el balanceador, el \emph{firewall} de aplicaciones o el proxy
+inverso. Para avisar entre procesos que hay una notificación nueva se
+usa LISTEN/NOTIFY de PostgreSQL, en lugar de un servicio de publicación
+y suscripción como Redis, que sería otro servicio no necesario.
+
+\textbf{AD-10. Tareas programadas con bloqueo distribuido.} Las tareas
+programadas (generación de ocurrencias, recordatorios de conciliación,
+limpieza de mensajes) toman un bloqueo en la base con ShedLock antes de
+ejecutarse, para que no se repitan (RNF-16). Hoy hay una sola instancia,
+por lo que la decisión es preventiva: la aplicación se desarrolla sin
+estado, para poder ejecutar más de una instancia si en el futuro hace
+falta escalar.
+
+\textbf{AD-11. API de indicadores como servicio aparte.} La inflación y
+las cotizaciones las provee una API en Go, separada del monolito (ver
+10.6.2.2). Surgió como un proyecto aparte del autor y la usa también
+otro proyecto; además, aunque sus datos alimentan funciones de
+Quickexpense, están desconectados conceptualmente del resto de la
+información del sistema.
+
+\textbf{AD-12. Almacenamiento de archivos propio.} Los documentos
+adjuntos, como los tickets y los resúmenes, se guardan en un
+almacenamiento propio (RustFS) dentro del servidor, por privacidad y
+control de los datos, y porque el tráfico esperado para la versión
+inicial no justifica un servicio externo. Se usa el protocolo de S3, que
+ofrecen muchos proveedores, por lo que migrar a uno en la nube sería
+simple.
+
+\textbf{AD-13. Infraestructura.} La aplicación corre en un servidor
+dedicado alquilado, con los servicios en contenedores Docker, detrás de
+Cloudflare y de un proxy inverso que gestiona los certificados (RNF-04);
+se despliega automáticamente con GitHub Actions. El monitoreo corre en
+un servidor propio del autor, separado del de producción, y verifica los
+tiempos de respuesta y la disponibilidad (RNF-07, RNF-08 y RNF-14); las
+copias de seguridad diarias se guardan fuera del servidor (RNF-17). El
+detalle y la justificación de costos están en 9.1 y 10.6.2.2.
+
+\textbf{Pruebas.} La arquitectura hexagonal permite probar las reglas de
+negocio de forma aislada. El núcleo (\path{expense}) se prueba con
+kotest y MockK, sin levantar Spring ni una base de datos. Los
+adaptadores (\path{web}) tienen pruebas de integración con JUnit 5 y
+Testcontainers, que ejecutan una base PostgreSQL real; entre ellas,
+pruebas específicas de la seguridad a nivel de fila (AD-03), que
+verifican que un espacio de trabajo no ve los datos de otro. El envío de
+correos se prueba con GreenMail, y la API se prueba de punta a punta con
+escenarios de Karate, que cubren, entre otros, cuentas, movimientos,
+espacios de trabajo, miembros y roles, invitaciones, gastos recurrentes,
+reportes, notificaciones y conciliaciones. Hoy las pruebas se ejecutan a
+mano antes de cada versión, y no hay una meta de cobertura. Como mejora
+planificada, se agregará al flujo de despliegue de GitHub Actions un
+paso que ejecute todas las pruebas antes de construir la imagen, de modo
+que una versión que no las pase no llegue a producción.
 
 \subcapitulo{10.7 Diseño crítico (hito CDR)}
 

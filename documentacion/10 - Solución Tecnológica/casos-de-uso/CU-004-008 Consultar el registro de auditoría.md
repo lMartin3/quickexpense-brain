@@ -22,7 +22,7 @@ estado: borrador
   - El asistente también puede leer el registro con la herramienta `getAuditLog` (`ReadAiToolAdapter`) y usa `GetAssistantRunChangesQuery` para resumir lo que cambió en una corrida.
 - Posible relación a proponer (no agregada): CU-003-002 Consultar información financiera mediante el chatbot también consulta el registro de auditoría (herramienta `getAuditLog`). ¿Se menciona ahí o se agrega una relación?
 - Observación: `AuditLogControllerDoc` documenta `targetType` sin `INVITATION` ni `RECONCILIATION`, aunque el enum y el frontend los incluyen. Es solo documentación de la API.
-- Pendiente: captura de la pantalla (cu-004-008-pantalla.png).
+- Capturas de la aplicación en producción (`release/0.0.6`) con datos ficticios, tomadas el 15/12/2026; están en `imagenes/prototipo/` (ver 10.5.4).
 
 ## Respuesta
 
@@ -128,7 +128,9 @@ estado: borrador
 
 **Prototipo de la interfaz de usuario**
 
-*Captura pendiente.*
+![CU-004-008 · Registro de auditoría](../../imagenes/prototipo/cu-004-008-pantalla.png)
+
+![CU-004-008 · Detalle de una entrada del registro de auditoría](../../imagenes/prototipo/cu-004-008-detalle.png)
 
 | Campo | Tipo | Obligatorio | Validación |
 | --- | --- | --- | --- |

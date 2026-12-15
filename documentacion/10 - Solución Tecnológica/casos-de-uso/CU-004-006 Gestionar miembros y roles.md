@@ -22,7 +22,7 @@ estado: borrador
   - Endpoints (`WorkspaceMemberController`, `WorkspaceMemberControllerDoc`): `GET /workspaces/{workspaceId}/members`, `PATCH /workspaces/{workspaceId}/members/{userId}`, `DELETE /workspaces/{workspaceId}/members/{userId}`, `POST /workspaces/{workspaceId}/transfer-ownership`.
   - Frontend: `/dashboard/workspace/members` (`src/app/dashboard/workspace/members/page.tsx`, "Gestión de miembros"). Rol editable con una lista solo si el usuario puede administrar miembros y la fila no es del dueño; "Quitar" en filas ajenas; "Salir del espacio" en la fila propia si no es el dueño; "Hacer propietario a {nombre}" solo para el dueño. La transferencia usa `confirm({ confirmationText: currentWorkspace.name })`: el botón de confirmar se habilita solo si se escribe el nombre exacto del espacio ("Escribe {nombre} para confirmar.").
 - Observación: un administrador puede cambiar su propio rol (por ejemplo, bajarse a Miembro); ni el backend ni el frontend lo impiden. No se documentó como camino aparte.
-- Pendiente: captura de la pantalla (cu-004-006-pantalla.png).
+- Capturas de la aplicación en producción (`release/0.0.6`) con datos ficticios, tomadas el 15/12/2026; están en `imagenes/prototipo/` (ver 10.5.4).
 
 ## Respuesta
 
@@ -132,7 +132,11 @@ estado: borrador
 
 **Prototipo de la interfaz de usuario**
 
-*Captura pendiente.*
+![CU-004-006 · Gestión de miembros](../../imagenes/prototipo/cu-004-006-pantalla.png)
+
+![CU-004-006 · Cambio del rol de un miembro](../../imagenes/prototipo/cu-004-006-rol.png)
+
+![CU-004-006 · Cambio del rol de una invitación pendiente](../../imagenes/prototipo/cu-004-006-rol-invitacion.png)
 
 | Campo | Tipo | Obligatorio | Validación |
 | --- | --- | --- | --- |

@@ -5,7 +5,7 @@
 #   herramientas/diagramas.sh            genera todos los diagramas
 #   herramientas/diagramas.sh nombre     genera solo nombre.puml
 #
-# Requiere: java, rsvg-convert y el jar de PlantUML (variable PLANTUML_JAR,
+# Requiere: java, Graphviz (dot), rsvg-convert y el jar de PlantUML (variable PLANTUML_JAR,
 # por defecto ~/.local/share/plantuml/plantuml.jar).
 
 set -euo pipefail

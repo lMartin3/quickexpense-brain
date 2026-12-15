@@ -25,7 +25,7 @@ estado: borrador
 - La lista de ocurrencias muestra solo las ocurrencias guardadas; las futuras no se muestran (se calculan del calendario).
 - Duda para el autor: 10.5.1 anota "CU-005-002 «extend» de CU-005-001". Confirmar esa relación: la confirmación de un pago es un objetivo propio del usuario y se inicia desde el detalle del gasto, pero no es una variante opcional de dar de alta o editar el gasto.
 - Propuesta (no agregada): relación con CU-002-004 Modificar o eliminar movimiento, que es donde ocurre la sincronización de la ocurrencia confirmada.
-- Pendiente: captura de la pantalla (cu-005-002-pantalla.png).
+- Capturas de la aplicación en producción (`release/0.0.6`) con datos ficticios, tomadas el 15/12/2026; están en `imagenes/prototipo/` (ver 10.5.4).
 
 ## Respuesta
 
@@ -160,7 +160,11 @@ estado: borrador
 
 **Prototipo de la interfaz de usuario**
 
-*Captura pendiente.*
+![CU-005-002 · Gasto recurrente con una ocurrencia pendiente](../../imagenes/prototipo/cu-005-002-pantalla.png)
+
+![CU-005-002 · Confirmación del pago de una ocurrencia](../../imagenes/prototipo/cu-005-002-confirmar.png)
+
+![CU-005-002 · Ocurrencia omitida](../../imagenes/prototipo/cu-005-002-omitir.png)
 
 | Campo | Tipo | Obligatorio | Validación |
 | --- | --- | --- | --- |

@@ -26,7 +26,7 @@ estado: borrador
 - Duda para el autor: el seguimiento con la inflación solo se hace durante el mes siguiente al informado; si la inflación se publicara más tarde, no se envía. Hoy se publica a mediados de mes, así que no debería pasar.
 - Duda para el autor: igual que en CU-005-003, las notificaciones push no tienen un actor externo en la lista.
 - Propuesta (no agregada): relación con CU-008-002 Configurar preferencias de notificación (canales de "Reporte mensual") y con CU-004-002 Gestionar espacios de trabajo (activación del reporte).
-- Pendiente: captura de la pantalla (cu-007-003-pantalla.png).
+- Capturas de la aplicación en producción (`release/0.0.6`) con datos ficticios, tomadas el 15/12/2026; están en `imagenes/prototipo/` (ver 10.5.4).
 
 ## Respuesta
 
@@ -177,7 +177,9 @@ estado: borrador
 
 **Prototipo de la interfaz de usuario**
 
-*Captura pendiente.*
+![CU-007-003 · Activación del reporte mensual en el espacio de trabajo](../../imagenes/prototipo/cu-007-003-pantalla.png)
+
+![CU-007-003 · Canales del reporte mensual en las preferencias de notificación](../../imagenes/prototipo/cu-007-003-notificacion.png)
 
 El proceso no tiene pantalla propia; los miembros reciben tres tipos de notificación (textos en español; ejemplo ilustrativo con el espacio "Casa" y el mes de noviembre de 2026):
 

@@ -24,7 +24,7 @@ estado: borrador
 - Observación: el frontend no limita el nombre a 200 caracteres; si se supera, el backend responde con el mensaje en inglés "Name must not be longer than 200 characters", que se muestra tal cual. En general, los mensajes de error del backend se muestran sin traducir (`useErrorMessage`).
 - Decisión tomada al redactar: crear, editar y eliminar van en un solo CU (como dice el nombre en 10.5.1). La creación es el escenario principal; editar y eliminar son caminos alternativos.
 - Posible relación a proponer (no agregada): el interruptor "Reporte mensual" habilita CU-007-003 Enviar el reporte mensual automáticamente.
-- Pendiente: captura de la pantalla (cu-004-002-pantalla.png).
+- Capturas de la aplicación en producción (`release/0.0.6`) con datos ficticios, tomadas el 15/12/2026; están en `imagenes/prototipo/` (ver 10.5.4).
 
 ## Respuesta
 
@@ -141,7 +141,9 @@ estado: borrador
 
 **Prototipo de la interfaz de usuario**
 
-*Captura pendiente.*
+![CU-004-002 · Configuración del espacio de trabajo](../../imagenes/prototipo/cu-004-002-pantalla.png)
+
+![CU-004-002 · Creación de un espacio de trabajo](../../imagenes/prototipo/cu-004-002-crear.png)
 
 | Campo | Tipo | Obligatorio | Validación |
 | --- | --- | --- | --- |

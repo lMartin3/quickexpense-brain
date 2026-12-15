@@ -1,37 +1,55 @@
 @startuml robustez-cu-005-004
-!include _estilo.iuml
-!pragma layout smetana
-top to bottom direction
-skinparam nodesep 15
-skinparam ranksep 20
+!include _robustez.iuml
 title CU-005-004 · Reconocer automáticamente el pago de un gasto recurrente
 
 actor Usuario as U
-boundary "Registro / edición\nde movimiento\n(web, carga\nrápida, chat o\nconciliación)" as B
-control "Guardar movimiento" as C1
-control "Buscar gasto y\nocurrencia\ncompatibles" as C2
-control "Elegir candidato\ninequívoco" as C3
-control "Confirmar y\nvincular pago" as C4
-entity "Movimiento" as EJ
-entity "Cuenta" as EC
-entity "Gasto recurrente" as ER
-entity "Ocurrencia de\ngasto recurrente" as EO
-entity "Regla de\nrecurrencia" as EG
-entity "Categoría de\nmovimiento" as EK
-U -- B
-B -- C1 : 1–2
-C1 -- EJ
-C1 -- C2 : 3–4
-C2 -- EJ
-C2 -- EC
-C2 -- ER
-C2 -- EO
-C2 -- EG
-C2 -- C3 : 5
-C3 -- EK
-C3 -- EJ
-C3 -- ER
-C3 -- C4 : 6
-C4 -- EO
-C4 -- EJ
+
+package "Interfaces" as G_boundary {
+  boundary "Registro / edición\nde movimiento\n(web, carga\nrápida, chat o\nconciliación)" as B
+}
+
+package "Controles" as G_control {
+  control "Guardar movimiento\n<size:10>(pasos 1–2)</size>" as C1
+  control "Buscar gasto y\nocurrencia\ncompatibles\n<size:10>(pasos 3–4)</size>" as C2
+  control "Elegir candidato\ninequívoco\n<size:10>(paso 5)</size>" as C3
+  control "Confirmar y\nvincular pago\n<size:10>(paso 6)</size>" as C4
+}
+
+package "Entidades" as G_entity {
+  entity "Movimiento" as EJ
+  entity "Cuenta" as EC
+  entity "Gasto recurrente" as ER
+  entity "Ocurrencia de\ngasto recurrente" as EO
+  entity "Regla de\nrecurrencia" as EG
+  entity "Categoría de\nmovimiento" as EK
+}
+
+
+' Orden vertical dentro de cada columna; no representa comportamiento.
+
+EJ -[hidden]right- EC
+EC -[hidden]right- ER
+EO -[hidden]right- EG
+EG -[hidden]right- EK
+EJ -[hidden]-> EO
+
+
+
+' Colaboraciones y referencias a los pasos del caso de uso.
+U --> B
+B --> C1
+C1 --> EJ
+C1 -down-> C2
+C2 --> EJ
+C2 --> EC
+C2 --> ER
+C2 --> EO
+C2 --> EG
+C2 -down-> C3
+C3 --> EK
+C3 --> EJ
+C3 --> ER
+C3 -down-> C4
+C4 --> EO
+C4 --> EJ
 @enduml

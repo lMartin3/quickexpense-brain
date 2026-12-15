@@ -53,3 +53,10 @@ Se actualizaron las 26 fuentes originales y se agregaron 61: **87 fuentes PlantU
 ## Límites pendientes de las otras etapas
 
 Los puntos se mantienen en `borrador`: RF/RNF, criterios de aceptación, glosario completo, capturas, revisión integral de las fichas, trazabilidad a pruebas y aprobación de RRR/PDR/CDR son tareas separadas. Falta confirmar con la cátedra si requiere diagramas detallados de los otros CUs, además de los cuatro grupos core. Estas vistas no constituyen un inventario exhaustivo de clases auxiliares, DTOs o pantallas de toda la aplicación.
+
+
+## Formato y alcance de robustez — 15/12/2026
+
+Los nueve diagramas de robustez de los casos de uso core se rehicieron en formato horizontal, con conexiones ortogonales y grupos de interfaces, controles y entidades. Las referencias de pasos se ubican dentro de los rótulos para evitar la superposición de etiquetas flotantes. Las APIs y los servicios externos se distinguen como colaboradores pasivos (rectángulos, sin símbolo de actor); el usuario inicia los mensajes de Telegram.
+
+Por decisión del autor, la robustez se limita a los casos de uso core (anotado en la consigna propia, 10.6.1). Se había probado ampliarla a los 32 casos de uso especificados; esa ampliación se descartó y se eliminaron las 23 figuras que no son core. El inventario de robustez sigue siendo de nueve fuentes.

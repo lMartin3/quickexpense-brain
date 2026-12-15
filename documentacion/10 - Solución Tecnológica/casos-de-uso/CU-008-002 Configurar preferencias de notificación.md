@@ -23,7 +23,7 @@ estado: borrador
 - Actor secundario "Servicio de push del navegador": no está en la lista de actores de la plantilla. Es el servicio externo (FCM, Mozilla, Apple, Windows) que crea la suscripción y entrega los avisos. ¿Se agrega a 10.4.5 o se nombra de otra forma?
 - Relación con CU-003-003: el aviso de Telegram no vinculado remite a vincular la cuenta, pero no es «include» ni «extend» (son pasos independientes de la misma página).
 - No hay herramientas del asistente de IA para las preferencias de notificación.
-- Pendiente: captura de la pantalla (cu-008-002-pantalla.png).
+- Capturas de la aplicación en producción (`release/0.0.6`) con datos ficticios, tomadas el 15/12/2026; están en `imagenes/prototipo/` (ver 10.5.4).
 
 ## Respuesta
 
@@ -137,7 +137,7 @@ estado: borrador
 
 **Prototipo de la interfaz de usuario**
 
-*Captura pendiente.*
+![CU-008-002 · Preferencias de notificación por canal](../../imagenes/prototipo/cu-008-002-pantalla.png)
 
 | Campo | Tipo | Obligatorio | Validación |
 | --- | --- | --- | --- |

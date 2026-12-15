@@ -27,7 +27,7 @@ estado: borrador
   - La web solo ofrece cuentas de activo y pasivo ("Cuentas bancarias, de efectivo y tarjetas", `isStatementAccount`); el backend acepta cualquier cuenta del espacio.
   - La web no deja elegir una fecha futura (`disableFuture`); el backend no lo valida.
 - Relación propuesta (no agregada): el camino por chatbot (1.b) es una de las acciones de CU-003-001 Gestionar datos financieros mediante el chatbot. ¿Se modela algún «include» o «extend» entre ambos?
-- Pendiente: captura de la pantalla (cu-009-001-pantalla.png).
+- Capturas de la aplicación en producción (`release/0.0.6`) con datos ficticios, tomadas el 15/12/2026; están en `imagenes/prototipo/` (ver 10.5.4).
 
 ## Respuesta
 
@@ -246,7 +246,13 @@ estado: borrador
 
 **Prototipo de la interfaz de usuario**
 
-*Captura pendiente.*
+![CU-009-001 · Conciliación en borrador con el ajuste de saldo](../../imagenes/prototipo/cu-009-001-pantalla.png)
+
+![CU-009-001 · Confirmación para aplicar la conciliación](../../imagenes/prototipo/cu-009-001-confirmacion.png)
+
+![CU-009-001 · Conciliación nueva con el saldo real](../../imagenes/prototipo/cu-009-001-formulario.png)
+
+![CU-009-001 · Listado de conciliaciones](../../imagenes/prototipo/cu-009-001-lista.png)
 
 | Campo | Tipo | Obligatorio | Validación |
 | --- | --- | --- | --- |

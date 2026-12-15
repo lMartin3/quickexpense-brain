@@ -25,7 +25,7 @@ estado: borrador
   - Frontend: `src/app/dashboard/accounts/edit/ReconciliationReminderCard.tsx` (tarjeta "Recordatorios de conciliación" en "Editar cuenta", solo para cuentas de activo y pasivo), `src/hooks/useReconciliationReminder.ts`. Textos en `messages/es/accounts.json` (`reminder`).
 - Duda: el título del recordatorio no es el mismo en la web ("Hora de conciliar {account}", `messages/es/notifications.json`) que en push, Telegram y email ("Recordatorio: reconciliar {account}", `messages_es.properties`), y solo la web dice cuántos días pasaron. ¿Se unifica? En la ficha se usa el texto de la web.
 - Duda: el texto de validación del intervalo en la web usa voseo ("Elegí entre {min} y {max} días.") mientras el resto de la interfaz usa tuteo. En la ficha se parafrasea.
-- Pendiente: captura de la pantalla (cu-009-003-pantalla.png).
+- Capturas de la aplicación en producción (`release/0.0.6`) con datos ficticios, tomadas el 15/12/2026; están en `imagenes/prototipo/` (ver 10.5.4).
 
 ## Respuesta
 
@@ -161,7 +161,7 @@ estado: borrador
 
 **Prototipo de la interfaz de usuario**
 
-*Captura pendiente.*
+![CU-009-003 · Recordatorio de conciliación en la configuración de la cuenta](../../imagenes/prototipo/cu-009-003-pantalla.png)
 
 | Campo | Tipo | Obligatorio | Validación |
 | --- | --- | --- | --- |

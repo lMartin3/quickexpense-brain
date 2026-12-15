@@ -19,7 +19,7 @@ estado: borrador
 - Entrega: `NotificationService` (push a cada navegador suscripto, Telegram si el usuario lo vinculó, email si el correo está verificado). Textos en `web/src/main/resources/i18n/notifications/messages_es.properties` y `messages/es/notifications.json` del frontend.
 - Duda para el autor: las notificaciones push del navegador usan el servicio push del navegador (Web Push). No figura en la lista de actores externos; ¿se agrega como actor secundario o se deja como canal del Sistema?
 - Propuesta (no agregada): relación con CU-008-001 Consultar notificaciones (donde el usuario ve la notificación) y con CU-008-002 Configurar preferencias de notificación (canales de la categoría "Gastos recurrentes").
-- Pendiente: captura de la pantalla (cu-005-003-pantalla.png).
+- Capturas de la aplicación en producción (`release/0.0.6`) con datos ficticios, tomadas el 15/12/2026; están en `imagenes/prototipo/` (ver 10.5.4).
 
 ## Respuesta
 
@@ -118,7 +118,7 @@ estado: borrador
 
 **Prototipo de la interfaz de usuario**
 
-*Captura pendiente.*
+![CU-005-003 · Ocurrencia pendiente generada](../../imagenes/prototipo/cu-005-003-pantalla.png)
 
 El proceso no tiene pantalla propia. Cada miembro recibe una notificación con el título "Vence" seguido del nombre del gasto y, como cuerpo, el monto y la fecha de vencimiento con el nombre del espacio (ejemplo ilustrativo: "Vence Alquiler" y "ARS 350.000,00 vence el 10 de enero de 2027, en Casa."); si vencen varios pagos del mismo gasto, el cuerpo indica cuántos son y la fecha del último. La notificación aparece en la bandeja de la aplicación y, según los canales elegidos para la categoría "Gastos recurrentes", como notificación push, mensaje del bot de Telegram o email; al abrirla se muestra el detalle del gasto recurrente.
 

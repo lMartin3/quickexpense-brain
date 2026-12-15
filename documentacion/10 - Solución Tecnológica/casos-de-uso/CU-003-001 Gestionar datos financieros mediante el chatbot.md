@@ -35,7 +35,7 @@ estado: borrador
 - Propuesta (no agregada): las conciliaciones por chat siguen las reglas de CU-009-001 y CU-009-002; evaluar si corresponde una relación explícita.
 - Duda: ¿se quiere que el informe de cambios (`AssistantRunReport`) se le muestre al usuario en el chat? Hoy solo queda en el registro de auditoría.
 - Duda: los mensajes fijos del bot (remitente desconocido, sin espacio, adjunto grande, demora, "System error") están solo en inglés; el asistente sí responde en el idioma del usuario. ¿Se documenta así o se traduce antes de la entrega?
-- Pendiente: captura de la pantalla (cu-003-001-pantalla.png).
+- Captura de Telegram tomada por el autor el 15/12/2026 en Android, con la cuenta de prueba vinculada (ver 10.5.4).
 
 - **Plan gratuito (opción A, autorizada el 15/12/2026):** el tope no es un caso de uso propio, sino una regla y caminos alternativos de CU-003-001 y CU-003-002. El plan del usuario (gratuito o premium; el mes de prueba cuenta como premium) se toma como un dato del usuario: cómo se asigna (suscripción, prueba) queda fuera del alcance (10.4.5). **No está implementado** (relevamiento: "Suscripción / cobros (freemium): No encontrado").
   - Propuestas a confirmar: el día se cuenta en la zona horaria del espacio predeterminado del bot; cuentan los mensajes que el asistente procesa, aunque decline el pedido (consumen IA); no cuentan los que se descartan antes de procesarlos (cuenta no vinculada, tope alcanzado, adjunto no admitido); "cargar gastos" es solo registrar movimientos de gasto (no ingresos ni transferencias) y "consultar el saldo" es solo el saldo de las cuentas.
@@ -265,7 +265,7 @@ estado: borrador
 
 **Prototipo de la interfaz de usuario**
 
-*Captura pendiente.*
+![CU-003-001 · Registro de un gasto en Telegram, con confirmación previa](../../imagenes/prototipo/cu-003-001-pantalla.jpg){height=11cm}
 
 Ejemplo ilustrativo de conversación en Telegram:
 

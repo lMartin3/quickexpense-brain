@@ -22,7 +22,7 @@ estado: borrador
   - La notificación "Te invitaron a {espacio}" (CU-004-004) abre `/join/<código>`.
 - Duda para el autor: si la persona invitada no tiene cuenta, la crea en Keycloak (el texto de la interfaz dice "La dirección no necesita tener una cuenta todavía"). Si el autorregistro de Keycloak está habilitado es configuración del servidor, no del código. La ficha no detalla cómo se crea la cuenta.
 - Observación: los errores del backend (por ejemplo, "The invitation has expired") se muestran en inglés tal cual.
-- Pendiente: captura de la pantalla (cu-004-005-pantalla.png).
+- Capturas de la aplicación en producción (`release/0.0.6`) con datos ficticios, tomadas el 15/12/2026; están en `imagenes/prototipo/` (ver 10.5.4).
 
 ## Respuesta
 
@@ -163,7 +163,7 @@ estado: borrador
 
 **Prototipo de la interfaz de usuario**
 
-*Captura pendiente.*
+![CU-004-005 · Miembro incorporado después de aceptar la invitación](../../imagenes/prototipo/cu-004-005-pantalla.png)
 
 | Campo | Tipo | Obligatorio | Validación |
 | --- | --- | --- | --- |

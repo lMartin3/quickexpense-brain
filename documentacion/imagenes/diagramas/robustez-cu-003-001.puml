@@ -1,59 +1,89 @@
 @startuml robustez-cu-003-001
-!include _estilo.iuml
-!pragma layout smetana
-top to bottom direction
-skinparam nodesep 15
-skinparam ranksep 20
+!include _robustez.iuml
 title CU-003-001 · Gestionar datos financieros mediante el chatbot
 
 actor Usuario as U
-actor Telegram as T
-actor "API de Anthropic" as A
-actor "API de\ntranscripción" as V
-boundary "Conversación de\nTelegram" as B
-boundary "Interfaz de\nTelegram" as BT
-boundary "Interfaz de\ninterpretación" as BA
-boundary "Interfaz de\ntranscripción" as BV
-control "Recibir y ordenar\nmensajes" as C1
-control "Identificar\nusuario y espacio" as C2
-control "Obtener contenido\nde adjuntos" as C3
-control "Interpretar pedido" as C4
-control "Autorizar y\nejecutar cambios" as C5
-control "Responder o\ninformar demora" as C6
-entity "Usuario" as EU
-entity "Espacio de trabajo" as EW
-entity "Mensaje" as EM
-entity "Documento" as ED
-entity "Cuenta" as EC
-entity "Categoría de\nmovimiento" as EK
-entity "Movimiento" as EJ
-entity "Gasto recurrente" as ER
-entity "Conciliación" as EQ
-U -- B
-T -- BT
-A -- BA
-V -- BV
-B -- C1 : 1–3
-BT -- C1
-C1 -- EM
-C1 -- C2 : 4
-C2 -- EU
-C2 -- EW
-C2 -- C3 : habilitado
-C3 -- BT : descargar adjuntos
-C3 -- BV : audio
-C3 -- BA : imagen / resumen
-C3 -- ED : 5–6
-C3 -- C4 : 7
-C4 -- EM : conversación reciente
-C4 -- BA
-C4 -- C5 : 8–10
-C5 -- EC
-C5 -- EK
-C5 -- EJ
-C5 -- ER
-C5 -- EQ
-C5 -- C6 : 11
-C6 -- B
-C6 -- BT
+
+package "Interfaces" as G_boundary {
+  boundary "Conversación de\nTelegram" as B
+}
+
+package "Controles" as G_control {
+  control "Recibir y ordenar\nmensajes\n<size:10>(pasos 1–3)</size>" as C1
+  control "Identificar\nusuario y espacio\n<size:10>(paso 4)</size>\n<size:10>Continúa si está habilitado</size>" as C2
+  control "Obtener contenido\nde adjuntos\n<size:10>(pasos 5–6)</size>\n<size:10>Descarga adjuntos: audio,</size>\n<size:10>imagen o resumen</size>" as C3
+  control "Interpretar pedido\n<size:10>(paso 7)</size>\n<size:10>Usa conversación reciente</size>" as C4
+  control "Autorizar y\nejecutar cambios\n<size:10>(pasos 8–10)</size>" as C5
+  control "Responder o\ninformar demora\n<size:10>(paso 11)</size>" as C6
+}
+
+package "Entidades" as G_entity {
+  entity "Usuario" as EU
+  entity "Espacio de trabajo" as EW
+  entity "Mensaje" as EM
+  entity "Documento" as ED
+  entity "Cuenta" as EC
+  entity "Categoría de\nmovimiento" as EK
+  entity "Movimiento" as EJ
+  entity "Gasto recurrente" as ER
+  entity "Conciliación" as EQ
+}
+
+package "Sistemas externos" as G_rectangle {
+  boundary "Interfaz de\ntranscripción\n<size:10>Transcribir audio</size>" as BV
+  boundary "Interfaz de\ninterpretación\n<size:10>Solicitar interpretación</size>" as BA
+  boundary "Interfaz de\nTelegram\n<size:10>Enviar / descargar</size>" as BT
+  rectangle "API de Telegram" as T
+  rectangle "API de Anthropic" as A
+  rectangle "API de\ntranscripción" as V
+}
+
+
+' Orden vertical dentro de cada columna; no representa comportamiento.
+T -[hidden]right- A
+A -[hidden]right- V
+
+
+
+
+
+EU -[hidden]right- EW
+EW -[hidden]right- EM
+ED -[hidden]right- EC
+EC -[hidden]right- EK
+EJ -[hidden]right- ER
+ER -[hidden]right- EQ
+EU -[hidden]-> ED
+ED -[hidden]-> EJ
+C6 -[hidden]-> EU
+EQ -[hidden]-> BA
+
+' Colaboraciones y referencias a los pasos del caso de uso.
+U --> B
+BT --> T
+BA --> A
+BV --> V
+B --> C1
+BT --> C1
+C1 -[norank]-> EM
+C1 -down-> C2
+C2 -[norank]-> EU
+C2 -[norank]-> EW
+C2 -down-> C3
+C3 --> BT
+C3 --> BV
+C3 --> BA
+C3 -[norank]-> ED
+C3 -down-> C4
+C4 -[norank]-> EM
+C4 --> BA
+C4 -down-> C5
+C5 -[norank]-> EC
+C5 -[norank]-> EK
+C5 -[norank]-> EJ
+C5 -[norank]-> ER
+C5 -[norank]-> EQ
+C5 -down-> C6
+C6 -[norank]-> B
+C6 --> BT
 @enduml

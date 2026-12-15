@@ -18,7 +18,7 @@ estado: borrador
   - El chatbot tiene la misma búsqueda (`ReadAiToolAdapter.searchEverything`): eso queda en CU-003-002.
 - Observación: el backend no excluye las cuentas de sistema, así que la búsqueda puede mostrar "Saldos iniciales", "Gastos sin registrar" o "Ingresos sin registrar" con el nombre en inglés que les pone el backend (por ejemplo, "Untracked spending (ARS)"; su descripción es "System-generated account"), y abrir su formulario de edición. En el listado de Cuentas esas cuentas no aparecen. ¿Es intencional? (ver también CU-001-001).
 - Observación: el componente está en "002 Movimientos", pero la búsqueda abarca también cuentas, categorías y gastos recurrentes. Si se quiere, podría moverse a otro componente; no lo cambié.
-- Pendiente: captura de la pantalla (cu-002-005-pantalla.png).
+- Capturas de la aplicación en producción (`release/0.0.6`) con datos ficticios, tomadas el 15/12/2026; están en `imagenes/prototipo/` (ver 10.5.4).
 
 ## Respuesta
 
@@ -111,7 +111,7 @@ estado: borrador
 
 **Prototipo de la interfaz de usuario**
 
-*Captura pendiente.*
+![CU-002-005 · Búsqueda en el espacio de trabajo](../../imagenes/prototipo/cu-002-005-pantalla.png)
 
 | Campo | Tipo | Obligatorio | Validación |
 | --- | --- | --- | --- |

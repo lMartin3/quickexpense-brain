@@ -19,7 +19,7 @@ estado: borrador
 - **Posible defecto a verificar:** el formulario manda `description: ""` cuando la descripción queda vacía, y el backend construye `Description("")`, que lanza "Description must not be blank". Según el código, crear o guardar una categoría sin descripción fallaría con un error 400. No lo probé en la aplicación; si se confirma, o se corrige el frontend (mandar `undefined`, como hace el formulario de cuentas) o la ficha tiene que decir que la descripción es obligatoria.
 - No hay control de nombres repetidos entre categorías.
 - Sugerencia: CU-001-002 y CU-001-003 comparten pantalla, formulario y reglas (solo cambia qué referencias impiden eliminar). Podrían unirse en un solo caso de uso "Gestionar categorías" si se quiere achicar el capítulo.
-- Pendiente: captura de la pantalla (cu-001-002-pantalla.png).
+- Capturas de la aplicación en producción (`release/0.0.6`) con datos ficticios, tomadas el 15/12/2026; están en `imagenes/prototipo/` (ver 10.5.4).
 
 ## Respuesta
 
@@ -154,7 +154,9 @@ estado: borrador
 
 **Prototipo de la interfaz de usuario**
 
-*Captura pendiente.*
+![CU-001-002 · Listado de categorías de cuentas](../../imagenes/prototipo/cu-001-002-pantalla.png)
+
+![CU-001-002 · Formulario de una categoría de cuentas](../../imagenes/prototipo/cu-001-002-formulario.png)
 
 | Campo | Tipo | Obligatorio | Validación |
 | --- | --- | --- | --- |

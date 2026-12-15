@@ -21,7 +21,7 @@ estado: borrador
 - Relación propuesta (no agregada): abrir una notificación cambia el espacio de trabajo activo, que es lo que hace CU-004-003. ¿Se modela como «include» de CU-004-003 Cambiar de espacio de trabajo activo?
 - Decisión sobre el límite con CU-008-002: la apertura de una notificación desde un enlace de push, Telegram o email queda acá (camino 1.b), porque es consultar una notificación; la suscripción push del dispositivo queda en CU-008-002, porque es configurar un canal.
 - Duda: el texto que muestra la web para el recordatorio de conciliación ("Hora de conciliar {account}", con los días) no es el mismo que mandan push, Telegram y email (`messages_es.properties`: "Recordatorio: reconciliar {account}", sin los días). ¿Se unifica?
-- Pendiente: captura de la pantalla (cu-008-001-pantalla.png).
+- Capturas de la aplicación en producción (`release/0.0.6`) con datos ficticios, tomadas el 15/12/2026; están en `imagenes/prototipo/` (ver 10.5.4).
 
 ## Respuesta
 
@@ -157,7 +157,13 @@ estado: borrador
 
 **Prototipo de la interfaz de usuario**
 
-*Captura pendiente.*
+![CU-008-001 · Bandeja de notificaciones](../../imagenes/prototipo/cu-008-001-pantalla.png)
+
+![CU-008-001 · Notificaciones recientes desde la campana](../../imagenes/prototipo/cu-008-001-campana.png)
+
+![CU-008-001 · Campana sin notificaciones](../../imagenes/prototipo/cu-008-001-campana-vacia.png)
+
+![CU-008-001 · Bandeja de notificaciones vacía](../../imagenes/prototipo/cu-008-001-vacio.png)
 
 La campana del encabezado despliega las ocho notificaciones más recientes con el botón "Marcar todo como leído" y el enlace "Ver todas las notificaciones"; la página "Notificaciones" muestra la lista completa con el selector "Todas" / "Sin leer" y la paginación, sin campos para completar.
 

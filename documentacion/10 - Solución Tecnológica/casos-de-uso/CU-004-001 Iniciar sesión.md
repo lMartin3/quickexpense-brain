@@ -25,7 +25,7 @@ estado: borrador
 - Observación: si el token de Keycloak no trae correo, la página de inicio no redirige al panel (`session.user.email` es condición en `src/app/page.tsx`). No se verificó qué ve el usuario en ese caso; no se documentó.
 - Observación: el middleware agrega `callbackUrl` al redirigir a `/`, pero `Login.tsx` llama a `signIn("keycloak")` sin pasarlo y la página de inicio redirige siempre a `/dashboard`; por eso la ficha no dice que se vuelva a la página pedida.
 - Posible relación a proponer (no agregada): CU-004-005 usa este caso de uso para volver a la invitación después de iniciar sesión (`signIn("keycloak", { callbackUrl: "/join/<código>/accept" })`).
-- Pendiente: captura de la pantalla (cu-004-001-pantalla.png).
+- Capturas de la aplicación en producción (`release/0.0.6`) con datos ficticios, tomadas el 15/12/2026; están en `imagenes/prototipo/` (ver 10.5.4).
 
 ## Respuesta
 
@@ -109,7 +109,9 @@ estado: borrador
 
 **Prototipo de la interfaz de usuario**
 
-*Captura pendiente.*
+![CU-004-001 · Página de inicio de la aplicación](../../imagenes/prototipo/cu-004-001-pantalla.png)
+
+![CU-004-001 · Inicio de sesión en el servidor de identidad](../../imagenes/prototipo/cu-004-001-keycloak.png)
 
 La página de inicio no tiene formulario propio: muestra el título "Panel de QuickExpense", el botón "Iniciar sesión con Keycloak" y los selectores de idioma y de tema; las credenciales se ingresan en la pantalla de Keycloak.
 

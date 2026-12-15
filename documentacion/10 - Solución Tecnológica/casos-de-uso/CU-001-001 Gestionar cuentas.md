@@ -26,7 +26,7 @@ estado: borrador
 - Duda para el autor: ¿las cuentas de sistema deberían poder editarse? Hoy el backend lo permite y la interfaz solo las oculta del listado.
 - Duda para el autor: el saldo inicial de una cuenta de **Pasivo** se registra como débito a la cuenta (igual que en un Activo), y según el comentario de `AccountType` un débito disminuye un pasivo. Verificar si el saldo inicial de una deuda queda con el signo correcto.
 - No hay control de nombres repetidos entre cuentas.
-- Pendiente: captura de la pantalla (cu-001-001-pantalla.png).
+- Capturas de la aplicación en producción (`release/0.0.6`) con datos ficticios, tomadas el 15/12/2026; están en `imagenes/prototipo/` (ver 10.5.4).
 
 ## Respuesta
 
@@ -37,6 +37,7 @@ estado: borrador
 | Versión | Responsable | Descripción de la Revisión | Fecha |
 | --- | --- | --- | --- |
 | 1.0 | Martín Luraschi | Versión inicial | 14/12/2026 |
+| 1.1 | Martín Luraschi | Listado agrupado por categoría, a partir de la revisión con usuarios (10.5.5) | 15/12/2026 |
 
 **Ficha del caso de uso**
 
@@ -62,7 +63,7 @@ estado: borrador
 | N.° | Actor | Acción |
 | -- | --- | ---------------- |
 | 1 | Usuario | Selecciona "Cuentas" en el menú. |
-| 2 | Sistema | Muestra las cuentas del espacio de trabajo ordenadas por nombre, con pestañas por tipo (Todas, Activo, Pasivo, Ingreso, Gasto) y la cantidad de cuentas de cada una. |
+| 2 | Sistema | Muestra las cuentas del espacio de trabajo agrupadas por categoría, en grupos que se pueden contraer, ordenados por el nombre de la categoría y con las cuentas sin categoría al final, en el grupo "Sin categoría"; arriba, pestañas por tipo (Todas, Activo, Pasivo, Ingreso, Gasto) con la cantidad de cuentas de cada una. |
 | 3 | Usuario | Selecciona "Nueva cuenta". |
 | 4 | Sistema | Muestra el formulario de alta, con el tipo de cuenta de la pestaña activa ya seleccionado. |
 | 5 | Usuario | Elige el tipo de cuenta, ingresa el nombre, la descripción, la moneda, la categoría y, si el tipo lo admite, el saldo inicial. |
@@ -162,7 +163,11 @@ estado: borrador
 
 **Prototipo de la interfaz de usuario**
 
-*Captura pendiente.*
+![CU-001-001 · Listado de cuentas agrupadas por categoría](../../imagenes/prototipo/cu-001-001-pantalla.png)
+
+![CU-001-001 · Errores de validación al crear una cuenta](../../imagenes/prototipo/cu-001-001-error.png)
+
+![CU-001-001 · Formulario de una cuenta nueva](../../imagenes/prototipo/cu-001-001-formulario.png)
 
 | Campo | Tipo | Obligatorio | Validación |
 | --- | --- | --- | --- |

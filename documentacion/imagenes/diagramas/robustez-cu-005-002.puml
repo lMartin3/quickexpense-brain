@@ -1,36 +1,53 @@
 @startuml robustez-cu-005-002
-!include _estilo.iuml
-!pragma layout smetana
-top to bottom direction
-skinparam nodesep 15
-skinparam ranksep 20
+!include _robustez.iuml
 title CU-005-002 · Confirmar u omitir el pago de un gasto recurrente
 
 actor Usuario as U
-boundary "Detalle de gasto\nrecurrente" as B
-boundary "Editar / agregar\nocurrencia" as BE
-boundary "Confirmación de\nomisión" as BC
-control "Consultar\nocurrencias y\npagos posibles" as C1
-control "Validar pago y\nconfirmar\nocurrencia" as C2
-control "Omitir o dejar\npendiente" as C3
-entity "Gasto recurrente" as ER
-entity "Ocurrencia de\ngasto recurrente" as EO
-entity "Movimiento" as EJ
-U -- B
-U -- BE
-U -- BC
-B -- C1 : 1–2
-BE -- C1 : 3–6
-C1 -- ER
-C1 -- EO
-C1 -- EJ
-BE -- C2 : 7–9
-C2 -- ER
-C2 -- EO
-C2 -- EJ
-C2 -- BE : resultado
-BC -- C3 : 3.a–b
-BE -- C3 : 3.c
-C3 -- EO
-C3 -- B
+
+package "Interfaces" as G_boundary {
+  boundary "Detalle de gasto\nrecurrente" as B
+  boundary "Editar / agregar\nocurrencia\n<size:10>Muestra el resultado</size>" as BE
+  boundary "Confirmación de\nomisión" as BC
+}
+
+package "Controles" as G_control {
+  control "Consultar\nocurrencias y\npagos posibles\n<size:10>(pasos 1–2, 3–6)</size>" as C1
+  control "Validar pago y\nconfirmar\nocurrencia\n<size:10>(pasos 7–9)</size>" as C2
+  control "Omitir o dejar\npendiente\n<size:10>(pasos 3.a–b, 3.c)</size>" as C3
+}
+
+package "Entidades" as G_entity {
+  entity "Gasto recurrente" as ER
+  entity "Ocurrencia de\ngasto recurrente" as EO
+  entity "Movimiento" as EJ
+}
+
+
+' Orden vertical dentro de cada columna; no representa comportamiento.
+B -[hidden]right- BE
+BE -[hidden]right- BC
+ER -[hidden]right- EO
+EO -[hidden]right- EJ
+
+C1 -[hidden]down- C2
+C2 -[hidden]down- C3
+
+' Colaboraciones y referencias a los pasos del caso de uso.
+U --> B
+U --> BE
+U --> BC
+B --> C1
+BE --> C1
+C1 --> ER
+C1 --> EO
+C1 --> EJ
+BE --> C2
+C2 --> ER
+C2 --> EO
+C2 --> EJ
+C2 -[norank]-> BE
+BC --> C3
+BE --> C3
+C3 --> EO
+C3 -[norank]-> B
 @enduml

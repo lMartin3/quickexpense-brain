@@ -24,7 +24,7 @@ estado: borrador
   - Desempate (`BEST_FIRST`): la descripción del movimiento contiene el nombre del gasto (sin mayúsculas ni acentos) → misma categoría → menos días de diferencia → menor diferencia relativa de monto. Si los dos mejores empatan, no confirma.
   - Si el movimiento ya paga una ocurrencia, no hace nada. Al editar un movimiento, `RecurringExpensePayments.sync` corre antes: si la edición desconfirmó la ocurrencia, el reconocimiento vuelve a buscar una.
 - Asistente de IA: la descripción de `createJournalEntry` y `updateJournalEntry` en `WriteAiToolAdapter` advierte que la ocurrencia se confirma sola.
-- Pendiente: captura de la pantalla (cu-005-004-pantalla.png).
+- Capturas de la aplicación en producción (`release/0.0.6`) con datos ficticios, tomadas el 15/12/2026; están en `imagenes/prototipo/` (ver 10.5.4).
 
 ## Respuesta
 
@@ -123,7 +123,7 @@ estado: borrador
 
 **Prototipo de la interfaz de usuario**
 
-*Captura pendiente.*
+![CU-005-004 · Ocurrencia confirmada automáticamente por un movimiento](../../imagenes/prototipo/cu-005-004-pantalla.png)
 
 El caso de uso no tiene pantalla propia: el resultado se ve en la tabla "Ocurrencias" del detalle del gasto recurrente, donde la ocurrencia aparece con el estado Confirmada, su monto real, su fecha real y el enlace "Ver movimiento".
 

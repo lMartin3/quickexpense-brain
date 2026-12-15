@@ -25,7 +25,7 @@ estado: borrador
 - Observación: los mensajes de error del backend (por ejemplo, "... already has a pending invitation ...") se muestran en inglés tal cual (`useErrorMessage`). La ficha los describe en lenguaje de usuario.
 - Duda para el autor: el frontend limita la validez a 28 días aunque el backend acepta hasta un mes calendario. Se documentó el formulario (28 días) y la regla del backend (un mes).
 - Observación: el correo en español usa voseo ("escaneá", "podés"), mientras que la interfaz usa tuteo ("Selecciona", "Ingresa"). No afecta la ficha.
-- Pendiente: captura de la pantalla (cu-004-004-pantalla.png).
+- Capturas de la aplicación en producción (`release/0.0.6`) con datos ficticios, tomadas el 15/12/2026; están en `imagenes/prototipo/` (ver 10.5.4).
 
 ## Respuesta
 
@@ -174,7 +174,9 @@ estado: borrador
 
 **Prototipo de la interfaz de usuario**
 
-*Captura pendiente.*
+![CU-004-004 · Invitación de un miembro por correo electrónico](../../imagenes/prototipo/cu-004-004-pantalla.png)
+
+![CU-004-004 · Invitación pendiente en la gestión de miembros](../../imagenes/prototipo/cu-004-004-pendiente.png)
 
 | Campo | Tipo | Obligatorio | Validación |
 | --- | --- | --- | --- |

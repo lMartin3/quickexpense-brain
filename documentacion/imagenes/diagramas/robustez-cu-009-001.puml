@@ -1,51 +1,77 @@
 @startuml robustez-cu-009-001
-!include _estilo.iuml
-!pragma layout smetana
-top to bottom direction
-skinparam nodesep 15
-skinparam ranksep 20
+!include _robustez.iuml
+skinparam packageStyle rectangle
 title CU-009-001 · Conciliar cuenta
 
 actor Usuario as U
-boundary "Nueva conciliación" as B
-boundary "Detalle de\nconciliación" as BD
-boundary "Confirmación de\naplicación /\ndescarte" as BC
-boundary "Conversación de\nTelegram" as BT
-control "Crear borrador y\nproponer ajuste" as C1
-control "Revisar propuestas\ny recalcular\ndiferencia" as C2
-control "Validar y aplicar\ncambios aceptados" as C3
-control "Descartar\nconciliación" as C4
-control "Interpretar pedido\npor chat" as C5
-entity "Cuenta" as EC
-entity "Conciliación" as ER
-entity "Elemento de\nconciliación" as EI
-entity "Movimiento" as EJ
-entity "Notificación" as EN
-U -- B
-U -- BD
-U -- BC
-U -- BT
-BT -- C5 : 1.b–c
-C5 -- C1
-C5 -- C2
-C5 -- C3
-C5 -- C4
-B -- C1 : 1–4
-C1 -- EC
-C1 -- ER
-C1 -- EI
-BD -- C2 : 5–6
-C2 -- ER
-C2 -- EI
-C2 -- EJ
-BC -- C3 : 7–10
-C3 -- ER
-C3 -- EI
-C3 -- EJ
-C3 -- EC
-C3 -- EN : dar recordatorios por leídos
-C3 -- BD
-BC -- C4 : 7.b
-C4 -- ER
-C4 -- BD
+
+package "Interfaces" as G_boundary {
+  boundary "Nueva conciliación" as B
+  boundary "Detalle de\nconciliación" as BD
+  boundary "Confirmación de\naplicación /\ndescarte" as BC
+  boundary "Conversación de\nTelegram" as BT
+}
+
+package "Controles" as G_control {
+  control "Crear borrador y\nproponer ajuste\n<size:10>(pasos 1–4)</size>" as C1
+  control "Revisar propuestas\ny recalcular\ndiferencia\n<size:10>(pasos 5–6)</size>" as C2
+  control "Validar y aplicar\ncambios aceptados\n<size:10>(pasos 7–10)</size>\n<size:10>Da recordatorios por leídos</size>" as C3
+  control "Descartar\nconciliación\n<size:10>(paso 7.b)</size>" as C4
+  control "Interpretar pedido\npor chat\n<size:10>(pasos 1.b–c)</size>" as C5
+}
+
+package "Entidades" as G_entity {
+  entity "Cuenta" as EC
+  entity "Conciliación" as ER
+  entity "Elemento de\nconciliación" as EI
+  entity "Movimiento" as EJ
+  entity "Notificación" as EN
+}
+
+
+' Orden vertical dentro de cada columna; no representa comportamiento.
+B -[hidden]right- BD
+BD -[hidden]right- BC
+BC -[hidden]right- BT
+
+C1 -[hidden]down- C2
+C2 -[hidden]down- C3
+C3 -[hidden]down- C4
+C4 -[hidden]down- C5
+
+C5 -[hidden]-> EC
+
+EC -[hidden]right- ER
+EI -[hidden]right- EJ
+EC -[hidden]-> EI
+EI -[hidden]-> EN
+
+' Colaboraciones y referencias a los pasos del caso de uso.
+U --> B
+U --> BD
+U --> BC
+U --> BT
+BT --> C5
+C5 -[norank]-> C1
+C5 -[norank]-> C2
+C5 -[norank]-> C3
+C5 -[norank]-> C4
+B --> C1
+C1 --> EC
+C1 --> ER
+C1 --> EI
+BD --> C2
+C2 -[norank]-> ER
+C2 -[norank]-> EI
+C2 -[norank]-> EJ
+BC --> C3
+C3 -[norank]-> ER
+C3 -[norank]-> EI
+C3 -[norank]-> EJ
+C3 -[norank]-> EC
+C3 -[norank]-> EN
+C3 -[norank]left-> BD
+BC --> C4
+C4 --> ER
+C4 -[norank]-> BD
 @enduml

@@ -1,47 +1,75 @@
 @startuml robustez-cu-005-003
-!include _estilo.iuml
-!pragma layout smetana
-top to bottom direction
-skinparam nodesep 15
-skinparam ranksep 20
+!include _robustez.iuml
+skinparam packageStyle rectangle
 title CU-005-003 · Generar ocurrencias pendientes de gastos recurrentes
 
 actor Tiempo as T
-actor Usuario as U
-actor Telegram as TG
-actor "Servidor de correo" as MAIL
-boundary "Disparador\nprogramado" as B
-boundary "Bandeja de\nnotificaciones" as BN
-boundary "Interfaz de\nTelegram" as BT
-boundary "Interfaz de correo" as BM
-control "Generar\nocurrencias\nvencidas" as C1
-control "Seleccionar\npendientes para\navisar" as C2
-control "Notificar\nvencimientos" as C3
-entity "Espacio de trabajo" as EW
-entity "Gasto recurrente" as ER
-entity "Regla de\nrecurrencia" as EG
-entity "Ocurrencia de\ngasto recurrente" as EO
-entity "Notificación" as EN
-entity "Preferencia de\nnotificación" as EP
-entity "Usuario" as EU
-T -- B
-B -- C1 : 1–4
-C1 -- EW
-C1 -- ER
-C1 -- EG
-C1 -- EO
-C1 -- C2 : 5
-C2 -- EW
-C2 -- ER
-C2 -- EO
-C2 -- C3 : 6
-C3 -- EN
-C3 -- EP
-C3 -- EU
-C3 -- BN
-C3 -- BT
-C3 -- BM
-U -- BN
-TG -- BT
-MAIL -- BM
+
+package "Interfaces" as G_boundary {
+  boundary "Disparador\nprogramado" as B
+  boundary "Bandeja de\nnotificaciones\n<size:10>Aviso al destinatario</size>" as BN
+}
+
+package "Controles" as G_control {
+  control "Generar\nocurrencias\nvencidas\n<size:10>(pasos 1–4)</size>" as C1
+  control "Seleccionar\npendientes para\navisar\n<size:10>(paso 5)</size>" as C2
+  control "Notificar\nvencimientos\n<size:10>(paso 6)</size>" as C3
+}
+
+package "Entidades\n " as G_entity {
+  entity "Espacio de trabajo" as EW
+  entity "Gasto recurrente" as ER
+  entity "Regla de\nrecurrencia" as EG
+  entity "Ocurrencia de\ngasto recurrente" as EO
+  entity "Notificación" as EN
+  entity "Preferencia de\nnotificación" as EP
+  entity "Usuario" as EU
+}
+
+package "Sistemas externos" as G_rectangle {
+  boundary "Interfaz de correo\n<size:10>Entrega de correo</size>" as BM
+  boundary "Interfaz de\nTelegram\n<size:10>Enviar / descargar</size>" as BT
+  rectangle "API de Telegram" as TG
+  rectangle "Servidor de correo" as MAIL
+}
+
+actor "Usuario\n(destinatario)" as U
+
+
+' Orden vertical dentro de cada columna; no representa comportamiento.
+B -[hidden]right- BN
+TG -[hidden]right- MAIL
+
+EW -[hidden]right- ER
+ER -[hidden]right- EG
+EG -[hidden]right- EO
+EN -[hidden]right- EP
+EP -[hidden]right- EU
+EW -[hidden]-> EN
+
+EU -[hidden]-> TG
+
+
+
+' Colaboraciones y referencias a los pasos del caso de uso.
+T --> B
+B --> C1
+C1 --> EW
+C1 --> ER
+C1 --> EG
+C1 --> EO
+C1 -down-> C2
+C2 --> EW
+C2 --> ER
+C2 --> EO
+C2 -down-> C3
+C3 --> EN
+C3 --> EP
+C3 --> EU
+C3 -[norank]-> BN
+C3 --> BT
+C3 --> BM
+BN --> U
+BT --> TG
+BM --> MAIL
 @enduml

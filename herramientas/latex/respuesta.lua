@@ -122,7 +122,7 @@ function Pandoc(doc)
   return pandoc.Pandoc(respuesta, meta)
 end
 
--- Las imágenes se buscan por nombre en documentacion/imagenes y en documentacion/imagenes/diagramas
+-- Las imágenes se buscan por nombre en documentacion/imagenes, documentacion/imagenes/diagramas y documentacion/imagenes/prototipo
 -- (ver \graphicspath en main.tex). Los diagramas se enlazan en SVG (Obsidian los muestra) y en el PDF
 -- se usa la versión .pdf que genera herramientas/diagramas.sh.
 function Image(img)

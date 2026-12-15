@@ -10,15 +10,15 @@
           {
             "id": "44d356abad6c8558",
             "type": "leaf",
+            "pinned": true,
             "state": {
-              "type": "markdown",
+              "type": "pdf",
               "state": {
-                "file": "documentacion/10 - Solución Tecnológica/10.6.2.2 Diagrama de despliegue.md",
-                "mode": "source",
-                "source": false
+                "file": "latex/build/main.pdf"
               },
-              "icon": "lucide-file",
-              "title": "10.6.2.2 Diagrama de despliegue"
+              "pinned": true,
+              "icon": "lucide-file-text",
+              "title": "main"
             }
           },
           {
@@ -55,15 +55,30 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "documentacion/10 - Solución Tecnológica/10.4.2 Requerimientos funcionales.md",
+                "file": "documentacion/10 - Solución Tecnológica/10.5.4 Prototipo de la interfaz de usuario.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "10.4.2 Requerimientos funcionales"
+              "title": "10.5.4 Prototipo de la interfaz de usuario"
+            }
+          },
+          {
+            "id": "b271a453e54ba802",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "documentacion/10 - Solución Tecnológica/10.7.4 Revisión del diseño crítico (hito CDR).md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "10.7.4 Revisión del diseño crítico (hito CDR)"
             }
           }
-        ]
+        ],
+        "currentTab": 4
       }
     ],
     "direction": "vertical"
@@ -125,7 +140,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 482.76953125
   },
   "right": {
     "id": "2ecc484212f49697",
@@ -230,23 +245,39 @@
       "bases:Create new base": false
     }
   },
-  "active": "44d356abad6c8558",
+  "active": "b271a453e54ba802",
   "lastOpenFiles": [
-    "latex/build/xelatex305695.fls",
-    "latex/build/xelatex305685.fls",
+    "latex/build/xelatex114777.fls",
+    "latex/build/xelatex114775.fls",
+    "latex/build/xelatex108107.fls",
+    "latex/build/xelatex108106.fls",
+    "latex/build/xelatex105509.fls",
+    "latex/build/xelatex105452.fls",
+    "latex/build/xelatex105252.fls",
+    "latex/build/xelatex105244.fls",
+    "documentacion/imagenes/diagramas/robustez-cu-009-003.pdf",
+    "documentacion/imagenes/diagramas/robustez-cu-009-003.svg",
+    "documentacion/imagenes/diagramas/robustez-cu-008-002.pdf",
+    "documentacion/imagenes/diagramas/robustez-cu-008-002.svg",
+    "documentacion/imagenes/diagramas/robustez-cu-008-001.pdf",
+    "documentacion/imagenes/diagramas/robustez-cu-008-001.svg",
+    "documentacion/imagenes/diagramas/robustez-cu-007-001.svg",
+    "documentacion/imagenes/diagramas/robustez-cu-006-001.svg",
+    "documentacion/imagenes/diagramas/robustez-cu-003-003.svg",
+    "documentacion/imagenes/diagramas/robustez-cu-003-002.svg",
+    "documentacion/imagenes/diagramas/robustez-cu-004-008.svg",
+    "documentacion/imagenes/diagramas/robustez-cu-004-007.svg",
+    "documentacion/imagenes/diagramas/robustez-cu-004-006.svg",
+    "documentacion/10 - Solución Tecnológica/10.7.3 Patrones de diseño.md",
+    "documentacion/10 - Solución Tecnológica/10.7.1 Diagramas de secuencia.md",
+    "documentacion/10 - Solución Tecnológica/10.5.4 Prototipo de la interfaz de usuario.md",
+    "documentacion/10 - Solución Tecnológica/10.8.2 Matriz de trazabilidad.md",
+    "documentacion/05 - Plan de Acción/5.2 Programas específicos de acción.md",
+    "documentacion/05 - Plan de Acción/5.1 Programas generales de acción.md",
+    "documentacion/10 - Solución Tecnológica/10.6.2.2 Diagrama de despliegue.md",
     "documentacion/10 - Solución Tecnológica/10.6.2.1 Diagrama de componentes.md",
     "documentacion/10 - Solución Tecnológica/10.6.2 Arquitectura.md",
-    "latex/build/xelatex303141.fls",
-    "latex/build/xelatex300158.fls",
-    "latex/build/xelatex298694.fls",
-    "latex/build/xelatex298676.fls",
-    "latex/build/xelatex292737.fls",
-    "latex/build/xelatex292729.fls",
-    "latex/build/xelatex288003.fls",
-    "latex/build/xelatex287992.fls",
-    "latex/build/xelatex285358.fls",
     "documentacion/10 - Solución Tecnológica/10.4.2 Requerimientos funcionales.md",
-    "documentacion/10 - Solución Tecnológica/10.5.4 Prototipo de la interfaz de usuario.md",
     "documentacion/10 - Solución Tecnológica/10.4.3 Requerimientos no funcionales.md",
     "documentacion/10 - Solución Tecnológica/10.4.6 Definiciones, acrónimos y abreviaciones.md",
     "documentacion/10 - Solución Tecnológica/10.5.3 Modelo de dominio.md",
@@ -258,25 +289,9 @@
     "documentacion/10 - Solución Tecnológica/10.4.4 Criterios de aceptación.md",
     "documentacion/10 - Solución Tecnológica/10.8.1 Especificación de casos de prueba y testing estructural.md",
     "documentacion/10 - Solución Tecnológica/10.6.1 Diagramas de robustez.md",
-    "documentacion/10 - Solución Tecnológica/10.6.2.2 Diagrama de despliegue.md",
     "documentacion/10 - Solución Tecnológica/10.6.2.3 Decisiones de arquitectura.md",
     "documentacion/10 - Solución Tecnológica/10.1 Carátula.md",
     "documentacion/10 - Solución Tecnológica/10.2 Índice.md",
-    "documentacion/10 - Solución Tecnológica/10.3 Historial de revisión.md",
-    "documentacion/10 - Solución Tecnológica/10.4.1 Propuesta de valor del proyecto para la empresa.md",
-    "documentacion/imagenes/diagramas/secuencia-cu-009-002-extraccion.svg",
-    "documentacion/imagenes/diagramas/secuencia-cu-009-002-comparacion.svg",
-    "documentacion/imagenes/diagramas/secuencia-cu-009-001-revision.svg",
-    "documentacion/imagenes/diagramas/secuencia-cu-009-001-borrador.svg",
-    "documentacion/imagenes/diagramas/secuencia-cu-009-001-aplicacion.svg",
-    "documentacion/imagenes/diagramas/secuencia-cu-007-003-inflacion.svg",
-    "documentacion/imagenes/diagramas/secuencia-cu-007-003-envio.svg",
-    "documentacion/imagenes/diagramas/secuencia-cu-007-002-pdf.svg",
-    "documentacion/imagenes/diagramas/secuencia-cu-007-002-generacion.svg",
-    "documentacion/imagenes/diagramas/secuencia-cu-005-004-candidatos.svg",
-    "documentacion/10 - Solución Tecnológica/_Registro de diagramas.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-009-001 Conciliar cuenta.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-008-002 Configurar preferencias de notificación.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-007-003 Enviar el reporte mensual automáticamente.md"
+    "documentacion/10 - Solución Tecnológica/10.3 Historial de revisión.md"
   ]
 }

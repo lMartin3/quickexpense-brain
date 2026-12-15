@@ -22,7 +22,7 @@ estado: borrador
 - Frontend: `src/app/dashboard/recurring-expenses/page.tsx` (lista), `edit/EditRecurringExpense.tsx` (formulario), `view/ViewRecurringExpense.tsx` (detalle). Textos en `messages/es/recurringExpenses.json`.
 - **Hallazgo (14/12/2026):** el formulario web no tiene los campos "días de anticipación" (`leadDays`) ni "completar historial" (`backfill`): solo se pueden indicar mediante el chatbot. Como la edición web reemplaza el gasto entero y `leadDays` vale 0 por defecto, **editar desde la web un gasto que tenía días de anticipación los vuelve a 0**. Decidir si se agregan al formulario o si se documenta como limitación.
 - Duda: los errores del backend (por ejemplo, cuenta de origen de tipo incorrecto) se muestran en el frontend con el texto del backend, en inglés. En la ficha se describe como "informa el error".
-- Pendiente: captura de la pantalla (cu-005-001-pantalla.png).
+- Capturas de la aplicación en producción (`release/0.0.6`) con datos ficticios, tomadas el 15/12/2026; están en `imagenes/prototipo/` (ver 10.5.4).
 
 ## Respuesta
 
@@ -190,7 +190,9 @@ estado: borrador
 
 **Prototipo de la interfaz de usuario**
 
-*Captura pendiente.*
+![CU-005-001 · Listado de gastos recurrentes](../../imagenes/prototipo/cu-005-001-pantalla.png)
+
+![CU-005-001 · Formulario de un gasto recurrente](../../imagenes/prototipo/cu-005-001-formulario.png)
 
 | Campo | Tipo | Obligatorio | Validación |
 | --- | --- | --- | --- |

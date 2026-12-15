@@ -22,7 +22,7 @@ estado: borrador
   - Las cuentas de **Pasivo** no se ofrecen en ningún tipo: no se puede registrar con la carga rápida un gasto pagado con tarjeta de crédito ni el pago de la tarjeta. ¿Es intencional?
   - La lista filtra solo por tipo, sin excluir cuentas de sistema: como destino de un Gasto aparece "Gastos sin registrar (moneda)" y como origen de un Ingreso aparece "Ingresos sin registrar (moneda)" (cuentas que crea la conciliación). En el formulario completo (CU-002-001) esas cuentas no se ofrecen. ¿Es intencional?
 - Propuesta de relación: CU-005-004 podría ser «extend» también de este caso de uso (ver nota en CU-002-001).
-- Pendiente: captura de la pantalla (cu-002-002-pantalla.png).
+- Capturas de la aplicación en producción (`release/0.0.6`) con datos ficticios, tomadas el 15/12/2026; están en `imagenes/prototipo/` (ver 10.5.4).
 
 ## Respuesta
 
@@ -132,7 +132,7 @@ estado: borrador
 
 **Prototipo de la interfaz de usuario**
 
-*Captura pendiente.*
+![CU-002-002 · Carga rápida de un gasto](../../imagenes/prototipo/cu-002-002-pantalla.png)
 
 | Campo | Tipo | Obligatorio | Validación |
 | --- | --- | --- | --- |

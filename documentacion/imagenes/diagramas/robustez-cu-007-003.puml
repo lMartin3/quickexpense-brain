@@ -1,52 +1,79 @@
 @startuml robustez-cu-007-003
-!include _estilo.iuml
-!pragma layout smetana
-top to bottom direction
-skinparam nodesep 15
-skinparam ranksep 20
+!include _robustez.iuml
 title CU-007-003 · Enviar el reporte mensual automáticamente
 
 actor Tiempo as T
-actor Usuario as U
-actor "API de indicadores" as A
-actor Telegram as TG
-actor "Servidor de correo" as MAIL
-boundary "Disparador\nprogramado" as B
-boundary "Interfaz de\nindicadores" as BI
-boundary "Bandeja de\nnotificaciones" as BN
-boundary "Interfaz de\nTelegram" as BT
-boundary "Interfaz de correo" as BM
-control "Seleccionar\nespacios y envíos\npendientes" as C1
-control "Generar reporte\nmensual" as C2
-control "Consultar\ninflación y\npreparar reenvío" as C3
-control "Notificar reporte\ny entregar PDF" as C4
-entity "Espacio de trabajo" as EW
-entity "Período" as EP
-entity "Reporte de gastos" as ER
-entity "Índice de\ninflación" as EI
-entity "Usuario" as EU
-entity "Notificación" as EN
-entity "Preferencia de\nnotificación" as EF
-T -- B
-B -- C1 : 1–2
-C1 -- EW
-C1 -- EP
-C1 -- C2 : 3
-C2 -- ER
-C2 -- C4 : 4–6
-C1 -- C3 : 7–10
-C3 -- BI
-A -- BI
-C3 -- EI
-C3 -- C2 : regenerar con inflación
-C3 -- C4 : 11
-C4 -- EU
-C4 -- EN
-C4 -- EF
-C4 -- BN
-C4 -- BT
-C4 -- BM
-U -- BN
-TG -- BT
-MAIL -- BM
+
+package "Interfaces" as G_boundary {
+  boundary "Disparador\nprogramado" as B
+  boundary "Bandeja de\nnotificaciones\n<size:10>Aviso al destinatario</size>" as BN
+}
+
+package "Controles" as G_control {
+  control "Seleccionar\nespacios y envíos\npendientes\n<size:10>(pasos 1–2)</size>" as C1
+  control "Generar reporte\nmensual\n<size:10>(paso 3)</size>\n<size:10>Regeneración con inflación</size>" as C2
+  control "Consultar\ninflación y\npreparar reenvío\n<size:10>(pasos 7–10)</size>" as C3
+  control "Notificar reporte\ny entregar PDF\n<size:10>(pasos 4–6, 11)</size>" as C4
+}
+
+package "Entidades" as G_entity {
+  entity "Espacio de trabajo" as EW
+  entity "Período" as EP
+  entity "Reporte de gastos" as ER
+  entity "Índice de\ninflación" as EI
+  entity "Usuario" as EU
+  entity "Notificación" as EN
+  entity "Preferencia de\nnotificación" as EF
+}
+
+package "Sistemas externos" as G_rectangle {
+  boundary "Interfaz de correo\n<size:10>Entrega de correo</size>" as BM
+  boundary "Interfaz de\nTelegram\n<size:10>Enviar / descargar</size>" as BT
+  boundary "Interfaz de\nindicadores\n<size:10>Consultar índice</size>" as BI
+  rectangle "API de indicadores" as A
+  rectangle "API de Telegram" as TG
+  rectangle "Servidor de correo" as MAIL
+}
+
+actor "Usuario\n(destinatario)" as U
+
+
+' Orden vertical dentro de cada columna; no representa comportamiento.
+A -[hidden]right- TG
+TG -[hidden]right- MAIL
+
+EW -[hidden]right- EP
+EP -[hidden]right- ER
+ER -[hidden]right- EI
+EU -[hidden]right- EN
+EN -[hidden]right- EF
+EW -[hidden]-> EU
+
+EF -[hidden]-> A
+
+C2 -[hidden]down- C3
+
+' Colaboraciones y referencias a los pasos del caso de uso.
+T --> B
+B --> C1
+C1 --> EW
+C1 --> EP
+C1 -down-> C2
+C2 --> ER
+C2 -down-> C4
+C1 -down-> C3
+C3 --> BI
+BI --> A
+C3 --> EI
+C3 -[norank]-> C2
+C3 -down-> C4
+C4 --> EU
+C4 --> EN
+C4 --> EF
+C4 -[norank]-> BN
+C4 --> BT
+C4 --> BM
+BN --> U
+BT --> TG
+BM --> MAIL
 @enduml

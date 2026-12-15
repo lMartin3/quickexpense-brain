@@ -20,7 +20,7 @@ estado: borrador
 - El espacio activo es por navegador (cookie), no se guarda en el servidor. El chatbot de Telegram no usa el espacio activo: usa el espacio por defecto del chatbot de las preferencias (CU-004-007).
 - Desde el selector también se llega a crear un espacio (CU-004-002) y a "Configuración del espacio" (lápiz por espacio, solo si el usuario puede administrarlo; al editar otro espacio, primero lo selecciona como activo).
 - No hay endpoint ni comando propio: el cambio es del frontend; el backend solo valida la cabecera en cada solicitud. No hay registro de auditoría del cambio.
-- Pendiente: captura de la pantalla (cu-004-003-pantalla.png).
+- Capturas de la aplicación en producción (`release/0.0.6`) con datos ficticios, tomadas el 15/12/2026; están en `imagenes/prototipo/` (ver 10.5.4).
 
 ## Respuesta
 
@@ -96,7 +96,7 @@ estado: borrador
 
 **Prototipo de la interfaz de usuario**
 
-*Captura pendiente.*
+![CU-004-003 · Selector de espacio de trabajo](../../imagenes/prototipo/cu-004-003-pantalla.png)
 
 El caso de uso no tiene formulario: el selector de la barra lateral muestra el espacio activo (nombre, color y descripción) y, al abrirse, la lista de espacios con una marca en el activo, un botón de edición en los que el usuario administra y las opciones "Crear espacio de trabajo" y "Configuración del espacio".
 

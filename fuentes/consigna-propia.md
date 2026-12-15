@@ -6,6 +6,7 @@ El capítulo 10 se reestructuró:
   - se quitaron los puntos técnicos que el checklist no pide: requisitos y descripción del entorno
     (10.4.5), mapa de navegación (10.5.1.1), índice de casos de uso (10.5.2), diagrama de paquetes
     (10.5.5) y DER con diccionario de datos (10.5.8).
+  - 10.6.1 (15/12/2026): los diagramas de robustez se limitan a los casos de uso core.
 Cada punto del capítulo 10 indica su origen: [Consigna x.y] o [Checklist NN · grupo].
 Los "Criterios de control" son los ítems del checklist que el profesor verifica: para cada uno hay
 que poder señalar la evidencia dentro del documento (página, sección, tabla, figura o anexo).
@@ -803,6 +804,9 @@ acciones.
 • Una frontera clara por pantalla o interfaz. Los nombres coinciden con prototipo y texto.
 • Entidades consistentes con el dominio. Toda entidad está en el modelo actualizado.
 • Controles cubren cursos básicos y alternativos. Sin asignar todavía métodos ni algoritmos.
+Alcance (decisión del autor, 15/12/2026): solo se diagraman los casos de uso core
+(CU-003-001, CU-007-002/003, CU-005-001/002/003/004 y CU-009-001/002), no todos los casos de uso
+especificados.
 10.6.2 Arquitectura
 [Checklist 05 · Arquitectura] [Descripción: la estructura de la solución y las decisiones técnicas,
 separadas en vistas: la vista funcional (qué componentes ofrecen qué funciones), la vista de datos (cómo

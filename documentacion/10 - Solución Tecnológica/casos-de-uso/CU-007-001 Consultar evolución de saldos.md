@@ -23,7 +23,7 @@ estado: borrador
   - Los totales por moneda suman los saldos de activos y pasivos tal como vienen (los pasivos con saldo deudor negativo restan). El comentario del frontend dice que incluye cuentas de patrimonio, pero el endpoint solo devuelve activos y pasivos.
   - El gráfico dibuja todas las cuentas de activo en el mismo eje aunque tengan monedas distintas.
   - La consigna del CU dice "por cuenta, total, por moneda": el historial es por cuenta (una serie por cuenta de activo), no hay serie del total en el tiempo; el total por moneda es solo del saldo actual.
-- Pendiente: captura de la pantalla (cu-007-001-pantalla.png).
+- Capturas de la aplicación en producción (`release/0.0.6`) con datos ficticios, tomadas el 15/12/2026; están en `imagenes/prototipo/` (ver 10.5.4).
 
 ## Respuesta
 
@@ -106,7 +106,7 @@ estado: borrador
 
 **Prototipo de la interfaz de usuario**
 
-*Captura pendiente.*
+![CU-007-001 · Evolución de saldos](../../imagenes/prototipo/cu-007-001-pantalla.png)
 
 | Campo | Tipo | Obligatorio | Validación |
 | --- | --- | --- | --- |

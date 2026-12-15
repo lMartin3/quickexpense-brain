@@ -31,7 +31,7 @@ estado: borrador
   - Frontend: `src/app/dashboard/reconciliations/new/NewReconciliation.tsx` (pestañas "Subir un archivo" y "Pegar texto", período opcional), `view/ViewReconciliation.tsx` (saldos inicial y final frente al resumen, filtros "Para revisar" y por tipo de cambio, avisos).
 - Duda: por Telegram, los adjuntos tienen un límite propio de 5 MB (`quickexpense.chat.attachments.max-size-bytes`), menor que los 10 MB de la web. ¿Se documenta como regla de este caso de uso? No lo verifiqué de punta a punta.
 - Duda: el backend no restringe el tipo de cuenta; la web solo ofrece cuentas de activo y pasivo. Ver la nota equivalente en CU-009-001.
-- Pendiente: captura de la pantalla (cu-009-002-pantalla.png).
+- Capturas de la aplicación en producción (`release/0.0.6`) con datos ficticios, tomadas el 15/12/2026; están en `imagenes/prototipo/` (ver 10.5.4).
 
 ## Respuesta
 
@@ -182,7 +182,13 @@ estado: borrador
 
 **Prototipo de la interfaz de usuario**
 
-*Captura pendiente.*
+![CU-009-002 · Resumen leído y saldos comparados](../../imagenes/prototipo/cu-009-002-pantalla.png)
+
+![CU-009-002 · Conciliación con un resumen pegado como texto](../../imagenes/prototipo/cu-009-002-formulario.png)
+
+![CU-009-002 · Lectura del resumen en curso](../../imagenes/prototipo/cu-009-002-leyendo.png)
+
+![CU-009-002 · Revisión de los cambios propuestos](../../imagenes/prototipo/cu-009-002-revision.png)
 
 | Campo | Tipo | Obligatorio | Validación |
 | --- | --- | --- | --- |

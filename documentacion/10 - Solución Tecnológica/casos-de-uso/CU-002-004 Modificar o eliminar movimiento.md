@@ -22,7 +22,7 @@ estado: borrador
   - También se llega a la edición desde la búsqueda global (CU-002-005) y el chatbot puede modificar o eliminar asientos (`WriteAiToolAdapter.updateJournalEntry/deleteJournalEntry`, CU-003-001).
 - Duda para el autor: la conciliación (CU-009) también puede crear, modificar o eliminar asientos; no revisé si un asiento que figura en una conciliación aplicada tiene alguna protección al eliminarlo desde el libro diario (`DeleteJournalEntryHandler` no controla nada de eso).
 - Sugerencia: el caso de uso junta dos operaciones con pantallas distintas (formulario y diálogo de confirmación). Se podría separar en "Modificar movimiento" y "Eliminar movimiento", pero comparten el efecto sobre gastos recurrentes, así que lo dejé junto.
-- Pendiente: captura de la pantalla (cu-002-004-pantalla.png).
+- Capturas de la aplicación en producción (`release/0.0.6`) con datos ficticios, tomadas el 15/12/2026; están en `imagenes/prototipo/` (ver 10.5.4).
 
 ## Respuesta
 
@@ -153,7 +153,9 @@ estado: borrador
 
 **Prototipo de la interfaz de usuario**
 
-*Captura pendiente.*
+![CU-002-004 · Edición de un movimiento](../../imagenes/prototipo/cu-002-004-pantalla.png)
+
+![CU-002-004 · Confirmación para eliminar un movimiento](../../imagenes/prototipo/cu-002-004-eliminar.png)
 
 La modificación usa el mismo formulario que el registro de un movimiento (ver CU-002-001), cargado con los datos actuales y con el título "Editar movimiento":
 

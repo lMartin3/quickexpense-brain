@@ -21,7 +21,7 @@ estado: borrador
   - Frontend: `src/app/dashboard/settings/TelegramConnection.tsx` (tarjeta "Telegram" en Configuración). Consulta la configuración cada 3 s mientras espera, muestra la cuenta vinculada (`telegramUsername` o `telegramFirstName`) y avisa si falta el espacio de trabajo predeterminado del bot. Textos en `messages/es/settings.json` (`settings.telegram`).
   - Mensajes a chats desconocidos: cualquier mensaje (que no sea `/start` con código) de un chat no vinculado recibe `notLinkedMessage` con el enlace a Configuración (`quickexpense.frontend.base-url` + `quickexpense.telegram.settings-path`).
 - Observación: "Cancelar" en la web solo oculta el enlace; el código sigue siendo válido en el servidor hasta que vence, se usa o se crea otro. ¿Se documenta así o se agrega una invalidación?
-- Pendiente: captura de la pantalla (cu-003-003-pantalla.png).
+- Capturas de la aplicación en producción (`release/0.0.6`) con datos ficticios, tomadas el 15/12/2026; están en `imagenes/prototipo/` (ver 10.5.4).
 
 ## Respuesta
 
@@ -182,7 +182,9 @@ estado: borrador
 
 **Prototipo de la interfaz de usuario**
 
-*Captura pendiente.*
+![CU-003-003 · Sección de Telegram sin cuenta vinculada](../../imagenes/prototipo/cu-003-003-pantalla.png)
+
+![CU-003-003 · Enlace de vinculación generado](../../imagenes/prototipo/cu-003-003-enlace.png)
 
 La tarjeta Telegram de la página de Configuración no tiene campos para completar: según el estado, muestra el botón "Conectar Telegram", los pasos y botones para usar el enlace con la cuenta regresiva de su vencimiento, o la cuenta conectada con el botón "Desconectar".
 

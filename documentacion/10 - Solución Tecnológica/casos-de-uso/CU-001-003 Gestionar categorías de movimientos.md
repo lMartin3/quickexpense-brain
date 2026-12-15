@@ -19,7 +19,7 @@ estado: borrador
 - **Posible defecto a verificar** (igual que CU-001-002): el formulario manda `description: ""` cuando la descripción está vacía y el backend rechaza descripciones en blanco. Según el código, crear o guardar una categoría sin descripción fallaría. No lo probé.
 - Duda para el autor: ¿unificar el vocabulario de la interfaz ("asiento") con el de la documentación ("movimiento")?
 - Sugerencia: podría unirse con CU-001-002 (misma pantalla y formulario).
-- Pendiente: captura de la pantalla (cu-001-003-pantalla.png).
+- Capturas de la aplicación en producción (`release/0.0.6`) con datos ficticios, tomadas el 15/12/2026; están en `imagenes/prototipo/` (ver 10.5.4).
 
 ## Respuesta
 
@@ -155,7 +155,9 @@ estado: borrador
 
 **Prototipo de la interfaz de usuario**
 
-*Captura pendiente.*
+![CU-001-003 · Listado de categorías de movimientos](../../imagenes/prototipo/cu-001-003-pantalla.png)
+
+![CU-001-003 · Edición de una categoría de movimientos](../../imagenes/prototipo/cu-001-003-formulario.png)
 
 | Campo | Tipo | Obligatorio | Validación |
 | --- | --- | --- | --- |
