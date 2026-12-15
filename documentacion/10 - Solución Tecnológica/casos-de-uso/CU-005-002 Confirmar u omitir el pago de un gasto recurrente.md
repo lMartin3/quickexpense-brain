@@ -36,6 +36,7 @@ estado: borrador
 | Versión | Responsable | Descripción de la Revisión | Fecha |
 | --- | --- | --- | --- |
 | 1.0 | Martín Luraschi | Versión inicial | 14/12/2026 |
+| 1.1 | Martín Luraschi | Vocabulario unificado: movimiento y línea, y textos de la interfaz actualizados | 15/12/2026 |
 
 **Ficha del caso de uso**
 
@@ -44,7 +45,7 @@ estado: borrador
 | Identificación | CU-005-002 |
 | Nombre | Confirmar u omitir el pago de un gasto recurrente |
 | Componente | 005 Gastos recurrentes |
-| Requerimientos | Pendiente: se completa con 10.4.2 y 10.4.3 |
+| Requerimientos | RF-13; RNF transversales (ver 10.4.3) |
 | Objetivo | Que el usuario registre qué pasó con cada ocurrencia de un gasto recurrente: si se pagó, vinculándola con el movimiento del pago, o si no corresponde pagarla. |
 | Descripción | Cada vez que vence un gasto recurrente, el sistema crea una ocurrencia pendiente. Cuando el usuario paga, registra el pago como un movimiento y lo vincula con la ocurrencia, que queda confirmada con el monto y la fecha reales de ese movimiento. Si un mes no corresponde pagar, omite la ocurrencia. También puede registrar una ocurrencia antes de que venza, para confirmarla u omitirla por adelantado. Si después modifica o elimina el movimiento del pago, la ocurrencia se mantiene en sintonía con él. |
 | Actores primarios | Usuario |
@@ -61,12 +62,12 @@ estado: borrador
 | N.° | Actor | Acción |
 | -- | --- | ---------------- |
 | 1 | Usuario | Abre el detalle de un gasto recurrente. |
-| 2 | Sistema | Muestra la tabla "Ocurrencias" con la fecha estimada, el estado (Pendiente, Confirmada u Omitida), el monto real, la fecha real y el asiento vinculado de cada ocurrencia registrada. |
+| 2 | Sistema | Muestra la tabla "Ocurrencias" con la fecha estimada, el estado (Pendiente, Confirmada u Omitida), el monto real, la fecha real y el movimiento vinculado de cada ocurrencia registrada. |
 | 3 | Usuario | Presiona "Editar" en una ocurrencia pendiente. |
 | 4 | Sistema | Muestra el diálogo "Editar ocurrencia" con la fecha estimada bloqueada y el estado actual. |
 | 5 | Usuario | Selecciona el estado "Confirmada". |
 | 6 | Sistema | Ofrece los movimientos que mueven dinero para el gasto, con su fecha, descripción y monto, del más reciente al más antiguo. |
-| 7 | Usuario | Selecciona el asiento del pago y presiona "Guardar". |
+| 7 | Usuario | Selecciona el movimiento del pago y presiona "Guardar". |
 | 8 | Sistema | Verifica que el movimiento pertenezca al espacio, mueva dinero para el gasto y no pague otra ocurrencia. |
 | 9 | Sistema | Confirma la ocurrencia con el monto y la fecha reales del movimiento, la vincula con él e informa "Ocurrencia actualizada". |
 | 10 | Sistema | Fin del caso de uso. |
@@ -100,7 +101,7 @@ estado: borrador
 | N.° | Actor | Acción |
 | -- | --- | ---------------- |
 | 3.b.1 | Usuario | Presiona "Omitir" en una ocurrencia confirmada. |
-| 3.b.2 | Sistema | Pide confirmación con el aviso de que se desvinculará su asiento. |
+| 3.b.2 | Sistema | Pide confirmación con el aviso de que se desvinculará su movimiento. |
 | 3.b.3 | Usuario | Confirma. |
 | 3.b.4 | Sistema | Marca la ocurrencia como Omitida, borra su monto y fecha reales y la desvincula del movimiento, que se conserva; informa "Ocurrencia omitida". |
 | 3.b.5 | — | Fin del caso de uso. |
@@ -126,14 +127,14 @@ estado: borrador
 
 | N.° | Actor | Acción |
 | -- | --- | ---------------- |
-| 6.a.1 | Sistema | Informa "Ningún asiento mueve dinero para este gasto. Primero registra el pago en el libro diario". |
+| 6.a.1 | Sistema | Informa "Ningún movimiento mueve dinero para este gasto. Primero registra el pago en el libro diario". |
 | 6.a.2 | — | Fin del caso de uso. |
 
-*7.a · El usuario guarda una ocurrencia confirmada sin elegir el asiento*
+*7.a · El usuario guarda una ocurrencia confirmada sin elegir el movimiento*
 
 | N.° | Actor | Acción |
 | -- | --- | ---------------- |
-| 7.a.1 | Sistema | Marca el campo con "Vincula el asiento del pago para confirmar esta ocurrencia". |
+| 7.a.1 | Sistema | Marca el campo con "Vincula el movimiento del pago para confirmar esta ocurrencia". |
 | 7.a.2 | — | Vuelve al paso 7. |
 
 *8.a · El movimiento ya paga otra ocurrencia*
@@ -165,6 +166,6 @@ estado: borrador
 | --- | --- | --- | --- |
 | Fecha estimada | Fecha | Sí | Fecha del calendario del gasto sin ocurrencia registrada; no se puede cambiar al editar |
 | Estado | Selección: Pendiente, Confirmada u Omitida | Sí | Por defecto, Pendiente |
-| Asiento | Selección con búsqueda | Sí, si el estado es Confirmada | Movimiento del espacio que mueve dinero para el gasto y no paga otra ocurrencia; solo con estado Confirmada |
+| Movimiento | Selección con búsqueda | Sí, si el estado es Confirmada | Movimiento del espacio que mueve dinero para el gasto y no paga otra ocurrencia; solo con estado Confirmada |
 
-El selector de asientos solo aparece al elegir "Confirmada" y se limita a los movimientos que mueven dinero para el gasto, con su fecha, descripción y monto para reconocerlos. La fecha estimada queda bloqueada al editar porque identifica la ocurrencia, y omitir una ocurrencia confirmada pide confirmación porque desvincula su pago.
+El selector de movimientos solo aparece al elegir "Confirmada" y se limita a los movimientos que mueven dinero para el gasto, con su fecha, descripción y monto para reconocerlos. La fecha estimada queda bloqueada al editar porque identifica la ocurrencia, y omitir una ocurrencia confirmada pide confirmación porque desvincula su pago.

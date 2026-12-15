@@ -38,7 +38,7 @@ estado: borrador
 | Identificación | CU-001-002 |
 | Nombre | Gestionar categorías de cuentas |
 | Componente | 001 Cuentas y categorías |
-| Requerimientos | Pendiente: se completa con 10.4.2 y 10.4.3 |
+| Requerimientos | RF-02; RNF transversales (ver 10.4.3) |
 | Objetivo | Que el usuario agrupe sus cuentas en categorías propias (por ejemplo, bancos, tarjetas o efectivo) para ordenarlas y analizarlas. |
 | Descripción | El usuario define las categorías con las que agrupa sus cuentas, con un nombre, una descripción y un color que lo ayuda a reconocerlas en los listados. Puede consultarlas, buscarlas por nombre o descripción, modificarlas y eliminar las que ninguna cuenta usa. Las categorías se asignan después al crear o modificar una cuenta (CU-001-001). |
 | Actores primarios | Usuario |

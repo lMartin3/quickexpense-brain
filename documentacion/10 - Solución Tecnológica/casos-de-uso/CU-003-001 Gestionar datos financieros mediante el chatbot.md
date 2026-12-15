@@ -23,6 +23,7 @@ estado: borrador
   - **Documentos:** `ChatService.runTurn` despacha `SaveDocumentCommand` por cada adjunto (S3 + tabla), dentro de la transacción del turno, solo si el usuario tiene `WRITE_DATA` en el espacio (rol Solo lectura: no se guardan, pero el asistente lee el contenido). Con la preferencia de solo lectura sí se guardan. Decisión del autor: los documentos no son un CU propio, son un paso de este.
   - **Asistente:** `AssistantService.processMessage`. Modo de acceso de `AssistantAccessResolver`: el rol gana sobre la preferencia (`READ_ONLY_ROLE`, `READ_ONLY_SETTING`, `FULL`). En solo lectura no se ofrecen las herramientas de escritura y el `AuthorizationMiddleware` rechaza cualquier comando de una ejecución de solo lectura. El prompt de sistema pide: respuestas cortas, no inventar datos, no hacer cálculos, no responder temas no financieros, responder en el idioma del usuario, montos con moneda, usar nombres y no IDs, listas en lugar de tablas (formato Telegram), preguntar los campos ilegibles de una imagen en lugar de adivinar, avisar si un adjunto no se pudo leer.
   - **Herramientas de escritura** (`WriteAiToolAdapter`): cuentas (crear, modificar, eliminar), movimientos (crear, modificar, eliminar), categorías de cuentas y de movimientos (crear, modificar, eliminar), gastos recurrentes (crear, modificar, eliminar) y sus ocurrencias (crear, modificar: confirmar u omitir), recordatorio de conciliación (`setAccountReconciliationReminder`, 1 a 365 días, solo cuentas de activo o pasivo), conciliaciones (crear desde líneas, desde un resumen en un documento o texto, manual; agregar movimiento, ajuste de saldo, quitar ítem, fijar saldo de cierre, editar ítem, aplicar, descartar). Todas pasan por el `CommandBus` (permiso `WRITE_DATA`).
+  - **Decisión del autor (15/12/2026):** la categorización automática no es un caso de uso aparte: es parte de este (y de CU-009-002). La regla de negocio dice que el asistente asigna la categoría que corresponde. **Brecha con el código:** hoy no hay ninguna instrucción que se lo pida (ver abajo); conviene agregarla al prompt o a la descripción de `createJournalEntry` para que CA-05.8 se cumpla de forma confiable.
   - **Categorización:** `createJournalEntry` tiene `categoryId` opcional y el asistente puede consultar las categorías (`getJournalEntryCategories`) o crear una. No hay ninguna instrucción en el prompt ni en las herramientas que pida categorizar automáticamente. En la ficha se describe solo que el asistente "puede asignar" una categoría existente.
   - **Errores de herramientas:** Spring AI 2.0.0-M6 (`DefaultToolExecutionExceptionProcessor`, `alwaysThrow=false`) devuelve el mensaje de la excepción al modelo, que sigue. `SpringTransactionRunner` evita que un comando rechazado marque como rollback-only la transacción del turno, así que los demás cambios se conservan.
   - **Transacción y respuesta:** todo el turno (documentos, cambios, memoria y `markDone` de la cola) va en una transacción; la respuesta se envía recién después del commit. Si falla el envío, solo se registra en el log. Si el modelo no devuelve texto: "Sorry, I couldn't process that.".
@@ -36,6 +37,9 @@ estado: borrador
 - Duda: los mensajes fijos del bot (remitente desconocido, sin espacio, adjunto grande, demora, "System error") están solo en inglés; el asistente sí responde en el idioma del usuario. ¿Se documenta así o se traduce antes de la entrega?
 - Pendiente: captura de la pantalla (cu-003-001-pantalla.png).
 
+- **Plan gratuito (opción A, autorizada el 15/12/2026):** el tope no es un caso de uso propio, sino una regla y caminos alternativos de CU-003-001 y CU-003-002. El plan del usuario (gratuito o premium; el mes de prueba cuenta como premium) se toma como un dato del usuario: cómo se asigna (suscripción, prueba) queda fuera del alcance (10.4.5). **No está implementado** (relevamiento: "Suscripción / cobros (freemium): No encontrado").
+  - Propuestas a confirmar: el día se cuenta en la zona horaria del espacio predeterminado del bot; cuentan los mensajes que el asistente procesa, aunque decline el pedido (consumen IA); no cuentan los que se descartan antes de procesarlos (cuenta no vinculada, tope alcanzado, adjunto no admitido); "cargar gastos" es solo registrar movimientos de gasto (no ingresos ni transferencias) y "consultar el saldo" es solo el saldo de las cuentas.
+
 ## Respuesta
 
 <!-- Todo lo que esté debajo de este título es el texto que se compila al documento final. El título del caso de uso se arma con `id` y `nombre` del frontmatter. -->
@@ -45,6 +49,8 @@ estado: borrador
 | Versión | Responsable | Descripción de la Revisión | Fecha |
 | --- | --- | --- | --- |
 | 1.0 | Martín Luraschi | Versión inicial | 14/12/2026 |
+| 1.1 | Martín Luraschi | Se agregan las restricciones del plan gratuito | 15/12/2026 |
+| 1.2 | Martín Luraschi | Vocabulario unificado: movimiento y línea, y textos de la interfaz actualizados; categorización de los movimientos | 15/12/2026 |
 
 **Ficha del caso de uso**
 
@@ -53,7 +59,7 @@ estado: borrador
 | Identificación | CU-003-001 |
 | Nombre | Gestionar datos financieros mediante el chatbot |
 | Componente | 003 Asistente por chat |
-| Requerimientos | Pendiente: se completa con 10.4.2 y 10.4.3 |
+| Requerimientos | RF-05; RNF-06; RNF-08; RNF-09; RNF-13; RNF-15; RNF transversales (ver 10.4.3) |
 | Objetivo | Que el usuario registre, modifique o elimine sus datos financieros (movimientos, cuentas, categorías, gastos recurrentes, conciliaciones y recordatorios de conciliación) conversando con el asistente por Telegram, a partir de texto, notas de voz, fotos de tickets o archivos PDF, sin abrir la aplicación web. |
 | Descripción | El usuario le escribe o le habla al bot de Telegram como lo haría con una persona: "gasté 15.000 en el súper con la Visa", una foto del ticket de la farmacia o el PDF de una factura. El asistente entiende el pedido, lo relaciona con las cuentas y categorías del espacio de trabajo y hace los cambios. Si le falta un dato o no puede leer algo, lo pregunta en lugar de suponerlo. Responde en el idioma del usuario recién cuando los cambios quedaron guardados. Los adjuntos quedan guardados como documentos del espacio de trabajo para consultarlos después. |
 | Actores primarios | Usuario |
@@ -63,7 +69,7 @@ estado: borrador
 | Poscondición | Los cambios pedidos quedan guardados en el espacio de trabajo predeterminado del bot; los adjuntos quedan guardados como documentos de ese espacio; cada cambio queda en el registro de auditoría identificado como realizado por el asistente y agrupado por el mensaje que lo originó; el mensaje y la respuesta quedan en la memoria de la conversación; el Usuario recibió la respuesta en Telegram. |
 | Casos de uso relacionados | Extendido por («extend»): CU-005-004 Reconocer automáticamente el pago de un gasto recurrente, al guardar un movimiento compatible. |
 | Puntos de extensión y condiciones | Paso 8 (registro de un movimiento): si el movimiento coincide con una ocurrencia pendiente de un gasto recurrente (mismas cuentas, monto esperado y fecha cercana), se ejecuta CU-005-004. Las conciliaciones creadas por chat siguen las reglas de CU-009-001 y CU-009-002. Si el pedido es solo una consulta, se resuelve con CU-003-002. El comando /start se resuelve con CU-003-003. |
-| Reglas de negocio | Solo se atienden mensajes de cuentas de Telegram vinculadas a un usuario; el asistente trabaja solo en el espacio de trabajo predeterminado del bot del usuario; cada adjunto puede pesar hasta 5 MB; se leen imágenes JPEG, PNG, GIF y WebP, notas de voz, PDF, texto y CSV; el asistente solo hace cambios si el rol del usuario es Miembro o superior y la preferencia de escritura del asistente está activada, y el rol prevalece sobre la preferencia; con rol Solo lectura los adjuntos no se guardan como documentos; los mensajes de una conversación se procesan de a uno y en orden de llegada, y un mensaje repetido por Telegram se procesa una sola vez; los cambios de un mensaje se guardan juntos y la respuesta se envía después de guardarlos; un cambio rechazado por una regla no deshace los demás cambios del mismo mensaje; si el procesamiento falla se descartan todos los cambios del mensaje y se reintenta hasta cinco veces; el asistente no inventa datos ni hace cálculos propios y pregunta los campos ilegibles o faltantes de un ticket; el asistente considera los mensajes recientes de la conversación del usuario en ese espacio; cada dato modificado respeta las reglas de su propio caso de uso (por ejemplo, un movimiento tiene al menos dos imputaciones con montos positivos que suman cero, salvo entre monedas distintas, y no repite cuentas). |
+| Reglas de negocio | Solo se atienden mensajes de cuentas de Telegram vinculadas a un usuario; el asistente trabaja solo en el espacio de trabajo predeterminado del bot del usuario; cada adjunto puede pesar hasta 5 MB; se leen imágenes JPEG, PNG, GIF y WebP, notas de voz, PDF, texto y CSV; el asistente solo hace cambios si el rol del usuario es Miembro o superior y la preferencia de escritura del asistente está activada, y el rol prevalece sobre la preferencia; con rol Solo lectura los adjuntos no se guardan como documentos; los mensajes de una conversación se procesan de a uno y en orden de llegada, y un mensaje repetido por Telegram se procesa una sola vez; los cambios de un mensaje se guardan juntos y la respuesta se envía después de guardarlos; un cambio rechazado por una regla no deshace los demás cambios del mismo mensaje; si el procesamiento falla se descartan todos los cambios del mensaje y se reintenta hasta cinco veces; el asistente no inventa datos ni hace cálculos propios y pregunta los campos ilegibles o faltantes de un ticket; el asistente considera los mensajes recientes de la conversación del usuario en ese espacio; el asistente asigna a cada movimiento que registra la categoría de movimientos del espacio que corresponde, si la hay; si el Usuario está en el plan gratuito, el asistente acepta hasta 15 mensajes por día, solo de texto o notas de voz, y solo registra gastos o consulta el saldo; los usuarios del plan premium, incluido el mes de prueba, no tienen esas restricciones; cada dato modificado respeta las reglas de su propio caso de uso (por ejemplo, un movimiento tiene al menos dos líneas con montos positivos que suman cero, salvo entre monedas distintas, y no repite cuentas). |
 
 **Escenario principal de éxito**
 
@@ -122,6 +128,14 @@ estado: borrador
 | 4.c.2 | Sistema | Descarta el mensaje sin procesarlo. |
 | 4.c.3 | — | Fin del caso de uso. |
 
+*4.d · El Usuario está en el plan gratuito y ya envió 15 mensajes en el día*
+
+| N.° | Actor | Acción |
+| -- | --- | ---------------- |
+| 4.d.1 | Sistema | Responde que alcanzó el límite diario de mensajes del plan gratuito y le indica que puede seguir desde la aplicación web o pasar al plan premium. |
+| 4.d.2 | Sistema | Descarta el mensaje sin procesarlo. |
+| 4.d.3 | — | Fin del caso de uso. |
+
 *5.a · Un adjunto supera los 5 MB*
 
 | N.° | Actor | Acción |
@@ -137,6 +151,14 @@ estado: borrador
 | 5.b.1 | Sistema | Continúa con el adjunto marcado como no legible. |
 | 5.b.2 | Sistema | En la respuesta del paso 11, informa al Usuario que no pudo leer ese adjunto. |
 | 5.b.3 | — | Vuelve al paso 6. |
+
+*5.c · El Usuario está en el plan gratuito y el mensaje incluye un adjunto que no es una nota de voz*
+
+| N.° | Actor | Acción |
+| -- | --- | ---------------- |
+| 5.c.1 | Sistema | Responde que en el plan gratuito el asistente solo recibe texto y notas de voz, y que las fotos y los archivos están disponibles en el plan premium. |
+| 5.c.2 | Sistema | Descarta el mensaje sin procesarlo. |
+| 5.c.3 | — | Fin del caso de uso. |
 
 *6.a · El Usuario tiene rol Solo lectura en el espacio de trabajo*
 
@@ -180,6 +202,13 @@ estado: borrador
 | -- | --- | ---------------- |
 | 7.e.1 | Sistema | No hace cambios y declina responder el pedido. |
 | 7.e.2 | — | Vuelve al paso 11. |
+
+*7.f · El Usuario está en el plan gratuito y pide un cambio distinto de registrar un gasto*
+
+| N.° | Actor | Acción |
+| -- | --- | ---------------- |
+| 7.f.1 | Sistema | No hace ese cambio y le explica que en el plan gratuito el asistente solo registra gastos y consulta el saldo, y que el resto puede hacerlo desde la aplicación web o con el plan premium. |
+| 7.f.2 | — | Vuelve al paso 11. |
 
 *8.a · Un cambio no cumple una regla del dominio o el dato a modificar no existe*
 

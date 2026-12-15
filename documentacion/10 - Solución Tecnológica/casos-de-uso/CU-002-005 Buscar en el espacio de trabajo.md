@@ -29,6 +29,7 @@ estado: borrador
 | Versión | Responsable | Descripción de la Revisión | Fecha |
 | --- | --- | --- | --- |
 | 1.0 | Martín Luraschi | Versión inicial | 14/12/2026 |
+| 1.1 | Martín Luraschi | Vocabulario unificado: movimiento y línea, y textos de la interfaz actualizados | 15/12/2026 |
 
 **Ficha del caso de uso**
 
@@ -37,9 +38,9 @@ estado: borrador
 | Identificación | CU-002-005 |
 | Nombre | Buscar en el espacio de trabajo |
 | Componente | 002 Movimientos |
-| Requerimientos | Pendiente: se completa con 10.4.2 y 10.4.3 |
+| Requerimientos | RF-04; RNF transversales (ver 10.4.3) |
 | Objetivo | Que el usuario encuentre desde cualquier pantalla, con un solo texto, los movimientos, cuentas, gastos recurrentes y categorías del espacio de trabajo y abra el que busca. |
-| Descripción | El usuario abre la búsqueda desde la barra superior o con un atajo de teclado y escribe parte de un nombre o una descripción. Mientras escribe, el sistema le muestra los primeros resultados agrupados en asientos, cuentas, gastos recurrentes, categorías de asientos y categorías de cuentas. Al elegir un resultado, el sistema abre ese elemento; si un grupo tiene más coincidencias, puede abrir el listado completo filtrado por el mismo texto. |
+| Descripción | El usuario abre la búsqueda desde la barra superior o con un atajo de teclado y escribe parte de un nombre o una descripción. Mientras escribe, el sistema le muestra los primeros resultados agrupados en movimientos, cuentas, gastos recurrentes, categorías de movimientos y categorías de cuentas. Al elegir un resultado, el sistema abre ese elemento; si un grupo tiene más coincidencias, puede abrir el listado completo filtrado por el mismo texto. |
 | Actores primarios | Usuario |
 | Actores secundarios | Ninguno |
 | Evento disparador | El usuario selecciona "Buscar…" en la barra superior o presiona Ctrl K (⌘K en Mac). |
@@ -56,7 +57,7 @@ estado: borrador
 | 1 | Usuario | Selecciona "Buscar…" en la barra superior o presiona Ctrl K. |
 | 2 | Sistema | Abre el cuadro de búsqueda con la indicación "Escribe para buscar en todo el espacio de trabajo." |
 | 3 | Usuario | Escribe el texto que busca. |
-| 4 | Sistema | Muestra, mientras se escribe, hasta cinco resultados por grupo: Asientos, Cuentas, Gastos recurrentes, Categorías de asientos y Categorías de cuentas. |
+| 4 | Sistema | Muestra, mientras se escribe, hasta cinco resultados por grupo: Movimientos, Cuentas, Gastos recurrentes, Categorías de movimientos y Categorías de cuentas. |
 | 5 | Usuario | Selecciona un resultado. |
 | 6 | Sistema | Cierra la búsqueda y abre el elemento elegido. |
 | 7 | Sistema | Fin del caso de uso. |

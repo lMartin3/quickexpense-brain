@@ -62,7 +62,7 @@ estado: borrador
 | Identificación | CU-007-002 |
 | Nombre | Consultar reporte de gastos |
 | Componente | 007 Reportes |
-| Requerimientos | Pendiente: se completa con 10.4.2 y 10.4.3 |
+| Requerimientos | RF-17; RNF transversales (ver 10.4.3) |
 | Objetivo | Que el usuario sepa cuánto gastó en un período, en qué lo gastó, cómo cambió respecto del período anterior y si ese cambio fue mayor o menor que la inflación, y que pueda descargarlo en PDF. |
 | Descripción | El usuario quiere entender en qué se le va el dinero y si sus gastos crecen más rápido que los precios. Elige un período (esta semana o la anterior, el mes en curso, este mes o el anterior, este año o un rango propio) y el sistema le muestra, por moneda, el total gastado, el del período anterior y la variación. Para los gastos en pesos, compara esa variación con la inflación publicada y le indica si está por encima, por debajo o a la par. Puede ver el detalle por categoría de cuenta, cuenta y categoría de movimiento, la evolución de sus gastos recurrentes y lo que destinó a pagar deudas, con gráficos, y descargar el informe en PDF. |
 | Actores primarios | Usuario |

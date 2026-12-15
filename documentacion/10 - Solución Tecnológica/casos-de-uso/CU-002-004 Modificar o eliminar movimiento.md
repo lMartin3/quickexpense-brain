@@ -33,6 +33,7 @@ estado: borrador
 | Versión | Responsable | Descripción de la Revisión | Fecha |
 | --- | --- | --- | --- |
 | 1.0 | Martín Luraschi | Versión inicial | 14/12/2026 |
+| 1.1 | Martín Luraschi | Vocabulario unificado: movimiento y línea, y textos de la interfaz actualizados | 15/12/2026 |
 
 **Ficha del caso de uso**
 
@@ -41,7 +42,7 @@ estado: borrador
 | Identificación | CU-002-004 |
 | Nombre | Modificar o eliminar movimiento |
 | Componente | 002 Movimientos |
-| Requerimientos | Pendiente: se completa con 10.4.2 y 10.4.3 |
+| Requerimientos | RF-04; RNF transversales (ver 10.4.3) |
 | Objetivo | Que el usuario corrija o elimine un movimiento ya registrado y que los saldos de las cuentas y los pagos de gastos recurrentes queden consistentes con el cambio. |
 | Descripción | El usuario abre un movimiento del libro diario y cambia su fecha, descripción, categoría o líneas, o lo elimina después de confirmar. Si el movimiento era el pago de un gasto recurrente, el sistema actualiza el monto y la fecha de ese pago, o lo vuelve a dejar pendiente si el movimiento ya no lo paga o fue eliminado. Los saldos de las cuentas se recalculan con el cambio. |
 | Actores primarios | Usuario |
@@ -58,11 +59,11 @@ estado: borrador
 | N.° | Actor | Acción |
 | -- | --- | ---------------- |
 | 1 | Usuario | Selecciona "Editar" en un movimiento del libro diario. |
-| 2 | Sistema | Muestra el formulario "Editar asiento" con la fecha, la categoría, la descripción y las líneas actuales. |
+| 2 | Sistema | Muestra el formulario "Editar movimiento" con la fecha, la categoría, la descripción y las líneas actuales. |
 | 3 | Usuario | Modifica los datos o las líneas y selecciona "Guardar". |
 | 4 | Sistema | Valida el movimiento, guarda los cambios y actualiza los saldos de las cuentas. |
 | 5 | Sistema | Si el movimiento pagaba ocurrencias de gastos recurrentes, les asigna el nuevo monto y la nueva fecha de pago. |
-| 6 | Sistema | Informa "Asiento actualizado" y vuelve al libro diario. |
+| 6 | Sistema | Informa "Movimiento actualizado" y vuelve al libro diario. |
 | 7 | Sistema | Fin del caso de uso. |
 
 **Caminos alternativos**
@@ -72,10 +73,10 @@ estado: borrador
 | N.° | Actor | Acción |
 | -- | --- | ---------------- |
 | 1.a.1 | Usuario | Selecciona "Eliminar" en un movimiento del libro diario. |
-| 1.a.2 | Sistema | Pide confirmación con el diálogo "Eliminar asiento", que muestra la descripción del movimiento. |
+| 1.a.2 | Sistema | Pide confirmación con el diálogo "Eliminar movimiento", que muestra la descripción del movimiento. |
 | 1.a.3 | Usuario | Confirma la eliminación. |
 | 1.a.4 | Sistema | Elimina el movimiento, deja pendientes las ocurrencias de gastos recurrentes que pagaba y actualiza los saldos. |
-| 1.a.5 | Sistema | Informa "Asiento eliminado" y actualiza el listado. |
+| 1.a.5 | Sistema | Informa "Movimiento eliminado" y actualiza el listado. |
 | 1.a.6 | — | Fin del caso de uso. |
 
 *1.b · Al eliminar, el usuario no confirma*
@@ -104,7 +105,7 @@ estado: borrador
 
 | N.° | Actor | Acción |
 | -- | --- | ---------------- |
-| 2.a.1 | Sistema | Muestra el aviso "No se pudo cargar el asiento" con el código de error. |
+| 2.a.1 | Sistema | Muestra el aviso "No se pudo cargar el movimiento" con el código de error. |
 | 2.a.2 | — | Fin del caso de uso. |
 
 *3.a · Faltan datos o hay datos inválidos en el formulario*
@@ -154,7 +155,7 @@ estado: borrador
 
 *Captura pendiente.*
 
-La modificación usa el mismo formulario que el registro de un movimiento (ver CU-002-001), cargado con los datos actuales y con el título "Editar asiento":
+La modificación usa el mismo formulario que el registro de un movimiento (ver CU-002-001), cargado con los datos actuales y con el título "Editar movimiento":
 
 | Campo | Tipo | Obligatorio | Validación |
 | --- | --- | --- | --- |

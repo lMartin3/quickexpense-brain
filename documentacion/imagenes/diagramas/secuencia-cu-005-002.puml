@@ -2,7 +2,7 @@
 !include _estilo.iuml
 skinparam maxMessageSize 180
 skinparam BoxPadding 5
-title CU-005-002 · Elegir ocurrencia y asiento del pago
+title CU-005-002 · Elegir ocurrencia y movimiento del pago
 
 actor Usuario as U
 boundary "Detalle / editar\nocurrencia" as UI
@@ -21,13 +21,13 @@ else 5. confirmar
  U -> UI : seleccionar Confirmada
  UI -> JOURNAL : getAllJournalEntries(filtro de cuenta, orden reciente)
  JOURNAL -> QB : ask(GetJournalEntriesPageQuery)
- QB --> JOURNAL : página de asientos
+ QB --> JOURNAL : página de movimientos
  JOURNAL --> UI : movimientos de la cuenta
  UI -> UI : 6. filtrar con findPayment(...)
  alt 6.a: ningún pago candidato
   UI --> U : registrar el pago primero
  else pago disponible
-  U -> UI : 7. elegir asiento y guardar
+  U -> UI : 7. elegir movimiento y guardar
   ref over UI, API : Confirmar: secuencia-cu-005-002-confirmacion
  end
 end

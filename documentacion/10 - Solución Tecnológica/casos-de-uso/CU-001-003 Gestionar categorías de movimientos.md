@@ -30,6 +30,7 @@ estado: borrador
 | Versión | Responsable | Descripción de la Revisión | Fecha |
 | --- | --- | --- | --- |
 | 1.0 | Martín Luraschi | Versión inicial | 14/12/2026 |
+| 1.1 | Martín Luraschi | Vocabulario unificado: movimiento y línea, y textos de la interfaz actualizados | 15/12/2026 |
 
 **Ficha del caso de uso**
 
@@ -38,7 +39,7 @@ estado: borrador
 | Identificación | CU-001-003 |
 | Nombre | Gestionar categorías de movimientos |
 | Componente | 001 Cuentas y categorías |
-| Requerimientos | Pendiente: se completa con 10.4.2 y 10.4.3 |
+| Requerimientos | RF-02; RNF transversales (ver 10.4.3) |
 | Objetivo | Que el usuario clasifique sus movimientos con categorías propias (por ejemplo, supermercado, alquiler o sueldo) para buscarlos y analizarlos. |
 | Descripción | El usuario define las categorías con las que clasifica sus movimientos y sus gastos recurrentes, con un nombre, una descripción y un color que las distingue en los listados. Puede consultarlas, buscarlas por nombre o descripción, modificarlas y eliminar las que no usa ningún movimiento ni gasto recurrente. Las categorías se asignan al registrar o modificar un movimiento y permiten filtrar el libro diario y analizar los gastos en los informes. |
 | Actores primarios | Usuario |
@@ -47,7 +48,7 @@ estado: borrador
 | Precondición | El usuario inició sesión y tiene un espacio de trabajo activo. Para consultar alcanza con el rol Solo lectura; para crear, modificar o eliminar categorías, el rol debe ser Miembro o superior. |
 | Poscondición | La categoría de movimientos queda creada, modificada o eliminada en el espacio de trabajo activo y el cambio queda en el registro de auditoría. |
 | Casos de uso relacionados | Ninguno |
-| Puntos de extensión y condiciones | Las categorías creadas acá se ofrecen en el campo "Categoría" de los formularios de movimientos (CU-002-001, CU-002-002, CU-002-004) y de gastos recurrentes (CU-005-001), en el filtro del libro diario (CU-002-003) y en el informe de gastos (CU-007-002). En la interfaz la pantalla se titula "Categorías de asientos". |
+| Puntos de extensión y condiciones | Las categorías creadas acá se ofrecen en el campo "Categoría" de los formularios de movimientos (CU-002-001, CU-002-002, CU-002-004) y de gastos recurrentes (CU-005-001), en el filtro del libro diario (CU-002-003) y en el informe de gastos (CU-007-002). En la interfaz la pantalla se titula "Categorías de movimientos". |
 | Reglas de negocio | El nombre es obligatorio y tiene hasta 200 caracteres; la descripción, si se informa, no puede estar en blanco; el color es opcional y se expresa en hexadecimal de 3 o 6 dígitos; al modificar, los campos que se dejan vacíos conservan su valor; no se puede eliminar una categoría que usa algún movimiento o algún gasto recurrente. |
 
 **Escenario principal de éxito**
@@ -55,7 +56,7 @@ estado: borrador
 | N.° | Actor | Acción |
 | -- | --- | ---------------- |
 | 1 | Usuario | Selecciona "Categorías" dentro de "Libro diario" en el menú. |
-| 2 | Sistema | Muestra la página "Categorías de asientos" con las categorías ordenadas por nombre, su descripción y su color, paginadas. |
+| 2 | Sistema | Muestra la página "Categorías de movimientos" con las categorías ordenadas por nombre, su descripción y su color, paginadas. |
 | 3 | Usuario | Selecciona "Nueva categoría". |
 | 4 | Sistema | Muestra el formulario de alta. |
 | 5 | Usuario | Ingresa el nombre, la descripción y elige un color de la paleta, del selector o escribiéndolo. |

@@ -38,6 +38,7 @@ estado: borrador
 | Versión | Responsable | Descripción de la Revisión | Fecha |
 | --- | --- | --- | --- |
 | 1.0 | Martín Luraschi | Versión inicial | 14/12/2026 |
+| 1.1 | Martín Luraschi | Vocabulario unificado: movimiento y línea, y textos de la interfaz actualizados | 15/12/2026 |
 
 **Ficha del caso de uso**
 
@@ -46,7 +47,7 @@ estado: borrador
 | Identificación | CU-009-001 |
 | Nombre | Conciliar cuenta |
 | Componente | 009 Conciliación |
-| Requerimientos | Pendiente: se completa con 10.4.2 y 10.4.3 |
+| Requerimientos | RF-20; RNF transversales (ver 10.4.3) |
 | Objetivo | Que el saldo registrado de una cuenta coincida con el saldo real que tiene al final de un día, registrando los movimientos que faltaban y un ajuste por la diferencia que no se puede explicar. |
 | Descripción | Como usuario, quiero comparar el saldo que QuickExpense tiene registrado para una cuenta (por ejemplo, el efectivo de la billetera o la deuda de una tarjeta) con el saldo real que conozco, agregar los gastos que recuerdo y no había cargado, y dejar que un ajuste cubra el resto, revisando todo antes de que cambie la cuenta. Puedo hacerlo desde la aplicación web o pidiéndoselo al chatbot. |
 | Actores primarios | Usuario |
@@ -54,8 +55,8 @@ estado: borrador
 | Evento disparador | El usuario selecciona "Nueva conciliación" o le pide al chatbot conciliar una cuenta. |
 | Precondición | El usuario es miembro del espacio de trabajo activo con rol Miembro o superior y la cuenta pertenece a ese espacio. Por chatbot, además, tiene la cuenta de Telegram vinculada (CU-003-003) y el acceso de escritura del asistente activado. |
 | Poscondición | Si se aplica, los movimientos aceptados quedan registrados en la cuenta, el saldo al final del día coincide con el ingresado, la conciliación queda "Aplicada", los recordatorios de conciliación de la cuenta quedan leídos y su cuenta de días se reinicia (CU-009-003); si se descarta, queda "Descartada" y la cuenta no cambia. En ambos casos el cambio queda en el registro de auditoría. |
-| Casos de uso relacionados | Extendido por («extend»): CU-009-002 Conciliar cuenta con un resumen bancario o de tarjeta; CU-005-004 Reconocer automáticamente el pago de un gasto recurrente, al guardar asientos durante la aplicación. |
-| Puntos de extensión y condiciones | Punto de extensión "Origen de la conciliación" (paso 3): si el usuario elige "Subir un archivo" o "Pegar texto" en lugar de "Solo el saldo", se ejecuta CU-009-002, que vuelve a este caso de uso en el paso 5. Aplicar una conciliación reinicia el recordatorio de CU-009-003. Punto "Reconocimiento de pago al guardar movimiento" (paso de aplicación): los asientos creados o modificados pueden activar CU-005-004 si cumplen sus reglas. |
+| Casos de uso relacionados | Extendido por («extend»): CU-009-002 Conciliar cuenta con un resumen bancario o de tarjeta; CU-005-004 Reconocer automáticamente el pago de un gasto recurrente, al guardar movimientos durante la aplicación. |
+| Puntos de extensión y condiciones | Punto de extensión "Origen de la conciliación" (paso 3): si el usuario elige "Subir un archivo" o "Pegar texto" en lugar de "Solo el saldo", se ejecuta CU-009-002, que vuelve a este caso de uso en el paso 5. Aplicar una conciliación reinicia el recordatorio de CU-009-003. Punto "Reconocimiento de pago al guardar movimiento" (paso de aplicación): los movimientos creados o modificados pueden activar CU-005-004 si cumplen sus reglas. |
 | Reglas de negocio | Nada cambia en la cuenta hasta que el usuario aplica la conciliación; el saldo se ingresa como se lo diría: el dinero disponible en una cuenta de activo y la deuda en una de pasivo; el saldo corresponde al final del día indicado; la conciliación manual empieza con un ajuste de saldo aceptado; hay como máximo un ajuste por conciliación y necesita un saldo final, que no se puede quitar mientras exista el ajuste; el monto del ajuste es la diferencia que queda después de los demás cambios aceptados y se recalcula cada vez; sin otra cuenta elegida, el dinero faltante va a "Gastos sin registrar" y el sobrante sale de "Ingresos sin registrar" de la moneda de la cuenta, que se crean si no existen; la otra cuenta del ajuste debe ser distinta de la conciliada y de la misma moneda; por defecto, la descripción del ajuste es la del último ajuste aplicado en la cuenta; cada movimiento agregado debe mover la cuenta conciliada y no repetir cuentas; solo los movimientos agregados por el usuario y el ajuste se pueden quitar; no se aplica si algún movimiento aceptado está incompleto (sin descripción o sin la otra cuenta) ni si un movimiento existente que la conciliación modifica o elimina cambió después de crearla; todos los cambios se aplican juntos o ninguno, con las mismas validaciones que cualquier movimiento; una conciliación aplicada o descartada ya no se puede modificar; los miembros de solo lectura pueden ver las conciliaciones, pero no crearlas ni modificarlas. |
 
 **Escenario principal de éxito**
@@ -66,7 +67,7 @@ estado: borrador
 | 2 | Sistema | Muestra el formulario con la cuenta y las opciones de "Conciliar con": "Subir un archivo", "Pegar texto" y "Solo el saldo". |
 | 3 | Usuario | Selecciona la cuenta, elige "Solo el saldo", ingresa la fecha y el saldo (la deuda, si es una cuenta de pasivo) y presiona "Empezar conciliación". |
 | 4 | Sistema | Crea la conciliación en borrador y muestra el saldo ingresado frente al saldo de la cuenta en esa fecha, la diferencia y un ajuste de saldo que la cubre. |
-| 5 | Usuario | Presiona "Agregar asiento" e ingresa un movimiento que recuerda: fecha, descripción, categoría y las cuentas con sus montos. |
+| 5 | Usuario | Presiona "Agregar movimiento" e ingresa un movimiento que recuerda: fecha, descripción, categoría y las cuentas con sus montos. |
 | 6 | Sistema | Agrega el movimiento como aceptado y recalcula el ajuste y la diferencia. |
 | 7 | Usuario | Presiona "Aplicar cambios". |
 | 8 | Sistema | Solicita confirmación indicando cuántos movimientos se crearán, modificarán o eliminarán. |
@@ -148,8 +149,8 @@ estado: borrador
 
 | N.° | Actor | Acción |
 | -- | --- | ---------------- |
-| 5.b.1 | Usuario | Presiona "Editar asiento", cambia los datos y guarda. |
-| 5.b.2 | Sistema | Reemplaza el movimiento propuesto, lo marca como aceptado, recalcula el ajuste y la diferencia e informa "Asiento actualizado". |
+| 5.b.1 | Usuario | Presiona "Editar movimiento", cambia los datos y guarda. |
+| 5.b.2 | Sistema | Reemplaza el movimiento propuesto, lo marca como aceptado, recalcula el ajuste y la diferencia e informa "Movimiento actualizado". |
 | 5.b.3 | — | Vuelve al paso 5. |
 
 *5.c · El usuario quita un movimiento agregado o el ajuste de saldo*
@@ -253,10 +254,10 @@ estado: borrador
 | Conciliar con | Pestañas | Sí | "Solo el saldo" en este caso de uso |
 | Fecha | Fecha | Sí | No posterior a hoy; el saldo es al final de ese día |
 | Saldo (o Deuda, en cuentas de pasivo) | Número decimal | Sí | Número válido |
-| Agregar asiento · Fecha | Fecha y hora | Sí | Obligatoria |
-| Agregar asiento · Descripción | Texto | Sí | No vacía |
-| Agregar asiento · Categoría | Lista con búsqueda | No | Categoría del espacio de trabajo |
-| Agregar asiento · Movimientos (Cuenta, Monto, Tipo) | Lista de filas | Sí | Al menos uno de la cuenta conciliada; monto mayor que 0; Débito o Crédito; sin cuentas repetidas |
+| Agregar movimiento · Fecha | Fecha y hora | Sí | Obligatoria |
+| Agregar movimiento · Descripción | Texto | Sí | No vacía |
+| Agregar movimiento · Categoría | Lista con búsqueda | No | Categoría del espacio de trabajo |
+| Agregar movimiento · Líneas (Cuenta, Monto, Tipo) | Lista de filas | Sí | Al menos uno de la cuenta conciliada; monto mayor que 0; Débito o Crédito; sin cuentas repetidas |
 | Ajuste de saldo · Otra cuenta | Lista con búsqueda | No | Otra cuenta de la misma moneda; vacía usa gastos o ingresos sin registrar |
 | Ajuste de saldo · Descripción | Texto | Sí | No vacía |
 | Ajuste de saldo · Categoría | Lista con búsqueda | No | Categoría del espacio de trabajo |

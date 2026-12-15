@@ -29,7 +29,7 @@ class "Ocurrencia de gasto recurrente" as Ocurrencia {
   estado: pendiente, confirmada u omitida
   monto y fecha reales opcionales
 }
-class Asiento {
+class Movimiento {
   fecha
   descripción
 }
@@ -53,7 +53,7 @@ Cuenta "1" -- "0..*" Gasto : origen
 Cuenta "1" -- "0..*" Gasto : destino
 Gasto "1" *-- "1" Regla
 Gasto "1" -- "0..*" Ocurrencia
-Asiento "0..1" -- "0..*" Ocurrencia : acredita el pago de
+Movimiento "0..1" -- "0..1" Ocurrencia : acredita el pago de
 Espacio "1" -- "0..*" Reporte : se calcula para
 Reporte "0..*" -- "1" Periodo : período consultado
 Reporte "0..*" -- "1" Periodo : período anterior

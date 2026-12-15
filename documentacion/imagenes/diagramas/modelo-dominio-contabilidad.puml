@@ -21,25 +21,25 @@ class "Categoría de movimiento" as CategoriaMovimiento {
   nombre
   color
 }
-class Asiento {
+class Movimiento {
   fecha
   descripción
 }
-class "Imputación" as Imputacion {
+class "Línea" as Linea {
   monto positivo
   sentido: débito o crédito
 }
 Espacio "1" -- "0..*" Cuenta : contiene
-Espacio "1" -- "0..*" Asiento : registra
+Espacio "1" -- "0..*" Movimiento : registra
 Espacio "1" -- "0..*" CategoriaCuenta : define
 Espacio "1" -- "0..*" CategoriaMovimiento : define
 CategoriaCuenta "0..1" -- "0..*" Cuenta : clasifica
-CategoriaMovimiento "0..1" -- "0..*" Asiento : clasifica
-Asiento "1" *-- "2..*" Imputacion : se compone de
-Cuenta "1" -- "0..*" Imputacion : recibe
-note bottom of Asiento
-Un movimiento registrado se representa con un asiento.
-Sus imputaciones pertenecen al mismo espacio de trabajo.
+CategoriaMovimiento "0..1" -- "0..*" Movimiento : clasifica
+Movimiento "1" *-- "2..*" Linea : se compone de
+Cuenta "1" -- "0..*" Linea : recibe
+note bottom of Movimiento
+Un movimiento se compone de al menos dos líneas,
+todas sobre cuentas del mismo espacio de trabajo.
 El diseño detalla la validación contable y multimoneda.
 end note
 @enduml

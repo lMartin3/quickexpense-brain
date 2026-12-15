@@ -41,7 +41,7 @@ estado: borrador
 | Identificación | CU-004-006 |
 | Nombre | Gestionar miembros y roles |
 | Componente | 004 Espacios de trabajo y usuarios |
-| Requerimientos | Pendiente: se completa con 10.4.2 y 10.4.3 |
+| Requerimientos | RF-10; RNF transversales (ver 10.4.3) |
 | Objetivo | Que los miembros vean quién tiene acceso al espacio de trabajo y con qué rol; que los administradores y el propietario cambien roles y quiten miembros; que cualquier miembro pueda salir del espacio, y que el propietario pueda transferir la propiedad a otro miembro. |
 | Descripción | El administrador de un espacio de trabajo compartido quiere ver a los miembros y decidir qué puede hacer cada uno (solo ver, también registrar datos, o también administrar el espacio), y quitar a quien ya no deba tener acceso. Cualquier miembro quiere poder salir de un espacio, y el propietario quiere poder entregarle el espacio a otro miembro, por ejemplo antes de salir. Las personas afectadas reciben una notificación. |
 | Actores primarios | Usuario |

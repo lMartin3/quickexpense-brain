@@ -40,7 +40,7 @@ estado: borrador
 | Identificación | CU-008-001 |
 | Nombre | Consultar notificaciones |
 | Componente | 008 Notificaciones |
-| Requerimientos | Pendiente: se completa con 10.4.2 y 10.4.3 |
+| Requerimientos | RF-19; RNF transversales (ver 10.4.3) |
 | Objetivo | Que el usuario vea los avisos que QuickExpense le envió en todos sus espacios de trabajo, sepa cuáles no leyó y llegue desde cada uno a la página que corresponde. |
 | Descripción | Como usuario, quiero ver en un solo lugar todo lo que QuickExpense me avisó (cambios en mis membresías, invitaciones, pagos de gastos recurrentes que vencen, recordatorios de conciliación y el reporte mensual), saber cuántos avisos tengo sin leer y abrir cada uno para ir directamente a lo que se refiere, aunque sea de otro espacio de trabajo. La campana del encabezado muestra los últimos avisos y la cantidad sin leer, y se actualiza sola mientras la aplicación está abierta. |
 | Actores primarios | Usuario |

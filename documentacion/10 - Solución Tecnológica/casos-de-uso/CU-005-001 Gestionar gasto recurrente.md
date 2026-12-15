@@ -41,7 +41,7 @@ estado: borrador
 | Identificación | CU-005-001 |
 | Nombre | Gestionar gasto recurrente |
 | Componente | 005 Gastos recurrentes |
-| Requerimientos | Pendiente: se completa con 10.4.2 y 10.4.3 |
+| Requerimientos | RF-13; RNF transversales (ver 10.4.3) |
 | Objetivo | Que el usuario defina, consulte, modifique, pause o elimine los gastos que se repiten periódicamente, para que el sistema genere sus ocurrencias y pueda seguir sus pagos. |
 | Descripción | El usuario registra los gastos que paga con regularidad, como el alquiler, los servicios o las suscripciones. Para cada uno indica desde qué cuenta se paga y a qué cuenta de gastos va, el monto y la moneda, cada cuánto se repite y cuándo termina. Si el monto cambia de un pago a otro, lo marca como costo variable e indica una tolerancia en porcentaje. Puede asignarle una categoría de movimiento, pausarlo cuando deja de pagarlo por un tiempo y eliminarlo cuando ya no corresponde. A partir de esta definición, el sistema genera las ocurrencias pendientes y reconoce los pagos. |
 | Actores primarios | Usuario |

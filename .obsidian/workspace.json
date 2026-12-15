@@ -8,17 +8,45 @@
         "type": "tabs",
         "children": [
           {
+            "id": "44d356abad6c8558",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "documentacion/10 - Solución Tecnológica/10.6.2 Arquitectura.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "10.6.2 Arquitectura"
+            }
+          },
+          {
             "id": "41d0e72257f6b9cf",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "fuentes/apuntes.md",
+                "file": "documentacion/10 - Solución Tecnológica/10.5.4 Prototipo de la interfaz de usuario.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "apuntes"
+              "title": "10.5.4 Prototipo de la interfaz de usuario"
+            }
+          },
+          {
+            "id": "4e1868b3e751023e",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "documentacion/10 - Solución Tecnológica/10.4.2 Requerimientos funcionales.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "10.4.2 Requerimientos funcionales"
             }
           },
           {
@@ -27,16 +55,15 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "documentacion/10 - Solución Tecnológica/10.4.1 Propuesta de valor del proyecto para la empresa.md",
+                "file": "documentacion/10 - Solución Tecnológica/10.4.2 Requerimientos funcionales.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "10.4.1 Propuesta de valor del proyecto para la empresa"
+              "title": "10.4.2 Requerimientos funcionales"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -203,22 +230,40 @@
       "bases:Create new base": false
     }
   },
-  "active": "1ecb82971b8a1e19",
+  "active": "44d356abad6c8558",
   "lastOpenFiles": [
-    "documentacion/10 - Solución Tecnológica/10.3 Historial de revisión.md",
+    "latex/build/xelatex303141.fls",
+    "latex/build/xelatex300158.fls",
+    "latex/build/xelatex298694.fls",
+    "latex/build/xelatex298676.fls",
+    "latex/build/xelatex292737.fls",
+    "latex/build/xelatex292729.fls",
+    "latex/build/xelatex288003.fls",
+    "latex/build/xelatex287992.fls",
+    "latex/build/xelatex285358.fls",
+    "latex/build/xelatex285341.fls",
     "documentacion/10 - Solución Tecnológica/10.4.2 Requerimientos funcionales.md",
-    "documentacion/10 - Solución Tecnológica/10.4.1 Propuesta de valor del proyecto para la empresa.md",
-    "documentacion/10 - Solución Tecnológica/10.4.4 Criterios de aceptación.md",
+    "documentacion/10 - Solución Tecnológica/10.5.4 Prototipo de la interfaz de usuario.md",
+    "documentacion/10 - Solución Tecnológica/10.6.2 Arquitectura.md",
     "latex/build/main.pdf",
-    "latex/build/xelatex193038.fls",
-    "latex/build/xelatex191484.fls",
-    "latex/build/xelatex189642.fls",
-    "latex/build/xelatex188048.fls",
-    "latex/build/xelatex187972.fls",
-    "documentacion/imagenes/diagramas/secuencia-cu-009-002-extraccion.pdf",
-    "documentacion/imagenes/diagramas/secuencia-cu-009-002-comparacion.pdf",
-    "documentacion/imagenes/diagramas/secuencia-cu-009-001-revision.pdf",
-    "documentacion/imagenes/diagramas/secuencia-cu-009-001-borrador.pdf",
+    "documentacion/10 - Solución Tecnológica/10.4.3 Requerimientos no funcionales.md",
+    "documentacion/10 - Solución Tecnológica/10.4.6 Definiciones, acrónimos y abreviaciones.md",
+    "documentacion/10 - Solución Tecnológica/10.6.2.1 Diagrama de componentes.md",
+    "documentacion/10 - Solución Tecnológica/10.5.3 Modelo de dominio.md",
+    "documentacion/10 - Solución Tecnológica/10.5.5 Revisión de requerimientos (hito RRR).md",
+    "documentacion/10 - Solución Tecnológica/10.5.2 Especificaciones de casos de uso.md",
+    "documentacion/10 - Solución Tecnológica/10.5.1 Diagrama general de casos de uso.md",
+    "fuentes/apuntes.md",
+    "documentacion/10 - Solución Tecnológica/10.4.5 Alcance del desarrollo y actores.md",
+    "documentacion/10 - Solución Tecnológica/10.4.4 Criterios de aceptación.md",
+    "documentacion/10 - Solución Tecnológica/10.8.1 Especificación de casos de prueba y testing estructural.md",
+    "documentacion/10 - Solución Tecnológica/10.6.1 Diagramas de robustez.md",
+    "documentacion/10 - Solución Tecnológica/10.6.2.2 Diagrama de despliegue.md",
+    "documentacion/10 - Solución Tecnológica/10.6.2.3 Decisiones de arquitectura.md",
+    "documentacion/10 - Solución Tecnológica/10.1 Carátula.md",
+    "documentacion/10 - Solución Tecnológica/10.2 Índice.md",
+    "documentacion/10 - Solución Tecnológica/10.3 Historial de revisión.md",
+    "documentacion/10 - Solución Tecnológica/10.4.1 Propuesta de valor del proyecto para la empresa.md",
     "documentacion/imagenes/diagramas/secuencia-cu-009-002-extraccion.svg",
     "documentacion/imagenes/diagramas/secuencia-cu-009-002-comparacion.svg",
     "documentacion/imagenes/diagramas/secuencia-cu-009-001-revision.svg",
@@ -232,24 +277,6 @@
     "documentacion/10 - Solución Tecnológica/_Registro de diagramas.md",
     "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-009-001 Conciliar cuenta.md",
     "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-008-002 Configurar preferencias de notificación.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-007-003 Enviar el reporte mensual automáticamente.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-005-004 Reconocer automáticamente el pago de un gasto recurrente.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-004-008 Consultar el registro de auditoría.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-002-005 Buscar en el espacio de trabajo.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-009-003 Recordar conciliación de cuenta.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-009-002 Conciliar cuenta con un resumen bancario o de tarjeta.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-008-001 Consultar notificaciones.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-007-002 Consultar reporte de gastos.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-006-001 Consultar indicadores económicos.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-004-005 Aceptar o rechazar invitación a un espacio de trabajo.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-003-003 Vincular o desvincular la cuenta de Telegram.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-003-001 Gestionar datos financieros mediante el chatbot.md",
-    "fuentes/apuntes.md",
-    "documentacion/10 - Solución Tecnológica/10.8.2 Matriz de trazabilidad.md",
-    "documentacion/10 - Solución Tecnológica/10.7.4 Revisión del diseño crítico (hito CDR).md",
-    "documentacion/10 - Solución Tecnológica/10.7.3 Patrones de diseño.md",
-    "documentacion/10 - Solución Tecnológica/10.6.3 Revisión del diseño preliminar (hito PDR).md",
-    "documentacion/10 - Solución Tecnológica/10.6.2.3 Decisiones de arquitectura.md",
-    "documentacion/10 - Solución Tecnológica/10.6.2 Arquitectura.md"
+    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-007-003 Enviar el reporte mensual automáticamente.md"
   ]
 }

@@ -45,7 +45,7 @@ estado: borrador
 | Identificación | CU-007-003 |
 | Nombre | Enviar el reporte mensual automáticamente |
 | Componente | 007 Reportes |
-| Requerimientos | Pendiente: se completa con 10.4.2 y 10.4.3 |
+| Requerimientos | RF-18; RNF-16; RNF transversales (ver 10.4.3) |
 | Objetivo | Que los miembros de cada espacio reciban, sin pedirlo, el reporte de gastos del mes anterior, y que cuando se publique la inflación de ese mes sepan qué categorías y gastos recurrentes subieron más que ella. |
 | Descripción | El primer día de cada mes, a la hora configurada para las notificaciones, cada miembro del espacio recibe el reporte de gastos del mes anterior: en la aplicación y por los canales que eligió, y por email o Telegram con el PDF adjunto. Si en el mes no hubo gastos, recibe un aviso. Como la inflación de un mes se publica a mediados del siguiente, cuando sale el sistema vuelve a enviar el reporte, ahora comparado con la inflación, con las categorías de cuenta y los gastos recurrentes que subieron más que ella. Así el usuario detecta, por ejemplo, un servicio que aumentó por encima de los precios. |
 | Actores primarios | Tiempo |

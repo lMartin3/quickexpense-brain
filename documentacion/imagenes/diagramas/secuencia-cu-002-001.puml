@@ -27,7 +27,7 @@ else autorizado
  else registrado
   MW --> CB : Unit
   CB --> API : Unit
-  API --> UI : asiento consultado con QueryBus
+  API --> UI : movimiento consultado con QueryBus
   UI --> U : éxito
  end
 end

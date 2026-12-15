@@ -41,7 +41,7 @@ estado: borrador
 | Identificación | CU-004-008 |
 | Nombre | Consultar el registro de auditoría |
 | Componente | 004 Espacios de trabajo y usuarios |
-| Requerimientos | Pendiente: se completa con 10.4.2 y 10.4.3 |
+| Requerimientos | RF-12; RNF transversales (ver 10.4.3) |
 | Objetivo | Que los miembros de un espacio de trabajo sepan quién cambió qué, cuándo y por qué medio (la aplicación, el asistente de IA o un proceso automático), y puedan ver el estado anterior de lo que se modificó o eliminó. |
 | Descripción | El miembro de un espacio de trabajo compartido quiere ver el historial de cambios del espacio para entender por qué un saldo o un movimiento cambió y quién lo hizo. Puede filtrar por tipo de recurso, por la persona que hizo el cambio y por período, ver el historial de un recurso puntual y abrir el detalle de cada cambio para comparar los valores anteriores con los nuevos. Los cambios que hizo el asistente de IA en su nombre se distinguen de los que hizo desde la aplicación. |
 | Actores primarios | Usuario |

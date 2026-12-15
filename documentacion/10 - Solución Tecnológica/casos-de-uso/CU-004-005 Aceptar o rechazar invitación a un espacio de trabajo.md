@@ -41,7 +41,7 @@ estado: borrador
 | Identificación | CU-004-005 |
 | Nombre | Aceptar o rechazar invitación a un espacio de trabajo |
 | Componente | 004 Espacios de trabajo y usuarios |
-| Requerimientos | Pendiente: se completa con 10.4.2 y 10.4.3 |
+| Requerimientos | RF-10; RNF transversales (ver 10.4.3) |
 | Objetivo | Que la persona invitada se una al espacio de trabajo con el rol de la invitación, o la rechace, y que quien la invitó se entere de la respuesta. |
 | Descripción | La persona invitada a un espacio de trabajo quiere abrir el enlace del correo, escanear su código QR o ingresar el código a mano para ver quién la invitó, a qué espacio y con qué rol, y decidir si se une o no. Para ver la invitación no hace falta iniciar sesión; para responderla, sí, y con la cuenta cuyo correo verificado es el invitado. Al unirse, el espacio queda seleccionado y puede empezar a usarlo. |
 | Actores primarios | Usuario |

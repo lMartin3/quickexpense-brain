@@ -19,7 +19,7 @@ control "Interpretar pedido\npor chat" as C5
 entity "Cuenta" as EC
 entity "Conciliación" as ER
 entity "Elemento de\nconciliación" as EI
-entity "Asiento" as EJ
+entity "Movimiento" as EJ
 entity "Notificación" as EN
 U -- B
 U -- BD

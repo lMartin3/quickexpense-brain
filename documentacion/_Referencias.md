@@ -28,6 +28,14 @@ references:
   edition: "15"
   publisher: Pearson
 
+- id: iso25010
+  type: standard
+  author: [{literal: International Organization for Standardization}]
+  issued: {date-parts: [[2011]]}
+  title: "Systems and software engineering — Systems and software Quality Requirements and Evaluation (SQuaRE) — System and software quality models"
+  number: "ISO/IEC 25010:2011"
+  publisher: ISO
+
 # --- Investigación primaria ----------------------------------------------------
 - id: luraschi2026encuesta
   type: dataset
@@ -332,6 +340,14 @@ references:
   container-title: OpenAI API documentation
   URL: https://developers.openai.com/api/docs/models/whisper-1
   accessed: {date-parts: [[2026, 10, 25]]}
+
+- id: backblaze2026precios
+  type: webpage
+  author: [{literal: Backblaze}]
+  title: B2 Cloud Storage Pricing
+  container-title: Backblaze
+  URL: https://www.backblaze.com/cloud-storage/pricing
+  accessed: {date-parts: [[2026, 12, 15]]}
 
 - id: aiweekly2026jev
   type: post-weblog

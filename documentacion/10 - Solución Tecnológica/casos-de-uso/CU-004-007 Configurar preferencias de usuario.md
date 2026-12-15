@@ -39,7 +39,7 @@ estado: borrador
 | Identificación | CU-004-007 |
 | Nombre | Configurar preferencias de usuario |
 | Componente | 004 Espacios de trabajo y usuarios |
-| Requerimientos | Pendiente: se completa con 10.4.2 y 10.4.3 |
+| Requerimientos | RF-11; RNF transversales (ver 10.4.3) |
 | Objetivo | Que el usuario elija el idioma de la aplicación, el espacio de trabajo sobre el que trabaja el chatbot de Telegram y si el asistente de IA puede hacer cambios en su nombre. |
 | Descripción | El usuario quiere elegir en qué idioma se muestra la aplicación y le llegan los avisos, en qué espacio de trabajo registra el bot de Telegram lo que le escribe, y si el asistente puede crear, editar o eliminar datos o solo consultarlos. Las preferencias son personales: valen para todos los espacios de trabajo y para todos los dispositivos del usuario. |
 | Actores primarios | Usuario |

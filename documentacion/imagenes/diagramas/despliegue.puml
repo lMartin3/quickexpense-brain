@@ -7,7 +7,7 @@ node "Dispositivo del usuario" as DEV {
  artifact "Cliente de Telegram" as TGC
 }
 cloud "Cloudflare\nDNS/proxy y protección" as CF
-node "Servidor dedicado alquilado\nUbuntu Server (confirmado por autor)" as SRV {
+node "Servidor dedicado OVH (producción)\nUbuntu Server" as SRV {
  node "Firewall / Traefik\nproxy inverso y certificados" as EDGE
  node "Servicios Quickexpense\nDocker Compose" as DC {
   node "Frontend Next.js\nNode 20 / puerto 3000" as FE
@@ -21,7 +21,15 @@ node "Servidor dedicado alquilado\nUbuntu Server (confirmado por autor)" as SRV 
  node "Compose separado" as CURRENCY {
   node "API de indicadores\nGo" as GO
  }
+ node "Grafana Alloy\nagente de monitoreo" as ALLOY
+ node "restic\ncopias diarias" as RESTIC
 }
+node "Servidor de monitoreo del autor" as HOME {
+ node "Loki\nlogs" as LOKI
+ node "Prometheus\nmétricas y sondeo" as PROM
+ node Grafana as GRAF
+}
+cloud "Backblaze B2\nalmacenamiento S3" as B2
 cloud "Integraciones externas" as EXT {
  node "Telegram Bot API" as TG
  node "Anthropic / OpenAI" as AI
@@ -48,9 +56,17 @@ BE ..> PUSH : HTTPS / VAPID\nsi claves configuradas
 PUSH ..> NAV : entrega push
 CI --> SRV : SSH: actualiza contenedores
 DC ..> CI : descarga imágenes
+ALLOY ..> DC : logs de los contenedores
+ALLOY --> LOKI : túnel WireGuard
+RESTIC ..> DC : volúmenes Docker
+RESTIC --> B2 : HTTPS, una vez por día
+PROM --> CF : sondeo HTTPS de disponibilidad
+PROM --> BE : lectura de métricas\npor túnel WireGuard
+GRAF --> LOKI
+GRAF --> PROM
 legend bottom
-Ubicación del servidor, Cloudflare/Traefik y servicios separados:
-confirmaciones del autor conservadas en 10.6.2.2.
+Ubicación de los servidores, Cloudflare/Traefik, servicios separados,
+monitoreo y copias: confirmaciones del autor (10.6.2.2).
 Conexiones punteadas Go/SMTP/Push: capacidades configurables
 del código; su habilitación productiva no se verificó remotamente.
 endlegend

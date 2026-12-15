@@ -30,6 +30,7 @@ estado: borrador
 | Versión | Responsable | Descripción de la Revisión | Fecha |
 | --- | --- | --- | --- |
 | 1.0 | Martín Luraschi | Versión inicial | 14/12/2026 |
+| 1.1 | Martín Luraschi | Vocabulario unificado: movimiento y línea, y textos de la interfaz actualizados | 15/12/2026 |
 
 **Ficha del caso de uso**
 
@@ -38,7 +39,7 @@ estado: borrador
 | Identificación | CU-002-003 |
 | Nombre | Consultar movimientos |
 | Componente | 002 Movimientos |
-| Requerimientos | Pendiente: se completa con 10.4.2 y 10.4.3 |
+| Requerimientos | RF-04; RNF transversales (ver 10.4.3) |
 | Objetivo | Que el usuario encuentre y revise los movimientos registrados en el espacio de trabajo, filtrándolos por texto, período, cuentas, categorías y montos. |
 | Descripción | El usuario abre el libro diario y ve sus movimientos del más reciente al más antiguo, con la descripción, las cuentas de origen y destino, los montos con su moneda, la fecha y la categoría. Puede buscar por descripción o categoría, elegir un período (esta semana, el mes pasado o un rango de fechas), filtrar por cuentas, categorías y montos mínimo y máximo, ordenar por descripción o fecha y recorrer los resultados por páginas. |
 | Actores primarios | Usuario |
@@ -47,7 +48,7 @@ estado: borrador
 | Precondición | El usuario inició sesión y tiene un espacio de trabajo activo con rol Solo lectura o superior. |
 | Poscondición | El sistema muestra los movimientos que cumplen los criterios elegidos; no se modifica ningún dato. |
 | Casos de uso relacionados | Ninguno |
-| Puntos de extensión y condiciones | Desde cada movimiento del listado se puede modificarlo o eliminarlo (CU-002-004); los botones "Nuevo asiento" y "Asiento rápido" inician CU-002-001 y CU-002-002. También se llega al libro diario filtrado desde el nombre de una cuenta (CU-001-001) y desde la búsqueda global (CU-002-005). |
+| Puntos de extensión y condiciones | Desde cada movimiento del listado se puede modificarlo o eliminarlo (CU-002-004); los botones "Nuevo movimiento" y "Carga rápida" inician CU-002-001 y CU-002-002. También se llega al libro diario filtrado desde el nombre de una cuenta (CU-001-001) y desde la búsqueda global (CU-002-005). |
 | Reglas de negocio | Solo se muestran movimientos del espacio de trabajo activo; el orden por defecto es por fecha, del más reciente al más antiguo; la búsqueda de texto tiene hasta 100 caracteres y encuentra la descripción o el nombre de la categoría sin distinguir mayúsculas ni acentos; los períodos incluyen ambos días extremos; se pueden elegir hasta 20 cuentas y 20 categorías; los montos mínimo y máximo no pueden ser negativos y el mínimo no puede superar al máximo; todos los filtros se combinan entre sí; la página muestra 20, 50 o 100 movimientos. |
 
 **Escenario principal de éxito**
@@ -75,14 +76,14 @@ estado: borrador
 
 | N.° | Actor | Acción |
 | -- | --- | ---------------- |
-| 2.a.1 | Sistema | Informa "Todavía no hay asientos." |
+| 2.a.1 | Sistema | Informa "Todavía no hay movimientos." |
 | 2.a.2 | — | Fin del caso de uso. |
 
 *2.b · No se pueden cargar los movimientos*
 
 | N.° | Actor | Acción |
 | -- | --- | ---------------- |
-| 2.b.1 | Sistema | Muestra el aviso "No se pudieron cargar los asientos" con el código de error. |
+| 2.b.1 | Sistema | Muestra el aviso "No se pudieron cargar los movimientos" con el código de error. |
 | 2.b.2 | — | Fin del caso de uso. |
 
 *3.a · El usuario elige un rango personalizado*
@@ -121,7 +122,7 @@ estado: borrador
 
 | N.° | Actor | Acción |
 | -- | --- | ---------------- |
-| 4.a.1 | Sistema | Informa "Ningún asiento coincide con los filtros." o, si hay texto buscado, que ningún asiento coincide con ese texto. |
+| 4.a.1 | Sistema | Informa "Ningún movimiento coincide con los filtros." o, si hay texto buscado, que ningún movimiento coincide con ese texto. |
 | 4.a.2 | — | Vuelve al paso 3. |
 
 *4.b · El usuario selecciona un movimiento para modificarlo o eliminarlo*

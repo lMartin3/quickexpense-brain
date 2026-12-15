@@ -42,7 +42,7 @@ estado: borrador
 | Identificación | CU-008-002 |
 | Nombre | Configurar preferencias de notificación |
 | Componente | 008 Notificaciones |
-| Requerimientos | Pendiente: se completa con 10.4.2 y 10.4.3 |
+| Requerimientos | RF-19; RNF transversales (ver 10.4.3) |
 | Objetivo | Que el usuario elija por qué canales (push, Telegram o email) recibe cada categoría de notificaciones y active o desactive las notificaciones push en el dispositivo que está usando. |
 | Descripción | Como usuario, quiero decidir cómo me entero de cada tipo de aviso: por ejemplo, recibir los vencimientos de gastos recurrentes en el celular y por Telegram, y el reporte mensual solo por email. Además, quiero activar las notificaciones push en los dispositivos donde las quiero y desactivarlas donde no. Todas las notificaciones aparecen igual en la campana de la aplicación. |
 | Actores primarios | Usuario |

@@ -80,7 +80,7 @@ Account "0..*" --> "0..1" AccountCategory
 JournalEntry "0..*" --> "0..1" JournalCategory
 JournalEntryValidator ..> JournalEntry : valida partida doble
 note bottom of JournalEntry
- Constructor exige al menos dos imputaciones.
+ Constructor exige al menos dos líneas.
  Las demás reglas contables se verifican en
  JournalEntryValidator (clases-aplicacion).
  Propiedades val públicas; no se inventan setters.

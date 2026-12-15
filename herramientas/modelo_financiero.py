@@ -27,7 +27,6 @@ def ars(monto: float) -> float:
 # --- Costo de IA por mensaje (precios oficiales, USD por millón de tokens) ---
 HAIKU_IN, HAIKU_CACHE, HAIKU_OUT = 0.10, 0.01, 0.50
 SONNET_IN, SONNET_CACHE, SONNET_OUT = 2.00, 0.10, 10.00
-JEV_IN, JEV_OUT = 0.042, 0.0  # TypeSafe Jev: USD 42 por mil millones de tokens de entrada, salida gratis
 WHISPER_MIN = 0.006
 
 
@@ -41,13 +40,12 @@ def costo_llamada(tokens_in, prop_cache, tokens_out, p_in, p_cache, p_out):
 # 12.000 tokens de entrada (50% en caché) y 400 de salida por llamada.
 # Las decisiones menores con Jev dentro del chat son despreciables.
 COSTO_MENSAJE = 3 * costo_llamada(12_000, 0.5, 400, HAIKU_IN, HAIKU_CACHE, HAIKU_OUT)
-# Operación compleja (Sonnet 5.5: conciliación, carga masiva): 4 llamadas
+# Operación compleja (Sonnet 5.5: conciliación con un resumen): 4 llamadas
 # de 40.000 tokens de entrada (50% en caché) y 1.500 de salida.
 COSTO_OPERACION = 4 * costo_llamada(40_000, 0.5, 1_500, SONNET_IN, SONNET_CACHE, SONNET_OUT)
 COSTO_AUDIO = 0.5 * WHISPER_MIN  # audio promedio de 30 segundos
-# Categorización automática y sugerencias de conciliación sin chat (Jev):
-# 5.000 tokens de entrada por movimiento.
-COSTO_MOVIMIENTO_JEV = costo_llamada(5_000, 0, 0, JEV_IN, JEV_IN, JEV_OUT)
+# La aplicación web no categoriza automáticamente (decisión del autor, 15/12/2026):
+# la categorización es parte del asistente y de la conciliación con resumen.
 
 # Uso mensual supuesto
 USO = {
@@ -57,15 +55,11 @@ USO = {
     # y consultar el saldo (texto y audios, con Haiku 5.5).
     "gratuito": (120, 0, 12),
 }
-MOVIMIENTOS_WEB_GRATUITO = 60  # cargados desde la web y categorizados con Jev
 
 
 def costo_ia_usuario(plan: str) -> float:
     msj, ops, audios = USO[plan]
-    costo = msj * COSTO_MENSAJE + ops * COSTO_OPERACION + audios * COSTO_AUDIO
-    if plan == "gratuito":
-        costo += MOVIMIENTOS_WEB_GRATUITO * COSTO_MOVIMIENTO_JEV
-    return costo
+    return msj * COSTO_MENSAJE + ops * COSTO_OPERACION + audios * COSTO_AUDIO
 
 
 @dataclass(frozen=True)
@@ -95,6 +89,9 @@ class Supuestos:
     whatsapp_plantillas: float = 52 / 12  # aviso semanal por suscriptor
     whatsapp_mensajes: float = USO["premium"][0]  # respuestas por WhatsApp por suscriptor y mes
     servidor: float = 30.0 * IVA_EXTERIOR
+    # Copias de seguridad en Backblaze B2: USD 7 por TB y por mes, con menos de 1 TB.
+    # El servidor de monitoreo es propio del autor y no tiene costo para el proyecto.
+    copias: float = 7.0 * IVA_EXTERIOR
     contador: float = 45.0
     monotributo: float = ars(49_527.18)  # categoría A, ago. 2026
     iibb: float = ars(12_269)  # Santa Fe, régimen simplificado, categoría I
@@ -155,6 +152,7 @@ def meses(s: Supuestos):
             whatsapp=costo_whatsapp(s, pagos + en_prueba),
             ia_desarrollo=s.ia_desarrollo * s.factor_ia,
             servidor=s.servidor,
+            copias=s.copias,
             contador=s.contador,
             monotributo=s.monotributo, iibb=s.iibb, drei=s.drei,
             fundador=fundador_mes(s),
@@ -171,6 +169,7 @@ def inversion(s: Supuestos):
     items = {
         "Desarrollo del software (tiempo del fundador)": n * fundador_mes(s),
         "Servidor durante Alpha y Beta": n * s.servidor,
+        "Copias de seguridad durante Alpha y Beta": n * s.copias,
         "IA durante el desarrollo, Alpha y Beta": n * s.ia_desarrollo,
         "Registro de la marca (INPI, una clase)": s.marca_inpi,
     }
@@ -181,7 +180,7 @@ def capital_trabajo(s: Supuestos, filas):
     """Método del desfase: un mes de egresos de caja del primer mes operativo."""
     f = filas[0]
     claves = ["comision", "ia_variable", "ia_prueba", "whatsapp", "ia_desarrollo", "servidor",
-              "contador", "monotributo", "iibb", "drei"]
+              "copias", "contador", "monotributo", "iibb", "drei"]
     return sum(f[k] for k in claves)
 
 
@@ -197,7 +196,7 @@ def flujo(s: Supuestos, incluir_fundador=True):
         d = {k: anual(filas, k, a) for k in filas[0]
              if k not in ("mes", "registrados", "activos", "pagos", "en_prueba", "gratis_activos")}
         egresos = (d["comision"] + d["ia_variable"] + d["ia_prueba"] + d["whatsapp"] + d["ia_desarrollo"]
-                   + d["servidor"] + d["contador"] + d["monotributo"] + d["iibb"] + d["drei"])
+                   + d["servidor"] + d["copias"] + d["contador"] + d["monotributo"] + d["iibb"] + d["drei"])
         if incluir_fundador:
             egresos += d["fundador"]
         neto = d["ingreso_bruto"] - egresos
@@ -274,7 +273,7 @@ def equilibrio(s: Supuestos, con_fundador: bool, hasta: int = 5000):
 
 
 def fijos_caja(s: Supuestos):
-    return (s.ia_desarrollo * s.factor_ia + s.servidor + s.contador
+    return (s.ia_desarrollo * s.factor_ia + s.servidor + s.copias + s.contador
             + s.monotributo + s.iibb + s.drei)
 
 
@@ -334,7 +333,6 @@ def main():
         ["Mensaje simple (Haiku 5.5)", f"{COSTO_MENSAJE:.4f}".replace(".", ",")],
         ["Operación compleja (Sonnet 5.5)", f"{COSTO_OPERACION:.4f}".replace(".", ",")],
         ["Audio de 30 s (Whisper)", f"{COSTO_AUDIO:.4f}".replace(".", ",")],
-        ["Movimiento categorizado (Jev)", f"{COSTO_MOVIMIENTO_JEV:.6f}".replace(".", ",")],
         ["Usuario premium por mes", usd2(s.ia_premium)],
         ["Usuario gratuito activo por mes", usd2(s.ia_gratuito)],
     ]))
@@ -357,7 +355,8 @@ def main():
 
     flujos, det, inv, ct = flujo(s)
     print("\n## Egresos anuales\n")
-    conceptos = [("Servidor dedicado (fijo)", "servidor"), ("IA de desarrollo y pruebas (fijo)", "ia_desarrollo"),
+    conceptos = [("Servidor dedicado (fijo)", "servidor"), ("Copias de seguridad (fijo)", "copias"),
+                 ("IA de desarrollo y pruebas (fijo)", "ia_desarrollo"),
                  ("IA por uso de suscriptores y gratuitos (variable)", "ia_variable"),
                  ("IA de la prueba gratuita (variable)", "ia_prueba"), ("WhatsApp (variable)", "whatsapp"),
                  ("Comisión de Mercado Pago (variable)", "comision"), ("Honorarios contables (fijo)", "contador"),

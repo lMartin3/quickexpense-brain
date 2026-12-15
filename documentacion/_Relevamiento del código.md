@@ -81,10 +81,10 @@ Las capas son `domain` / `application` / `infrastructure`, en estilo hexagonal. 
 | Inflación y tipo de cambio | No encontrado en Quickexpense. Los datos los provee un API de indicadores propio del autor, escrito en Go, que corre en el mismo servidor en otro `docker compose` (17/11/2026); falta consumirlo desde Quickexpense |
 | Gastos recurrentes | **Casi completo**: alta, edición y baja en la web; generación automática de ocurrencias pendientes; confirmación u omisión de cada ocurrencia asociándole un movimiento existente; RLS. Herramientas del asistente para gastos recurrentes commiteadas. Falta: el reconocimiento automático del pago en los gastos variables (la tolerancia se guarda, pero no se usa; revisado el 16/11/2026) |
 | Presupuesto, metas de ahorro | No encontrado |
-| Alertas, inversiones, carga masiva, recomendaciones | No encontrado |
+| Alertas, inversiones, recomendaciones | No encontrado |
 | Invitación de miembros por email | No encontrado: la API de espacios de trabajo permite crear, editar y borrar, pero no hay operaciones para administrar miembros ni invitaciones (revisado el 16/11/2026) |
 | WhatsApp | No encontrado (planificado) |
-| PWA | No encontrado: no hay manifest ni service worker |
+| PWA | Encontrado en `release/0.0.6` del frontend: `src/app/manifest.ts`, `public/sw.js` y `ServiceWorkerRegistration` (revisado el 15/12/2026) |
 | Suscripción / cobros (freemium) | No encontrado |
 
 ## Pantallas web

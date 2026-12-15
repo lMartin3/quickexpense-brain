@@ -30,6 +30,9 @@ estado: borrador
 - Propuesta (no agregada): separar la recepción del mensaje en un caso de uso incluido común con CU-003-001.
 - Pendiente: captura de la pantalla (cu-003-002-pantalla.png).
 
+- **Plan gratuito (opción A, autorizada el 15/12/2026):** el tope no es un caso de uso propio, sino una regla y caminos alternativos de CU-003-001 y CU-003-002. El plan del usuario (gratuito o premium; el mes de prueba cuenta como premium) se toma como un dato del usuario: cómo se asigna (suscripción, prueba) queda fuera del alcance (10.4.5). **No está implementado** (relevamiento: "Suscripción / cobros (freemium): No encontrado").
+  - Propuestas a confirmar: el día se cuenta en la zona horaria del espacio predeterminado del bot; cuentan los mensajes que el asistente procesa, aunque decline el pedido (consumen IA); no cuentan los que se descartan antes de procesarlos (cuenta no vinculada, tope alcanzado, adjunto no admitido); "cargar gastos" es solo registrar movimientos de gasto (no ingresos ni transferencias) y "consultar el saldo" es solo el saldo de las cuentas.
+
 ## Respuesta
 
 <!-- Todo lo que esté debajo de este título es el texto que se compila al documento final. El título del caso de uso se arma con `id` y `nombre` del frontmatter. -->
@@ -39,6 +42,7 @@ estado: borrador
 | Versión | Responsable | Descripción de la Revisión | Fecha |
 | --- | --- | --- | --- |
 | 1.0 | Martín Luraschi | Versión inicial | 14/12/2026 |
+| 1.1 | Martín Luraschi | Se agregan las restricciones del plan gratuito | 15/12/2026 |
 
 **Ficha del caso de uso**
 
@@ -47,7 +51,7 @@ estado: borrador
 | Identificación | CU-003-002 |
 | Nombre | Consultar información financiera mediante el chatbot |
 | Componente | 003 Asistente por chat |
-| Requerimientos | Pendiente: se completa con 10.4.2 y 10.4.3 |
+| Requerimientos | RF-06; RNF-06; RNF-08; RNF-09; RNF-13; RNF-15; RNF transversales (ver 10.4.3) |
 | Objetivo | Que el usuario obtenga por Telegram, con una pregunta en lenguaje natural, información de su espacio de trabajo (saldos, movimientos, gastos, gastos recurrentes, conciliaciones, cambios realizados y documentos guardados) y de los indicadores económicos, sin abrir la aplicación web. |
 | Descripción | El usuario le pregunta al bot de Telegram, por texto o con una nota de voz, cosas como "¿cuánto tengo en la cuenta del banco?", "¿cuánto gasté este mes en comida?", "¿qué gastos recurrentes tengo pendientes?" o "¿cuánto valen hoy 100.000 pesos de enero?". El asistente busca la información en el espacio de trabajo, en los documentos que el usuario envió antes o en los indicadores económicos, y responde en el idioma del usuario con los datos que encontró, sin inventarlos ni hacer cálculos propios. |
 | Actores primarios | Usuario |
@@ -57,7 +61,7 @@ estado: borrador
 | Poscondición | El Usuario recibió la respuesta en Telegram; la pregunta y la respuesta quedan en la memoria de la conversación; los datos del espacio de trabajo no cambian. |
 | Casos de uso relacionados | Ninguno |
 | Puntos de extensión y condiciones | La recepción del mensaje (cola, identificación del remitente, espacio de trabajo, adjuntos y reintentos) es la misma que en CU-003-001, con sus mismos caminos alternativos. Si el mensaje pide cambiar datos, se resuelve con CU-003-001. |
-| Reglas de negocio | Solo se consultan datos del espacio de trabajo predeterminado del bot del usuario; alcanza con el rol Solo lectura; el asistente no inventa datos ni hace cálculos propios: usa los que devuelve el Sistema; los montos se informan siempre con su moneda; se usan nombres en lugar de identificadores, salvo que el usuario los pida; la respuesta está en el idioma del usuario y usa listas en lugar de tablas; el asistente no responde temas no financieros ni preguntas que el usuario no hizo; la evolución de saldos solo está disponible para cuentas de activo; la consulta de movimientos recientes devuelve los 50 últimos, la de un rango de fechas hasta 100 y la búsqueda devuelve páginas de hasta 100; la inflación solo se calcula con meses publicados; la cotización ARS/USD solo está disponible para aproximadamente el último mes y no para fechas futuras. |
+| Reglas de negocio | Solo se consultan datos del espacio de trabajo predeterminado del bot del usuario; alcanza con el rol Solo lectura; el asistente no inventa datos ni hace cálculos propios: usa los que devuelve el Sistema; los montos se informan siempre con su moneda; se usan nombres en lugar de identificadores, salvo que el usuario los pida; la respuesta está en el idioma del usuario y usa listas en lugar de tablas; el asistente no responde temas no financieros ni preguntas que el usuario no hizo; la evolución de saldos solo está disponible para cuentas de activo; la consulta de movimientos recientes devuelve los 50 últimos, la de un rango de fechas hasta 100 y la búsqueda devuelve páginas de hasta 100; la inflación solo se calcula con meses publicados; la cotización ARS/USD solo está disponible para aproximadamente el último mes y no para fechas futuras; si el Usuario está en el plan gratuito, el asistente acepta hasta 15 mensajes por día, contados junto con los de CU-003-001, y solo responde consultas del saldo de las cuentas; los usuarios del plan premium, incluido el mes de prueba, no tienen esas restricciones. |
 
 **Escenario principal de éxito**
 
@@ -87,6 +91,13 @@ estado: borrador
 | -- | --- | ---------------- |
 | 3.a.1 | Sistema | Responde con el aviso correspondiente y descarta el mensaje, según los caminos 4.a, 4.b y 4.c de CU-003-001. |
 | 3.a.2 | — | Fin del caso de uso. |
+
+*3.b · El Usuario está en el plan gratuito y ya envió 15 mensajes en el día*
+
+| N.° | Actor | Acción |
+| -- | --- | ---------------- |
+| 3.b.1 | Sistema | Responde con el aviso de límite diario y descarta el mensaje, según el camino 4.d de CU-003-001. |
+| 3.b.2 | — | Fin del caso de uso. |
 
 *4.a · El Usuario pregunta por un documento que envió antes*
 
@@ -123,6 +134,13 @@ estado: borrador
 | -- | --- | ---------------- |
 | 4.e.1 | Sistema | Declina responder la pregunta. |
 | 4.e.2 | — | Vuelve al paso 6. |
+
+*4.f · El Usuario está en el plan gratuito y pregunta algo distinto del saldo de sus cuentas*
+
+| N.° | Actor | Acción |
+| -- | --- | ---------------- |
+| 4.f.1 | Sistema | No responde la consulta y le explica que en el plan gratuito el asistente solo informa el saldo, y que el resto puede consultarlo en la aplicación web o con el plan premium. |
+| 4.f.2 | — | Vuelve al paso 6. |
 
 *5.a · No hay datos del indicador para el período pedido (mes no publicado, fecha anterior al último mes o futura) o la API de indicadores no responde*
 

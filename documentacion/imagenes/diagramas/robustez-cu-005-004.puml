@@ -12,7 +12,7 @@ control "Guardar movimiento" as C1
 control "Buscar gasto y\nocurrencia\ncompatibles" as C2
 control "Elegir candidato\ninequívoco" as C3
 control "Confirmar y\nvincular pago" as C4
-entity "Asiento" as EJ
+entity "Movimiento" as EJ
 entity "Cuenta" as EC
 entity "Gasto recurrente" as ER
 entity "Ocurrencia de\ngasto recurrente" as EO

@@ -15,7 +15,7 @@ control "Validar pago y\nconfirmar\nocurrencia" as C2
 control "Omitir o dejar\npendiente" as C3
 entity "Gasto recurrente" as ER
 entity "Ocurrencia de\ngasto recurrente" as EO
-entity "Asiento" as EJ
+entity "Movimiento" as EJ
 U -- B
 U -- BE
 U -- BC

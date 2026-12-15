@@ -44,7 +44,7 @@ estado: borrador
 | Identificación | CU-004-004 |
 | Nombre | Invitar miembro a un espacio de trabajo |
 | Componente | 004 Espacios de trabajo y usuarios |
-| Requerimientos | Pendiente: se completa con 10.4.2 y 10.4.3 |
+| Requerimientos | RF-10; RNF transversales (ver 10.4.3) |
 | Objetivo | Que un administrador o el propietario invite a una persona por correo a unirse al espacio de trabajo con un rol, y pueda seguir, modificar o revocar las invitaciones que todavía no se respondieron. |
 | Descripción | El administrador de un espacio de trabajo compartido quiere invitar a otra persona con su correo para que se una con el rol que él elige. La persona recibe un correo con un enlace, un código QR y un código para unirse, aunque todavía no tenga cuenta. Mientras la invitación no se responda, el administrador puede verla en la lista con su vencimiento y su código, cambiarle el rol o el vencimiento, copiar el código para compartirlo por otro medio o revocarla. |
 | Actores primarios | Usuario |

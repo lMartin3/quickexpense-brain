@@ -2,7 +2,7 @@
 !include _estilo.iuml
 skinparam maxMessageSize 110
 skinparam BoxPadding 5
-title CU-002-001 · Validación del asiento y persistencia
+title CU-002-001 · Validación del movimiento y persistencia
 
 participant "Authorization\nMiddleware" as MW
 control "CreateJournalEntry\nHandler" as H
@@ -13,12 +13,12 @@ participant "EventBus" as EV
 
 MW -> H : handle(command) [cadena de middleware]
 H -> E : create(date, description, postings, categoryId, workspaceId, id)
-E --> H : asiento
+E --> H : movimiento
 H -> V : verify(journalEntry)
 alt regla incumplida
  V --> H : DomainException
  H --> MW : error; rollback
-else asiento válido
+else movimiento válido
  H -> R : save(journalEntry)
  H -> EV : publish(JournalEntryCreated(id))
  H --> MW : Unit

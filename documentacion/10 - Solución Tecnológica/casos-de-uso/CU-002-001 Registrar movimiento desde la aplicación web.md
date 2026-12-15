@@ -33,6 +33,7 @@ estado: borrador
 | Versión | Responsable | Descripción de la Revisión | Fecha |
 | --- | --- | --- | --- |
 | 1.0 | Martín Luraschi | Versión inicial | 14/12/2026 |
+| 1.1 | Martín Luraschi | Vocabulario unificado: movimiento y línea, y textos de la interfaz actualizados | 15/12/2026 |
 
 **Ficha del caso de uso**
 
@@ -41,12 +42,12 @@ estado: borrador
 | Identificación | CU-002-001 |
 | Nombre | Registrar movimiento desde la aplicación web |
 | Componente | 002 Movimientos |
-| Requerimientos | Pendiente: se completa con 10.4.2 y 10.4.3 |
+| Requerimientos | RF-03; RNF transversales (ver 10.4.3) |
 | Objetivo | Que el usuario registre cualquier movimiento de dinero entre sus cuentas por partida doble, con todas sus líneas, y que los saldos de las cuentas queden actualizados. |
 | Descripción | El usuario registra un movimiento completo indicando la fecha, una descripción, una categoría opcional y las líneas que lo componen: en cada línea elige la cuenta, el monto y si es débito o crédito. Mientras carga, ve los totales de débitos y créditos para comprobar que el movimiento está balanceado. Este formulario permite registrar operaciones con más de dos cuentas o entre cuentas de distinta moneda, que la carga rápida (CU-002-002) no cubre. |
 | Actores primarios | Usuario |
 | Actores secundarios | Ninguno |
-| Evento disparador | El usuario selecciona "Nuevo asiento" en el libro diario o en el menú "Finanzas". |
+| Evento disparador | El usuario selecciona "Nuevo movimiento" en el libro diario o en el menú "Finanzas". |
 | Precondición | El usuario inició sesión, tiene un espacio de trabajo activo con rol Miembro o superior y existen en él las cuentas que va a usar. |
 | Poscondición | El movimiento queda registrado con sus líneas, los saldos de las cuentas involucradas reflejan el cambio y la operación queda en el registro de auditoría. |
 | Casos de uso relacionados | Extendido por («extend»): CU-005-004 Reconocer automáticamente el pago de un gasto recurrente, al guardar un movimiento compatible. |
@@ -57,14 +58,14 @@ estado: borrador
 
 | N.° | Actor | Acción |
 | -- | --- | ---------------- |
-| 1 | Usuario | Selecciona "Nuevo asiento". |
+| 1 | Usuario | Selecciona "Nuevo movimiento". |
 | 2 | Sistema | Muestra el formulario con la fecha y hora actuales y sin líneas cargadas. |
 | 3 | Usuario | Indica la fecha, la categoría y la descripción del movimiento. |
-| 4 | Usuario | Selecciona "Agregar movimiento" y, en cada línea, elige la cuenta, ingresa el monto y elige "Débito" o "Crédito". |
+| 4 | Usuario | Selecciona "Agregar línea" y, en cada línea, elige la cuenta, ingresa el monto y elige "Débito" o "Crédito". |
 | 5 | Sistema | Muestra los totales de débitos y créditos a medida que se cargan las líneas. |
 | 6 | Usuario | Selecciona "Guardar". |
 | 7 | Sistema | Registra el movimiento y actualiza los saldos de las cuentas. |
-| 8 | Sistema | Informa "Asiento creado" y vuelve al libro diario. |
+| 8 | Sistema | Informa "Movimiento creado" y vuelve al libro diario. |
 | 9 | Sistema | Fin del caso de uso. |
 
 **Caminos alternativos**
@@ -80,7 +81,7 @@ estado: borrador
 
 | N.° | Actor | Acción |
 | -- | --- | ---------------- |
-| 4.a.1 | Usuario | Selecciona "Quitar movimiento" en una línea. |
+| 4.a.1 | Usuario | Selecciona "Quitar línea" en una línea. |
 | 4.a.2 | Sistema | Quita la línea y recalcula los totales. |
 | 4.a.3 | — | Vuelve al paso 4. |
 
@@ -88,7 +89,7 @@ estado: borrador
 
 | N.° | Actor | Acción |
 | -- | --- | ---------------- |
-| 5.a.1 | Sistema | Muestra el aviso "Estás trabajando con un asiento en varias monedas". |
+| 5.a.1 | Sistema | Muestra el aviso "Estás trabajando con un movimiento en varias monedas". |
 | 5.a.2 | — | Vuelve al paso 4. |
 
 *6.a · Faltan datos o hay datos inválidos en el formulario*

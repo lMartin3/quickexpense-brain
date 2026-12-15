@@ -18,7 +18,7 @@ opt omitir una ocurrencia confirmada
  UI --> U : confirmar desvínculo
  U -> UI : confirmar
 end
-UI -> API : updateInstance(id, instanceId, request sin asiento)
+UI -> API : updateInstance(id, instanceId, request sin movimiento)
 API -> CB : dispatch(UpdateRecurringExpenseInstanceCommand)
 CB -> H : handle(command)
 H -> ED : apply(request, parent, existing)
@@ -29,5 +29,5 @@ H -> IR : save(instance)
 H --> CB : Unit
 CB --> API : Unit
 API --> UI : ocurrencia actualizada
-UI --> U : asiento conservado
+UI --> U : movimiento conservado
 @enduml

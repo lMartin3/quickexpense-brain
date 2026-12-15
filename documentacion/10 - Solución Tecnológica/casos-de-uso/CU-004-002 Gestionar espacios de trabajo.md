@@ -43,7 +43,7 @@ estado: borrador
 | Identificación | CU-004-002 |
 | Nombre | Gestionar espacios de trabajo |
 | Componente | 004 Espacios de trabajo y usuarios |
-| Requerimientos | Pendiente: se completa con 10.4.2 y 10.4.3 |
+| Requerimientos | RF-09; RNF transversales (ver 10.4.3) |
 | Objetivo | Que el usuario cree espacios de trabajo para separar sus finanzas (por ejemplo, las personales de las de su hogar), y que los administradores mantengan su configuración y el propietario pueda eliminarlos. |
 | Descripción | El usuario quiere crear un espacio de trabajo con un nombre, una descripción, un color y una zona horaria para registrar ahí sus cuentas y movimientos por separado. Quien crea el espacio queda como su propietario. Más adelante, los administradores y el propietario pueden cambiar esos datos y activar o desactivar el reporte mensual de gastos que reciben los miembros. Solo el propietario puede eliminar el espacio. |
 | Actores primarios | Usuario |

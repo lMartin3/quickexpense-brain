@@ -44,7 +44,7 @@ estado: borrador
 | Identificación | CU-004-001 |
 | Nombre | Iniciar sesión |
 | Componente | 004 Espacios de trabajo y usuarios |
-| Requerimientos | Pendiente: se completa con 10.4.2 y 10.4.3 |
+| Requerimientos | RF-08; RNF transversales (ver 10.4.3) |
 | Objetivo | Que el usuario acceda al panel de la aplicación web identificado con su cuenta de Keycloak, y que el sistema conozca su nombre y su correo para mostrarlo a los demás miembros y para validar las invitaciones. |
 | Descripción | El usuario quiere entrar a la aplicación con su cuenta de Keycloak, sin crear un usuario ni una contraseña aparte, para acceder a sus espacios de trabajo. La aplicación no tiene registro ni contraseñas propias: delega la autenticación en Keycloak. Al volver de Keycloak, el sistema abre el panel y guarda una copia de los datos de la cuenta (correo, si el correo está verificado y nombre), que mantiene actualizada en los siguientes usos. |
 | Actores primarios | Usuario |

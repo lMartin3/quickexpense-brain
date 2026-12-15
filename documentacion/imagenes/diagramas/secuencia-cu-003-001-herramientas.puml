@@ -26,7 +26,7 @@ else 7–8. cambio suficientemente especificado
    TOOL --> AI : error de la herramienta
   else cambio válido
    TOOL -> QB : ask(GetJournalEntryQuery(id))
-   QB --> TOOL : asiento
+   QB --> TOOL : movimiento
    TOOL --> AI : resultado
   end
  end

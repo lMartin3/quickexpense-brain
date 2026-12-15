@@ -39,7 +39,7 @@ estado: borrador
 | Identificación | CU-006-001 |
 | Nombre | Consultar indicadores económicos |
 | Componente | 006 Indicadores económicos |
-| Requerimientos | Pendiente: se completa con 10.4.2 y 10.4.3 |
+| Requerimientos | RF-15; RNF transversales (ver 10.4.3) |
 | Objetivo | Que el usuario conozca cuánto vale en otro mes un monto en pesos según la inflación mensual de Argentina, y la cotización ARS/USD vigente al cierre de un día. |
 | Descripción | En la sección Herramientas, el usuario tiene dos consultas. En la Calculadora de inflación ingresa un monto en pesos y dos meses, y el Sistema le muestra a cuánto equivale ese monto en el mes de destino y la inflación acumulada entre ambos. En Tipo de cambio del dólar ve la cotización del dólar en pesos y del peso en dólares al cierre del día, con su fecha de publicación y su fuente, y puede elegir otro día del último mes. Los datos los provee el API de indicadores. |
 | Actores primarios | Usuario |

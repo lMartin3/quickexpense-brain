@@ -19,7 +19,7 @@ T -- CU005003
 CU005003 -- TG
 CU005003 -- MAIL
 note right of CU005004
-Se activa al guardar o modificar un asiento.
+Se activa al guardar o modificar un movimiento.
 El usuario origina la operación financiera.
 end note
 CU005002 ..> CU005001 : <<extend>>\nseleccionar una ocurrencia

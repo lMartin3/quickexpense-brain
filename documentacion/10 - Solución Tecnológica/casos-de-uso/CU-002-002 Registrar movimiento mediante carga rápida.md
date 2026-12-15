@@ -33,6 +33,7 @@ estado: borrador
 | Versión | Responsable | Descripción de la Revisión | Fecha |
 | --- | --- | --- | --- |
 | 1.0 | Martín Luraschi | Versión inicial | 14/12/2026 |
+| 1.1 | Martín Luraschi | Vocabulario unificado: movimiento y línea, y textos de la interfaz actualizados | 15/12/2026 |
 
 **Ficha del caso de uso**
 
@@ -41,12 +42,12 @@ estado: borrador
 | Identificación | CU-002-002 |
 | Nombre | Registrar movimiento mediante carga rápida |
 | Componente | 002 Movimientos |
-| Requerimientos | Pendiente: se completa con 10.4.2 y 10.4.3 |
+| Requerimientos | RF-03; RNF transversales (ver 10.4.3) |
 | Objetivo | Que el usuario registre en un solo paso un ingreso, un gasto o una transferencia entre dos cuentas sin tener que armar las líneas de débito y crédito. |
 | Descripción | El usuario elige si el movimiento es un ingreso, una transferencia o un gasto, indica el monto, la fecha, una descripción y, opcionalmente, una categoría, y selecciona la cuenta de origen y la de destino. El sistema le ofrece solo las cuentas que corresponden al tipo elegido y arma por él el movimiento de partida doble. Si las dos cuentas tienen monedas distintas, el usuario indica también el monto recibido y el sistema le muestra el tipo de cambio resultante. |
 | Actores primarios | Usuario |
 | Actores secundarios | Ninguno |
-| Evento disparador | El usuario selecciona "Asiento rápido" en el libro diario o en el menú "Finanzas". |
+| Evento disparador | El usuario selecciona "Carga rápida" en el libro diario o en el menú "Finanzas". |
 | Precondición | El usuario inició sesión, tiene un espacio de trabajo activo con rol Miembro o superior y existen en él las cuentas de origen y destino que va a usar. |
 | Poscondición | El movimiento queda registrado con dos líneas (crédito a la cuenta de origen y débito a la de destino), los saldos de ambas cuentas reflejan el cambio y la operación queda en el registro de auditoría. |
 | Casos de uso relacionados | Extendido por («extend»): CU-005-004 Reconocer automáticamente el pago de un gasto recurrente, al guardar un movimiento compatible. |
@@ -57,7 +58,7 @@ estado: borrador
 
 | N.° | Actor | Acción |
 | -- | --- | ---------------- |
-| 1 | Usuario | Selecciona "Asiento rápido". |
+| 1 | Usuario | Selecciona "Carga rápida". |
 | 2 | Sistema | Muestra el formulario con el tipo "Gasto" seleccionado y la fecha y hora actuales. |
 | 3 | Usuario | Elige el tipo de movimiento: "Ingreso", "Transferencia" o "Gasto". |
 | 4 | Sistema | Ofrece como cuentas de origen y de destino solo las que corresponden al tipo elegido. |
@@ -65,7 +66,7 @@ estado: borrador
 | 6 | Usuario | Selecciona "Guardar". |
 | 7 | Sistema | Valida los datos. |
 | 8 | Sistema | Registra el movimiento y actualiza los saldos de las dos cuentas. |
-| 9 | Sistema | Informa "Asiento creado" y vuelve al libro diario. |
+| 9 | Sistema | Informa "Movimiento creado" y vuelve al libro diario. |
 | 10 | Sistema | Fin del caso de uso. |
 
 **Caminos alternativos**

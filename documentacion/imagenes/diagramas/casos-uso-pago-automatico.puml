@@ -24,7 +24,7 @@ U -- C4
 AUTO ..> C4 : <<extend>>
 note bottom of AUTO
 Punto: reconocimiento de pago al guardar movimiento.
-Condición: asiento nuevo o editado compatible con un gasto
+Condición: movimiento nuevo o editado compatible con un gasto
 activo y con un único mejor candidato. No se aplica al borrar.
 end note
 @enduml

@@ -44,7 +44,7 @@ estado: borrador
 | Identificación | CU-009-003 |
 | Nombre | Recordar conciliación de cuenta |
 | Componente | 009 Conciliación |
-| Requerimientos | Pendiente: se completa con 10.4.2 y 10.4.3 |
+| Requerimientos | RF-21; RNF-16; RNF transversales (ver 10.4.3) |
 | Objetivo | Que los miembros de un espacio de trabajo reciban un aviso cuando una cuenta pasa demasiados días sin conciliarse, para que sus saldos no se alejen de la realidad. |
 | Descripción | Como usuario, quiero que QuickExpense me recuerde conciliar una cuenta (por ejemplo, la billetera o la tarjeta) cuando pasa una cantidad de días que elijo sin hacerlo, y que me lo vuelva a recordar cada tantos días mientras no la concilie. El recordatorio llega a todos los miembros del espacio por la campana y por los canales que cada uno eligió, y deja de insistir cuando alguien concilia la cuenta. |
 | Actores primarios | Usuario (configura el recordatorio); Tiempo (dispara el envío) |

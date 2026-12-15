@@ -42,7 +42,7 @@ estado: borrador
 | Identificación | CU-007-001 |
 | Nombre | Consultar evolución de saldos |
 | Componente | 007 Reportes |
-| Requerimientos | Pendiente: se completa con 10.4.2 y 10.4.3 |
+| Requerimientos | RF-16; RNF transversales (ver 10.4.3) |
 | Objetivo | Que el usuario conozca el saldo actual de sus cuentas, el total por moneda y cómo evolucionó el saldo de sus cuentas de activo en un período. |
 | Descripción | El usuario quiere saber cuánto dinero tiene y cuánto debe. En la sección "Saldos" ve el saldo actual de cada cuenta de activo y de pasivo, con su tipo y su moneda, y el total por moneda. Debajo, un gráfico muestra cómo cambió día a día el saldo de cada cuenta de activo en el período que elija: este mes, el mes pasado, este trimestre, los últimos 90 días, este año, el año pasado o un rango de fechas propio. |
 | Actores primarios | Usuario |

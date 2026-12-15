@@ -39,7 +39,7 @@ estado: borrador
 | Identificación | CU-004-003 |
 | Nombre | Cambiar de espacio de trabajo activo |
 | Componente | 004 Espacios de trabajo y usuarios |
-| Requerimientos | Pendiente: se completa con 10.4.2 y 10.4.3 |
+| Requerimientos | RF-09; RNF transversales (ver 10.4.3) |
 | Objetivo | Que el usuario elija sobre qué espacio de trabajo opera la aplicación web, de modo que todas las pantallas muestren y modifiquen solo los datos de ese espacio. |
 | Descripción | El usuario que pertenece a varios espacios de trabajo quiere pasar de uno a otro desde la barra lateral para ver y registrar los datos de cada uno sin mezclarlos. La aplicación recuerda el último espacio elegido en el navegador y lo vuelve a abrir en el siguiente ingreso. Si el espacio elegido deja de estar disponible porque el usuario salió, lo quitaron o se eliminó, la aplicación avisa y selecciona otro. |
 | Actores primarios | Usuario |

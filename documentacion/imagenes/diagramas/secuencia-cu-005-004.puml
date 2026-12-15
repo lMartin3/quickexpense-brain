@@ -13,8 +13,8 @@ control "MatchRecurring\nExpenseHandler" as H
 
 U -> UI : 1. registrar o modificar movimiento
 ref over UI, CB : Guardado: secuencia-cu-002-001 (o adaptador del canal)
-CB -> EV : publicación diferida de evento del asiento
-note over CB, EV : 2. el handler del asiento terminó antes de entregar el evento.
+CB -> EV : publicación diferida de evento del movimiento
+note over CB, EV : 2. el handler del movimiento terminó antes de entregar el evento.
 EV -> SUB : on(JournalEntrySaved)
 SUB -> CB : dispatch(MatchRecurringExpenseCommand(journalEntryId))
 CB -> H : handle(command)
@@ -23,7 +23,7 @@ H --> CB : Unit (vínculo auditado si existe)
 note over EV, H
 6.a: el bus registra un fallo del
 suscriptor;
-no invalida el asiento ya guardado.
+no invalida el movimiento ya guardado.
 La transacción exterior, si existe, aún
 puede revertirse.
 end note

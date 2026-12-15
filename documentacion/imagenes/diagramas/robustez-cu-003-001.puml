@@ -26,7 +26,7 @@ entity "Mensaje" as EM
 entity "Documento" as ED
 entity "Cuenta" as EC
 entity "Categoría de\nmovimiento" as EK
-entity "Asiento" as EJ
+entity "Movimiento" as EJ
 entity "Gasto recurrente" as ER
 entity "Conciliación" as EQ
 U -- B

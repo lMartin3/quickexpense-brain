@@ -38,7 +38,7 @@ estado: borrador
 | Identificación | CU-005-003 |
 | Nombre | Generar ocurrencias pendientes de gastos recurrentes |
 | Componente | 005 Gastos recurrentes |
-| Requerimientos | Pendiente: se completa con 10.4.2 y 10.4.3 |
+| Requerimientos | RF-13; RNF-16; RNF transversales (ver 10.4.3) |
 | Objetivo | Que cada pago de un gasto recurrente quede registrado como ocurrencia pendiente cuando vence, y que los miembros del espacio sepan qué pagos vencen. |
 | Descripción | Sin que el usuario tenga que hacer nada, el sistema revisa periódicamente los gastos recurrentes activos y, cuando llega la fecha de un pago (o los días de anticipación configurados antes de ella), crea la ocurrencia pendiente correspondiente. Así el usuario encuentra en el detalle de cada gasto los pagos que tiene que hacer y puede confirmarlos u omitirlos. Además, a una hora razonable del día, cada miembro del espacio recibe una notificación con los pagos que vencen, en la aplicación y por los canales que eligió. |
 | Actores primarios | Tiempo |

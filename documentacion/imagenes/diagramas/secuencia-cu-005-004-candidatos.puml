@@ -12,7 +12,7 @@ participant "RecurringExpense\nInstanceRepository" as IR
 entity "RecurringExpense\nInstance" as E
 
 H -> JR : findById(journalEntryId)
-JR --> H : asiento
+JR --> H : movimiento
 H -> RR : findActiveIdsByAccounts(workspaceId, créditos, débitos)
 RR --> H : IDs candidatos
 loop candidatos en orden estable

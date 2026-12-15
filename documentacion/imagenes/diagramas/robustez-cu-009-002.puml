@@ -18,7 +18,7 @@ control "Crear borrador y\nmostrar propuestas" as C3
 control "Revisar elementos\ny completar saldo" as C4
 entity "Documento" as ED
 entity "Cuenta" as EC
-entity "Asiento" as EJ
+entity "Movimiento" as EJ
 entity "Conciliación" as ER
 entity "Elemento de\nconciliación" as EI
 U -- B

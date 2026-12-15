@@ -15,7 +15,7 @@ U -> UI : Eliminar
   UI -> API : deleteRecurringExpense(id)
   API -> CB : dispatch(DeleteRecurringExpenseCommand(id))
   CB --> API : Unit
-  API --> UI : eliminado; asientos conservados
+  API --> UI : eliminado; movimientos conservados
  else cancela
   UI --> U : sin cambios
  end

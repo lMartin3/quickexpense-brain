@@ -20,7 +20,7 @@ estado: borrador
   - Nada cambia hasta que el usuario revisa el borrador: acepta, rechaza o reemplaza cada ítem y ve la diferencia de saldo contra el resumen. Al aplicar, todos los cambios se hacen en una sola transacción, validados y auditados como cualquier movimiento. Se rechaza si hay movimientos incompletos o editados después de leer el resumen. El borrador se puede descartar. Correcto; ese ciclo es el del caso base (CU-009-001). El rechazo también ocurre si el movimiento se borró después.
   - ~~Los movimientos divididos o en otra moneda se señalan, pero no se ajustan.~~ Corrección (14/12/2026): un movimiento dividido (más de dos cuentas) que coincide por descripción con otro monto se propone solo con la fecha del resumen, sin ajustar el monto, y rechazado (aviso `SPLIT_ENTRY`). Si la contrapartida está en otra moneda, se ajusta el monto de la cuenta conciliada pero no el de la contrapartida (aviso `CROSS_CURRENCY_ENTRY`). Las líneas del resumen en otra moneda se guardan, pero no se concilian.
 - Los recordatorios de conciliación son otro caso de uso: ~~CU-009-002~~ CU-009-003 (decisión del autor, 14/12/2026; renumerado). Al aplicar una conciliación se reinicia la cuenta de días del recordatorio.
-- En el plan de negocios la conciliación figuraba como "carga masiva desde resúmenes" para el lanzamiento (5.2) y en Plane como QUICK-43 (backlog). Hay que actualizar ambos.
+- En el plan de negocios la conciliación figuraba como "carga masiva desde resúmenes" para el lanzamiento (5.2) y en Plane como QUICK-43 (backlog). Resuelto (15/12/2026): el concepto de carga masiva se eliminó de todo el documento y la conciliación está en la Alpha; Plane no se actualiza (decisión del autor).
 - El nombre del caso de uso es propuesta; el autor lo llamó "reconciliación de cuentas".
 - Código:
   - `web/.../service/reconciliation/ReconciliationService.kt` (`createFromStatement`: archivo o texto, uno de los dos; límite `quickexpense.reconciliation.max-statement-size-bytes` = 10 MB; verifica el permiso de escritura antes de llamar al modelo; guarda el documento y la conciliación en la misma transacción), `StatementExtractionService.kt` (modelo `claude-sonnet-5-5`, hasta 120 000 caracteres de texto; si no puede leerlo, `UnreadableStatementException`), `DocumentProcessingService.kt` (extrae el texto del archivo).
@@ -41,6 +41,7 @@ estado: borrador
 | Versión | Responsable | Descripción de la Revisión | Fecha |
 | --- | --- | --- | --- |
 | 1.0 | Martín Luraschi | Versión inicial | 14/12/2026 |
+| 1.1 | Martín Luraschi | Vocabulario unificado: movimiento y línea, y textos de la interfaz actualizados | 15/12/2026 |
 
 **Ficha del caso de uso**
 
@@ -49,7 +50,7 @@ estado: borrador
 | Identificación | CU-009-002 |
 | Nombre | Conciliar cuenta con un resumen bancario o de tarjeta |
 | Componente | 009 Conciliación |
-| Requerimientos | Pendiente: se completa con 10.4.2 y 10.4.3 |
+| Requerimientos | RF-20; RNF-06; RNF-09; RNF transversales (ver 10.4.3) |
 | Objetivo | Que el usuario ponga los movimientos de una cuenta de acuerdo con el resumen del banco o de la tarjeta sin compararlos uno por uno: el sistema lee el resumen y propone qué movimientos crear, modificar o eliminar. |
 | Descripción | Como usuario, quiero subir el resumen de mi banco o de mi tarjeta (o pegar sus movimientos) y que QuickExpense me diga qué movimientos ya coinciden, cuáles tengo con otra fecha u otro monto, cuáles me faltan cargar y cuáles registré pero no figuran, proponiendo la cuenta y la categoría de los que faltan según cómo los cargué antes. Reviso cada propuesta y recién entonces aplico los cambios. |
 | Actores primarios | Usuario |
@@ -65,13 +66,13 @@ estado: borrador
 
 | N.° | Actor | Acción |
 | -- | --- | ---------------- |
-| 1 | Usuario | Elige "Subir un archivo" y selecciona el resumen, o elige "Pegar texto" y pega los movimientos; opcionalmente indica "Inicio del período" y "Fin del período". |
+| 1 | Usuario | Elige "Subir un archivo" y selecciona el resumen, o elige "Pegar texto" y pega las líneas del resumen; opcionalmente indica "Inicio del período" y "Fin del período". |
 | 2 | Usuario | Presiona "Leer resumen". |
 | 3 | Sistema | Muestra "Leyendo el resumen…" y envía el texto del resumen a la API de Anthropic. |
 | 4 | API de Anthropic | Devuelve los movimientos del resumen (fecha, descripción, un nombre legible, monto, sentido y moneda) y, si figuran, el período y los saldos inicial y final. |
 | 5 | Sistema | Compara cada línea con los movimientos de la cuenta y propone un cambio por línea ("Coincide", "Modificar" o "Crear") y "Eliminar" para los movimientos del período que no figuran en el resumen. |
 | 6 | Sistema | Guarda el archivo como documento (si se subió uno), crea la conciliación en borrador, informa "Resumen leído. Revisa los cambios propuestos antes de aplicarlos." y muestra los saldos inicial y final del resumen frente a los de la cuenta, con su diferencia, y la lista de cambios propuestos. |
-| 7 | Usuario | Revisa los cambios: acepta o rechaza cada uno y, con "Editar asiento", completa la otra cuenta de los movimientos nuevos que no la tienen. |
+| 7 | Usuario | Revisa los cambios: acepta o rechaza cada uno y, con "Editar movimiento", completa la otra cuenta de los movimientos nuevos que no la tienen. |
 | 8 | Sistema | Actualiza cada elemento y recalcula los saldos y la diferencia. |
 | 9 | Sistema | Continúa en el paso 5 de CU-009-001. |
 | 10 | Sistema | Fin del caso de uso. |
@@ -127,7 +128,7 @@ estado: borrador
 
 | N.° | Actor | Acción |
 | -- | --- | ---------------- |
-| 5.c.1 | Sistema | Señala el elemento con "Asiento dividido: ajústalo a mano" (y lo propone rechazado, solo con la fecha del resumen) o con "Otra moneda: revísalo". |
+| 5.c.1 | Sistema | Señala el elemento con "Movimiento dividido: ajústalo a mano" (y lo propone rechazado, solo con la fecha del resumen) o con "Otra moneda: revísalo". |
 | 5.c.2 | — | Vuelve al paso 6. |
 
 *6.a · El resumen no muestra el saldo final*
@@ -151,7 +152,7 @@ estado: borrador
 
 | N.° | Actor | Acción |
 | -- | --- | ---------------- |
-| 7.b.1 | Usuario | Presiona "Editar asiento" en un elemento "Coincide", cambia el movimiento y guarda. |
+| 7.b.1 | Usuario | Presiona "Editar movimiento" en un elemento "Coincide", cambia el movimiento y guarda. |
 | 7.b.2 | Sistema | Convierte el elemento en "Modificar" y lo marca como aceptado. |
 | 7.b.3 | — | Vuelve al paso 8. |
 

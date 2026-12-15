@@ -40,7 +40,7 @@ estado: borrador
 | Identificación | CU-003-003 |
 | Nombre | Vincular o desvincular la cuenta de Telegram |
 | Componente | 003 Asistente por chat |
-| Requerimientos | Pendiente: se completa con 10.4.2 y 10.4.3 |
+| Requerimientos | RF-07; RNF-13; RNF transversales (ver 10.4.3) |
 | Objetivo | Que el usuario conecte su cuenta de Telegram con su cuenta de QuickExpense, para usar el asistente por chat y recibir notificaciones por Telegram, o la desconecte cuando ya no quiera usarlo. |
 | Descripción | Desde la página de Configuración, el usuario pide conectar Telegram. El Sistema le da un enlace al bot que solo sirve una vez y vence a los 10 minutos. El usuario lo abre en Telegram, toca Iniciar y su chat privado con el bot queda vinculado: el bot lo confirma en Telegram y la página web lo muestra como conectado sin necesidad de recargarla. No tiene que copiar ni escribir ningún identificador. Cuando quiera, puede desconectar la cuenta desde la misma página y el bot deja de responderle. |
 | Actores primarios | Usuario |

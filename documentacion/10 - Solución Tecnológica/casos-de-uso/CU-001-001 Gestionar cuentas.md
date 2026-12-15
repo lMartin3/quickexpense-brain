@@ -45,7 +45,7 @@ estado: borrador
 | Identificación | CU-001-001 |
 | Nombre | Gestionar cuentas |
 | Componente | 001 Cuentas y categorías |
-| Requerimientos | Pendiente: se completa con 10.4.2 y 10.4.3 |
+| Requerimientos | RF-01; RNF transversales (ver 10.4.3) |
 | Objetivo | Que el usuario mantenga actualizadas las cuentas del espacio de trabajo (activos, pasivos, ingresos y gastos) sobre las que se registran los movimientos. |
 | Descripción | El usuario da de alta las cuentas donde guarda o debe dinero (efectivo, bancos, tarjetas) y las cuentas que representan sus fuentes de ingreso y sus rubros de gasto. Cada cuenta tiene un tipo y una sola moneda, que no cambian después de crearla, y puede tener una descripción y una categoría. Al crear una cuenta de activo o pasivo puede indicar el saldo inicial. Luego puede consultar las cuentas por tipo, buscarlas, modificar su nombre, descripción o categoría y eliminar las que ya no usa. |
 | Actores primarios | Usuario |

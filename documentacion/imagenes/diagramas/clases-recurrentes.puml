@@ -54,7 +54,7 @@ RecurringExpense --> "0..1" EstimationStrategy
 MatchPercentage ..|> EstimationStrategy
 RecurringExpense ..> RecurrenceSchedule : propiedad calculada
 RecurringExpenseInstance --> RecurringExpenseInstanceStatus
-RecurringExpenseInstance "0..*" --> "0..1" JournalEntry : pago
+RecurringExpenseInstance "0..1" --> "0..1" JournalEntry : pago
 note bottom of RecurringExpense
  Valida monto positivo, cuentas distintas,
  estimación coherente y anticipación no negativa.

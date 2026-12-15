@@ -48,7 +48,7 @@ RecurringExpenseMaterializer --> RecurringExpenseRepository
 RecurringExpenseMaterializer --> RecurringExpenseInstanceRepository
 RecurringExpenseMaterializer --> EventBus : RecurringExpenseInstanceDue
 note bottom of RecurringExpenseInstanceEditor
- Verifica el asiento y su correspondencia con el gasto
+ Verifica el movimiento y su correspondencia con el gasto
  antes de confirmar la ocurrencia. No crea un pago
  ficticio para una ocurrencia omitida.
 end note

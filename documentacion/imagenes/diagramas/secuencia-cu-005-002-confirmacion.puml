@@ -18,10 +18,10 @@ API -> CB : dispatch(UpdateRecurringExpenseInstanceCommand)
 CB -> H : handle(command) [middleware]
 H -> ED : apply(request, parent, existing)
 ED -> JR : findById(journalEntryId)
-JR --> ED : asiento
+JR --> ED : movimiento
 ED -> IR : findAllByJournalEntryId(journalEntryId)
 IR --> ED : vínculos existentes
-alt 7.a / 8.a–b: falta asiento, vinculado o pago inválido
+alt 7.a / 8.a–b: falta movimiento, vinculado o pago inválido
  ED --> H : DomainException
  H --> CB : error; rollback
  CB --> API : motivo
