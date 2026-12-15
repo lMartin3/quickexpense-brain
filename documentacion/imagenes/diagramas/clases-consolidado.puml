@@ -1,0 +1,774 @@
+@startuml clases-consolidado
+' Generado por herramientas/clases_consolidado.py a partir de las vistas de 10.7.2. No editar a mano.
+' Vistas: clases-cqrs, clases-dominio, clases-aplicacion, clases-seguridad, clases-chat, clases-chat-telegram, clases-chat-mensajes, clases-dominio-documentos, clases-documentos, clases-asistente, clases-herramientas, clases-reportes, clases-reportes-envio, clases-recurrentes, clases-recurrencia, clases-recurrentes-app, clases-recurrentes-reconocimiento, clases-conciliacion
+!include _estilo.iuml
+left to right direction
+hide empty attributes
+hide empty methods
+skinparam classAttributeIconSize 0
+title Diagrama de clases consolidado de la solución
+interface "Command" as C1 {
+ +requiredAccess: RequiredAccess
+ +auditTarget: AuditTarget?
+}
+interface "Query<R>" as C2 {
+ +requiredAccess: RequiredAccess
+}
+interface "CommandBus" as C3 {
+ +dispatch(command: Command): Unit
+}
+interface "QueryBus" as C4 {
+ +ask<R>(query: Query<R>): R
+}
+class "SimpleCommandBus" as C5 {
+ +dispatch(command: Command): Unit
+}
+class "SimpleQueryBus" as C6 {
+ +ask<R>(query: Query<R>): R
+}
+interface "CommandHandler<C>" as C7 {
+ +commandType: KClass<C>
+ +handle(command: C): Unit
+}
+interface "QueryHandler<Q, R>" as C8 {
+ +queryType: KClass<Q>
+ +handle(query: Q): R
+}
+interface "CommandMiddleware" as C9 {
+ +handle(envelope: Envelope<Command>, next: () -> Unit): Unit
+}
+interface "QueryMiddleware" as C10 {
+ +handle<R>(envelope: Envelope<Query<R>>, next: () -> R): R
+}
+class "AuthorizationMiddleware" as C11 {
+ +handle(envelope: Envelope<Command>, next: () -> Unit): Unit
+ +handle<R>(envelope: Envelope<Query<R>>, next: () -> R): R
+}
+class "AuditMiddleware" as C12 {
+ +handle(envelope: Envelope<Command>, next: () -> Unit): Unit
+}
+interface "EventBus" as C13 {
+ +publish(events: List<DomainEvent>): Unit
+}
+class "SimpleEventBus" as C14 {
+ +publish(events: List<DomainEvent>): Unit
+ +deferringDelivery<T>(block: () -> T): T
+}
+interface "DomainEventSubscriber<E>" as C15 {
+ +on(event: E): Unit
+}
+class "Workspace" as C16 {
+ +id: WorkspaceId
+ +name: Name
+ +owner: UserId
+ +members: Map<UserId, WorkspaceRole>
+ +timeZone: ZoneId
+ +monthlyReportEnabled: Boolean
+ +isMember(userId: UserId): Boolean
+ +permissionsOf(userId: UserId): Set<WorkspacePermission>
+ +allows(userId: UserId, permission: WorkspacePermission): Boolean
+ +addMember(userId: UserId, role: WorkspaceRole): Workspace
+ +changeRole(userId: UserId, role: WorkspaceRole): Workspace
+ +removeMember(userId: UserId): Workspace
+ +transferOwnership(newOwner: UserId): Workspace
+}
+class "User" as C17 {
+ +id: UserId
+ +email: Email?
+ +displayName: Name?
+ +emailVerified: Boolean
+ +createdAt: Instant
+ +lastSeenAt: Instant
+}
+class "UserSettings" as C18 {
+ +userId: UserId
+ +telegramId: String?
+ +defaultChatbotWorkspaceId: WorkspaceId?
+ +allowAiAssistantWriteAccess: Boolean
+ +uiLanguage: LanguageCode?
+ +telegramUsername: String?
+ +telegramFirstName: String?
+ +withTelegram(\nchatId: String, username: String?,\nfirstName: String?): UserSettings
+ +withoutTelegram(): UserSettings
+}
+class "Account" as C19 {
+ +id: AccountId
+ +workspaceId: WorkspaceId
+ +name: Name
+ +description: Description?
+ +currency: CurrencyCode
+ +accountType: AccountType
+ +accountFlag: AccountFlag?
+ +categoryId: AccountCategoryId?
+ +update(\nname: Name?, description: Description?,\ncategoryId: AccountCategoryId?): Account
+}
+class "JournalEntry" as C20 {
+ +journalEntryId: JournalEntryId
+ +workspaceId: WorkspaceId
+ +date: Instant
+ +description: Description
+ +categoryId: JournalCategoryId?
+ +postings: List<Posting>
+ +stamp: AuditStamp?
+}
+class "Posting" as C21 {
+ +id: PostingId
+ +workspaceId: WorkspaceId
+ +accountId: AccountId
+ +amount: BigDecimal
+ +isDebit: Boolean
+}
+class "AccountCategory" as C22
+class "JournalCategory" as C23
+class "JournalEntryValidator" as C24 {
+ +verify(entry: JournalEntry): Unit
+}
+class "JournalController" as C25 {
+ +createJournalEntry(\nrequest: CreateJournalEntryRequest): ResponseEntity<Any>
+ +updateJournalEntry(\nid: JournalEntryId,\nrequest: UpdateJournalEntryRequest): ResponseEntity<Any>
+ +deleteJournalEntryById(id: JournalEntryId): ResponseEntity<Any>
+}
+class "CreateJournalEntryCommand" as C26 {
+ +id: JournalEntryId
+ +request: CreateJournalEntryRequest
+}
+class "CreateJournalEntryHandler" as C27 {
+ +handle(command: CreateJournalEntryCommand): Unit
+}
+interface "BaseWorkspaceEntityRepository<T, I>" as C28 {
+ +findById(id: I): T?
+ +findAllByWorkspaceId(workspaceId: WorkspaceId): List<T>
+ +save(entity: T): T
+ +deleteById(id: I): Unit
+}
+interface "JournalEntryRepository" as C29 <<contrato seleccionado>> {
+ +getBalanceForAccountId(accountId: AccountId): BigDecimal
+ +getBalanceAt(accountId: AccountId, date: Instant): BigDecimal
+}
+interface "AccountRepository" as C30 <<contrato seleccionado>>
+class "JournalEntrySQLRepository" as C31 <<adaptador JPA>>
+class "AccountSQLRepository" as C32 <<adaptador JPA>>
+class "WorkspaceAuthenticationFilter" as C33 {
+ #doFilterInternal(\nrequest: HttpServletRequest,\nresponse: HttpServletResponse,\nfilterChain: FilterChain): Unit
+}
+class "AuthenticatedUserSyncFilter" as C34 <<filtro JWT>>
+class "AuthenticationService" as C35 {
+ +getCurrentUserId(): UserId
+ +getCurrentUserWorkspaceId(): WorkspaceId?
+ +getCurrentUserFullName(): String
+ +canUserAccessData(targetDataOwner: UserId): Boolean
+}
+interface "UserContextProvider" as C36 {
+ +getCurrentUserId(): UserId
+ +getCurrentUserWorkspaceId(): WorkspaceId?
+ +getCurrentUserFullName(): String
+ +requireCurrentWorkspaceId(): WorkspaceId
+ +canUserAccessData(targetDataOwner: UserId): Boolean
+}
+class "UserWorkspaceCache" as C37 {
+ +getWorkspaces(userId: UserId): List<Workspace>
+ +permissionsOf(\nuserId: UserId,\nworkspaceId: WorkspaceId): Set<WorkspacePermission>
+ +evict(userId: UserId): Unit
+}
+class "AiToolSecurityAspect" as C38 {
+ +wrapWithSecurityContext(joinPoint: ProceedingJoinPoint): Any?
+}
+class "RecordAuthenticatedUserHandler" as C39 {
+ +handle(command: RecordAuthenticatedUserCommand): Unit
+}
+interface "UserRepository" as C40 <<puerto>>
+class "TelegramWebhookController" as C41 {
+ +handleUpdate(secretToken: String?, messageStr: String): ResponseEntity<Void>
+}
+class "TelegramUpdateHandler" as C42 {
+ +handle(updateJson: String): Unit
+}
+class "InboundMessageQueue" as C43 {
+ +enqueue(\nplatform: ChatPlatform, externalId: String,\nconversationKey: String, payload: String): Unit
+}
+interface "InboundMessageInbox" as C44 <<contrato seleccionado>> {
+ +enqueue(\nplatform: ChatPlatform, externalId: String,\nconversationKey: String, payload: String): Boolean
+ +claim(limit: Int, lease: Duration): List<InboxMessage>
+ +markDone(id: String, attempt: Int): Boolean
+ +markRejected(id: String, attempt: Int, reason: String?): Boolean
+ +scheduleRetry(\nid: String, attempt: Int, delay: Duration,\nerror: String?, delayNotified: Boolean): Boolean
+}
+class "InboundMessageDispatcher" as C45 {
+ +dispatch(): Unit
+}
+class "InboundMessageProcessor" as C46 {
+ +processDue(): Int
+ +process(message: InboxMessage): Unit
+}
+class "ChatService" as C47 {
+ +processInboundMessage(\nincoming: InboundChatMessage,\ninTurnTransaction: () -> Unit): InboundMessageResult
+ +sendMessage(outgoing: OutboundChatMessage): Result<Unit>
+ +replyTo(incoming: InboundChatMessage, text: String): Result<Unit>
+}
+interface "ChatIntegration" as C48 <<contrato seleccionado>> {
+ +supports(): ChatPlatform
+ +parse(payload: String): InboundChatMessage
+ +process(incoming: InboundChatMessage): Result<ProcessedMessageAndAttachments>
+ +send(outbound: OutboundChatMessage): Result<Unit>
+}
+class "ProcessedMessageAndAttachments" as C49 {
+ +message: ChatMessage
+ +attachments: Map<Document, ByteArray>
+ +assistantRun: AssistantRunReport?
+}
+class "AssistantService" as C50 {
+ +processMessage(request: AssistantRequest): AssistantReply
+}
+class "DocumentProcessingService" as C51 {
+ +processDocument(\nworkspaceId: WorkspaceId, filename: String,\nmimeType: String?, data: ByteArray, uploadTime: Long,\nlanguage: LanguageCode?): Document
+ +extractDocumentContent(\ntype: DocumentType, mimeType: String?, data: ByteArray,\nlanguage: LanguageCode?): Result<String>
+}
+interface "ChatMessageRepository" as C52 <<contrato seleccionado>> {
+ +findLastMessagesByUserIdAndWorkspaceIdOldestFirst(\nuserId: UserId, workspaceId: WorkspaceId,\nlimit: Int): List<ChatMessage>
+ +save(message: ChatMessage): Unit
+}
+class "TelegramChatIntegration" as C53 {
+ -maxAttachmentSizeBytes: Long
+ +supports(): ChatPlatform
+ +parse(payload: String): InboundChatMessage
+ +handleCommand(\nincoming: InboundChatMessage,\ninTurnTransaction: () -> Unit): InboundMessageResult?
+ +process(incoming: InboundChatMessage): Result<ProcessedMessageAndAttachments>
+ +send(outbound: OutboundChatMessage): Result<Unit>
+ +replyTo(incoming: InboundChatMessage, text: String): Result<Unit>
+}
+class "TelegramFileService" as C54 {
+ +downloadFile(fileId: String): ByteArray?
+}
+class "TelegramChatClient" as C55 <<contrato seleccionado>> {
+ +sendMessage(chatId: Long, text: String): Result<Unit>
+ +sendDocument(\nchatId: Long, filename: String, contentType: String,\ndata: ByteArray, caption: String): Result<Unit>
+}
+class "TelegramLinkService" as C56
+interface "InboundChatMessage" as C57 {
+ +getPlatform(): ChatPlatform
+ +getMessageContent(): String
+ +getUserId(): String
+ +getAttachments(): List<InboundChatAttachment>
+ +getTimestamp(): Long
+ +getIdentifier(): String
+}
+interface "InboundChatAttachment" as C58 {
+ +mimeType: String?
+ +fileName: String?
+ +fileSize: Long
+ +getPlatform(): ChatPlatform
+ +getAttachmentId(): String
+ +getAttachmentType(): AttachmentType
+ +getSize(): Long
+}
+class "InboundTelegramChatMessage" as C59 <<adaptador>>
+class "OutboundChatMessage" as C60 {
+ +userId: UserId
+ +message: String
+ +platform: ChatPlatform
+}
+class "AssistantReply" as C61 {
+ +text: String
+ +run: AssistantRunReport
+}
+class "AssistantRunReport" as C62 {
+ +id: AssistantRunId
+ +access: AssistantAccess
+ +changes: List<AuditEntry>
+}
+class "Document" as C63 {
+ +id: DocumentId
+ +workspaceId: WorkspaceId
+ +filename: String
+ +filesizeBytes: Long
+ +type: DocumentType
+ +mimeType: String
+ +uploadTime: Long
+ +summary: String?
+ +content: String?
+}
+class "ChatMessage" as C64 {
+ +id: ChatMessageId
+ +timestamp: Long
+ +message: String
+ +author: ChatMessageAuthor
+ +userId: UserId
+ +workspaceId: WorkspaceId
+ +documentIds: List<DocumentId>
+ +chatPlatform: ChatPlatform
+ +metadata: Map<String, Any>
+}
+enum "DocumentType" as C65 {
+ PDF
+ IMAGE
+ AUDIO
+ SPREADSHEET
+ TEXT
+ UNKNOWN
+}
+enum "ChatMessageAuthor" as C66 {
+ USER
+ ASSISTANT
+ SYSTEM
+ TOOL
+}
+enum "ChatPlatform" as C67 {
+ TELEGRAM
+}
+interface "DocumentProcessor" as C68 {
+ +getSupportedType(): DocumentType
+ +process(data: ByteArray, mimeType: String?, language: LanguageCode?): String
+}
+class "PdfService" as C69 <<procesador PDF>>
+class "VoiceProcessingService" as C70 <<transcripción>>
+class "ImageProcessingService" as C71 <<visión>>
+class "SummaryService" as C72 {
+ +summarize(text: String): Result<String>
+}
+class "SaveDocumentHandler" as C73 {
+ +handle(command: SaveDocumentCommand): Unit
+}
+class "GetDocumentHandler" as C74 {
+ +handle(query: GetDocumentQuery): Document
+}
+interface "DocumentStorage" as C75 {
+ +save(document: Document, data: ByteArray): Unit
+ +load(documentId: DocumentId): ByteArray?
+ +delete(documentId: DocumentId): Unit
+}
+interface "DocumentRepository" as C76 <<puerto de expense>>
+class "StorageService" as C77 <<adaptador S3>> {
+ +save(document: Document, data: ByteArray): Unit
+ +load(documentId: DocumentId): ByteArray?
+ +delete(documentId: DocumentId): Unit
+}
+class "DocumentSQLRepository" as C78 <<adaptador JPA>>
+class "AssistantAccessResolver" as C79 {
+ +resolve(userId: UserId, workspace: Workspace): AssistantAccess
+}
+class "AssistantRequest" as C80 {
+ +userId: UserId
+ +workspaceId: WorkspaceId
+ +userMesssage: String?
+ +attachments: List<AssistantRequestAttachment>
+ +platform: ChatPlatform
+}
+class "AssistantRequestAttachment" as C81 {
+ +type: AttachmentType
+ +name: String
+ +fileSizeBytes: Long
+ +content: String
+ +documentId: DocumentId
+}
+class "AiMemory" as C82 {
+ +add(conversationId: String, messages: List<Message>): Unit
+ +get(conversationId: String): List<Message>
+ +clear(conversationId: String): Unit
+}
+class "ChatMessageSQLRepository" as C83 <<adaptador JPA>>
+class "ReadAiToolAdapter" as C84 <<contrato seleccionado>> {
+ +getAccounts(toolContext: ToolContext): List<Account>
+}
+class "WriteAiToolAdapter" as C85 <<contrato seleccionado>> {
+ +createJournalEntry(\nrequest: CreateJournalEntryAiRequest,\ntoolContext: ToolContext): JournalEntry
+}
+interface "ChatMemory" as C86 <<Spring AI>>
+class "ChatClient" as C87 <<Spring AI>>
+interface "ReconciliationOperations" as C88 {
+ +createFromDocumentOrText(\naccountId: AccountId, documentId: DocumentId?,\ntext: String?, periodStart: LocalDate?,\nperiodEnd: LocalDate?): ReconciliationId
+ +apply(id: ReconciliationId): Unit
+}
+class "GenerateExpenseReportHandler" as C89 {
+ +handle(query: GenerateExpenseReportQuery): ExpenseReport
+}
+class "ExpenseReportGenerator" as C90 {
+ +generate(\nworkspaceId: WorkspaceId,\nrequest: GenerateExpenseReportRequest): ExpenseReport
+}
+interface "ExpenseReportQueryRepository" as C91 {
+ +sumExpenses(\nworkspaceId: WorkspaceId, from: Instant,\nto: Instant): List<ExpenseSum>
+ +sumLiabilityPayments(\nworkspaceId: WorkspaceId, from: Instant,\nto: Instant): List<LiabilityPaymentSum>
+}
+class "ExpenseReportQuerySQLRepository" as C92 <<adaptador JPA>>
+interface "InflationDataProvider" as C93 {
+ +findLatestUpTo(month: YearMonth): InflationData?
+ +findMonths(from: YearMonth, to: YearMonth): List<InflationData>
+}
+class "ExpenseReport" as C94 {
+ +workspaceId: WorkspaceId
+ +period: ReportPeriod
+ +inflation: InflationSummary?
+ +currencies: List<CurrencyExpenseReport>
+ +hasActivity(): Boolean
+}
+class "CurrencyExpenseReport" as C95 {
+ +currency: CurrencyCode
+ +total: AmountComparison
+ +totalInflationComparison: InflationComparison?
+ +recurringExpenses: List<RecurringExpenseReportRow>
+}
+class "ExpenseReportPdfRenderer" as C96 {
+ +render(report: ExpenseReportResponse, locale: Locale): ByteArray
+}
+class "MonthlyReportJob" as C97 {
+ +run(): Unit
+}
+class "SendMonthlyReportsHandler" as C98 {
+ +handle(command: SendMonthlyReportsCommand): Unit
+}
+class "MonthlyReportSender" as C99 {
+ +sendAllDue(): Map<WorkspaceId, Exception>
+}
+interface "MonthlyReportRepository" as C100 <<puerto>>
+class "MonthlyReportPdfs" as C101 {
+ +forNotification(\nnotification: Notification,\nlanguage: LanguageCode?): ReportPdf?
+ +render(\nworkspaceId: WorkspaceId, month: YearMonth,\nlanguage: String?): ReportPdf
+}
+class "RecurringExpense" as C102 {
+ +id: RecurringExpenseId
+ +workspaceId: WorkspaceId
+ +name: Name
+ +sourceAccountId: AccountId
+ +destinationAccountId: AccountId
+ +amount: BigDecimal
+ +currency: CurrencyCode
+ +costType: CostType
+ +active: Boolean
+ +journalCategoryId: JournalCategoryId?
+ +leadDays: Int
+ +materializeFrom: LocalDate
+ +materializedUntil: LocalDate?
+ +schedule: RecurrenceSchedule
+ +matchesAmount(paid: BigDecimal): Boolean
+ +occurrencesPayableOn(date: LocalDate): List<LocalDate>
+}
+class "RecurringExpenseInstance" as C103 {
+ +id: RecurringExpenseInstanceId
+ +workspaceId: WorkspaceId
+ +recurringExpenseId: RecurringExpenseId
+ +estimatedDate: LocalDate
+ +status: RecurringExpenseInstanceStatus
+ +realAmount: BigDecimal?
+ +journalEntryId: JournalEntryId?
+ +realDate: LocalDate?
+ +confirmedBy(\njournalEntryId: JournalEntryId, amount: BigDecimal,\ndate: LocalDate): RecurringExpenseInstance
+ +unconfirmed(): RecurringExpenseInstance
+}
+interface "EstimationStrategy" as C104 <<sealed>>
+class "MatchPercentage" as C105 {
+ +percentage: BigDecimal
+}
+enum "RecurringExpenseInstanceStatus" as C106 {
+ PENDING
+ CONFIRMED
+ SKIPPED
+}
+class "RecurrenceSchedule" as C107 {
+ +rule: RecurrenceRule
+ +startDate: LocalDate
+ +end: RecurrenceEnd
+ +occurrences(from: LocalDate, to: LocalDate): List<LocalDate>
+ +isOccurrence(date: LocalDate): Boolean
+}
+interface "RecurrenceRule" as C108 <<sealed>> {
+ +interval: Int
+}
+class "EveryNDays" as C109 {
+ +interval: Int
+}
+class "EveryNWeeks" as C110 {
+ +interval: Int
+}
+class "EveryNMonths" as C111 {
+ +interval: Int
+ +days: Set<MonthDay>
+}
+class "EveryNYears" as C112 {
+ +interval: Int
+ +month: Month
+ +day: MonthDay
+}
+interface "RecurrenceEnd" as C113 <<sealed>>
+class "Never" as C114 <<object>>
+class "Until" as C115 {
+ +date: LocalDate
+}
+class "AfterOccurrences" as C116 {
+ +count: Int
+}
+interface "MonthDay" as C117 <<sealed>> {
+ +resolveIn(month: YearMonth): LocalDate
+}
+class "Fixed" as C118 {
+ +day: Int
+ +resolveIn(month: YearMonth): LocalDate
+}
+class "Last" as C119 <<object>> {
+ +resolveIn(month: YearMonth): LocalDate
+}
+class "RecurringExpenseController" as C120 <<contrato seleccionado>> {
+ +createRecurringExpense(\nrequest: SaveRecurringExpenseRequest): ResponseEntity<Any>
+ +updateRecurringExpense(\nid: String,\nrequest: SaveRecurringExpenseRequest): ResponseEntity<Any>
+ +updateInstance(\nid: String, instanceId: String,\nrequest: SaveRecurringExpenseInstanceRequest):\n ResponseEntity<Any>
+}
+class "CreateRecurringExpenseHandler" as C121 {
+ +handle(command: CreateRecurringExpenseCommand): Unit
+}
+class "UpdateRecurringExpenseInstanceHandler" as C122 {
+ +handle(command: UpdateRecurringExpenseInstanceCommand): Unit
+}
+class "RecurringExpenseInstanceEditor" as C123 {
+ +apply(\nrequest: SaveRecurringExpenseInstanceRequest,\nexpense: RecurringExpense,\ninstance: RecurringExpenseInstance): RecurringExpenseInstance
+}
+class "RecurringExpenseMaterializationJob" as C124 {
+ +run(): Unit
+}
+class "MaterializeDueRecurringExpensesHandler" as C125 {
+ +handle(command: MaterializeDueRecurringExpensesCommand): Unit
+}
+class "RecurringExpenseMaterializer" as C126 {
+ +reconcile(expense: RecurringExpense): RecurringExpense
+ +materializeDue(id: RecurringExpenseId): Unit
+ +materializeAllDue(): Map<RecurringExpenseId, Exception>
+ +notifyDue(): Unit
+}
+interface "RecurringExpenseRepository" as C127 <<puerto>>
+interface "RecurringExpenseInstanceRepository" as C128 <<puerto>>
+class "MatchRecurringExpenseOnJournalEntrySaved" as C129 {
+ +on(event: JournalEntrySaved): Unit
+}
+class "MatchRecurringExpenseHandler" as C130 {
+ +handle(command: MatchRecurringExpenseCommand): Unit
+}
+class "RecurringExpensePaymentReader" as C131 {
+ +paidOn(entry: JournalEntry): LocalDate
+ +amountPaid(expense: RecurringExpense,\nentry: JournalEntry): BigDecimal?
+ +followsRules(expense: RecurringExpense,\nentry: JournalEntry): Boolean
+}
+class "RecurringExpensePayments" as C132 {
+ +revert(journalEntryId: JournalEntryId): Unit
+ +sync(before: JournalEntry, after: JournalEntry): Unit
+}
+class "ReconciliationService" as C133 {
+ +createFromStatement(\naccountId: AccountId, file: StatementFile?,\ntext: String?, periodStart: LocalDate?,\nperiodEnd: LocalDate?): ReconciliationId
+ +createFromDocumentOrText(\naccountId: AccountId, documentId: DocumentId?,\ntext: String?, periodStart: LocalDate?,\nperiodEnd: LocalDate?): ReconciliationId
+ +apply(id: ReconciliationId): Unit
+}
+class "StatementExtractionService" as C134 {
+ +extract(statementText: String, context: Context): ExtractedStatement
+}
+class "CreateReconciliationHandler" as C135 {
+ +handle(command: CreateReconciliationCommand): Unit
+}
+class "CreateManualReconciliationHandler" as C136 {
+ +handle(command: CreateManualReconciliationCommand): Unit
+}
+class "StatementMatcher" as C137 {
+ +match(input: Input): List<ReconciliationItem>
+}
+class "Reconciliation" as C138 {
+ +id: ReconciliationId
+ +workspaceId: WorkspaceId
+ +accountId: AccountId
+ +documentId: DocumentId?
+ +periodStart: LocalDate
+ +periodEnd: LocalDate
+ +closingBalance: BigDecimal?
+ +status: ReconciliationStatus
+ +withClosingBalance(balance: BigDecimal?): Reconciliation
+ +editItem(\nitemId: ReconciliationItemId,\ndecision: ReconciliationDecision?,\nproposed: EntryContent?,\nadjustment: BalanceAdjustment?): Reconciliation
+ +addItem(item: ReconciliationItem): Reconciliation
+ +removeItem(itemId: ReconciliationItemId): Reconciliation
+ +discard(): Reconciliation
+}
+class "StatementLine" as C139 {
+ +id: StatementLineId
+ +date: LocalDate
+ +description: String
+ +amount: BigDecimal
+ +isDebit: Boolean
+ +currency: CurrencyCode?
+}
+class "ReconciliationItem" as C140 {
+ +id: ReconciliationItemId
+ +action: ReconciliationAction
+ +decision: ReconciliationDecision
+ +journalEntryId: JournalEntryId?
+ +baseUpdatedAt: Instant?
+ +proposed: EntryContent?
+ +edit(\ndecision: ReconciliationDecision?,\nproposed: EntryContent?,\nadjustment: BalanceAdjustment?): ReconciliationItem
+}
+interface "ReconciliationRepository" as C141 <<puerto>>
+class "ReconciliationSQLRepository" as C142 <<adaptador JPA>>
+C5 ..|> C3
+C6 ..|> C4
+C5 --> "0..*" C7 : registro por tipo
+C6 --> "0..*" C8 : registro por tipo
+C5 --> "0..*" C9 : cadena ordenada
+C6 --> "0..*" C10 : cadena ordenada
+C11 ..|> C9
+C11 ..|> C10
+C12 ..|> C9
+C3 ..> C1
+C4 ..> C2
+C14 ..|> C13
+C14 --> "0..*" C15 : suscriptores
+C16 "0..*" -- "1" C17 : propietario
+C16 "0..*" -- "0..*" C17 : miembros con rol
+C17 "1" -- "0..1" C18
+C18 "0..*" --> "0..1" C16 : espacio chatbot
+C16 "1" -- "0..*" C19
+C16 "1" -- "0..*" C20
+C20 "1" *-- "2..*" C21
+C21 "0..*" --> "1" C19
+C19 "0..*" --> "0..1" C22
+C20 "0..*" --> "0..1" C23
+C24 ..> C20 : valida partida doble
+C25 --> C3
+C25 --> C4
+C25 ..> C26 : crea
+C27 ..> C26 : maneja
+C27 --> C24
+C27 --> C29
+C27 --> C13 : publica JournalEntrySaved
+C24 --> C30
+C27 ..> C20 : construye
+C29 --|> C28
+C30 --|> C28
+C31 ..|> C29
+C32 ..|> C30
+C35 ..|> C36
+C33 --> C36
+C33 --> C37
+C38 --> C37
+C34 --> C3
+C39 --> C40
+C39 --> C36
+C11 ..> C37 : consulta por función inyectada
+C41 --> C42
+C42 --> C43
+C43 --> C44 : persiste y deduplica
+C45 --> C44
+C45 --> C46
+C46 --> C44 : finaliza o reintenta
+C46 --> C47
+C46 --> "1..*" C48 : parsea
+C47 --> "1..*" C48 : routingTable
+C47 --> C50
+C47 --> C51
+C47 --> C3 : SaveDocumentCommand
+C47 --> C52
+C48 ..> C49
+C53 ..|> C48
+C53 --> C54
+C53 --> C55
+C53 --> C56
+C53 --> C51
+C53 --> C4 : configuración del usuario
+C53 --> C37
+C59 ..|> C57
+C57 ..> C58
+C61 "1" *-- "1" C62
+C63 "0..*" --> "1" C16
+C63 --> C65
+C64 "0..*" --> "0..*" C63 : documentIds
+C64 "0..*" --> "1" C17
+C64 "0..*" --> "1" C16
+C64 --> C66
+C64 --> C67
+C51 --> "1..*" C68 : selecciona por tipo
+C51 --> C72
+C51 ..> C63 : crea sin persistir
+C69 ..|> C68
+C70 ..|> C68
+C71 ..|> C68
+C73 --> C76
+C73 --> C75
+C74 --> C76
+C77 ..|> C75
+C78 ..|> C76
+C50 --> C79
+C50 --> C4
+C50 --> C82
+C50 --> C87
+C50 --> C84
+C50 --> C85 : solo con permiso de escritura
+C79 --> C4
+C50 ..> C80
+C80 "1" *-- "0..*" C81
+C82 ..|> C86
+C82 --> C52
+C83 ..|> C52
+C50 --> C85
+C84 --> C4
+C85 --> C4
+C85 --> C3
+C85 --> C88
+C38 ..> C84 : intercepta @Tool
+C38 ..> C85 : intercepta @Tool
+C89 --> C90
+C90 --> C91
+C90 --> C93
+C90 ..> C94
+C94 "1" *-- "0..*" C95
+C92 ..|> C91
+C97 --> C3
+C98 --> C99
+C99 --> C100 : evita duplicados
+C99 --> C93
+C99 --> C90
+C99 --> C13 : MonthlyReportDue /\nMonthlyReportInflationDue
+C101 --> C90
+C101 --> C96
+C102 "1" -- "0..*" C103
+C102 "0..*" --> "1" C19 : origen
+C102 "0..*" --> "1" C19 : destino
+C102 --> "0..1" C104
+C105 ..|> C104
+C102 ..> C107 : propiedad calculada
+C103 --> C106
+C103 "0..1" --> "0..1" C20 : pago
+C109 ..|> C108
+C110 ..|> C108
+C111 ..|> C108
+C112 ..|> C108
+C114 ..|> C113
+C115 ..|> C113
+C116 ..|> C113
+C118 ..|> C117
+C119 ..|> C117
+C107 --> "1" C108
+C107 --> "1" C113
+C111 --> "1..*" C117
+C112 --> "1" C117
+C120 --> C3
+C120 --> C4
+C121 --> C127
+C121 --> C126
+C122 --> C123
+C122 --> C128
+C124 --> C3
+C125 --> C126
+C126 --> C127
+C126 --> C128
+C126 --> C13 : RecurringExpenseInstanceDue
+C129 --> C3
+C130 --> C131
+C130 --> C127
+C130 --> C128
+C130 --> C29
+C132 --> C127
+C132 --> C128
+C132 --> C131
+C133 ..|> C88
+C133 --> C3
+C133 --> C4 : plan y validación de vigencia
+C133 --> C134
+C135 --> C137
+C135 --> C141
+C136 --> C141
+C135 ..> C138 : construye borrador
+C136 ..> C138 : construye borrador
+C138 "1" *-- "0..*" C139
+C138 "1" *-- "0..*" C140
+C142 ..|> C141
+@enduml

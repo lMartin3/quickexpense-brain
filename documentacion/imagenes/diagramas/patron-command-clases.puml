@@ -1,0 +1,43 @@
+@startuml patron-command-clases
+!pragma layout smetana
+!include _estilo.iuml
+hide empty attributes
+hide empty methods
+skinparam classAttributeIconSize 0
+title Command · Roles en el alta de una cuenta
+
+class AccountController <<Cliente>> {
+ +createAccount(request): ResponseEntity
+}
+interface CommandBus {
+ +dispatch(command: Command): Unit
+}
+class SimpleCommandBus <<Invocador>> {
+ +dispatch(command: Command): Unit
+}
+interface Command {
+ +requiredAccess: RequiredAccess
+ +auditTarget: AuditTarget?
+}
+interface WorkspaceCommand
+class CreateAccountCommand <<Comando concreto>> {
+ +id: AccountId
+ +request: CreateAccountRequest
+}
+interface "CommandHandler<C>" as CH {
+ +commandType: KClass<C>
+ +handle(command: C): Unit
+}
+class CreateAccountHandler <<Ejecutor>> {
+ +handle(command: CreateAccountCommand): Unit
+}
+
+AccountController --> CommandBus : dispatch
+AccountController ..> CreateAccountCommand : crea
+SimpleCommandBus .up.|> CommandBus
+SimpleCommandBus --> "0..*" CH : registro por tipo
+WorkspaceCommand -up-|> Command
+CreateAccountCommand .up.|> WorkspaceCommand
+CreateAccountHandler .up.|> CH
+CreateAccountHandler ..> CreateAccountCommand : maneja
+@enduml

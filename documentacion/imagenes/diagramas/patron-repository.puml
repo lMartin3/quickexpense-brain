@@ -1,0 +1,21 @@
+@startuml patron-repository
+!include _estilo.iuml
+skinparam maxMessageSize 220
+title Repository · Persistencia de una cuenta
+
+control "CreateAccountHandler" as H
+participant "AccountSQLRepository" as R
+participant "AccountCategory\nJpaRepository" as C
+participant "AccountJpaRepository" as J
+
+H -> R : save(Account) vía AccountRepository
+opt la cuenta tiene categoría
+  R -> C : findById(categoryId.value)
+  C --> R : entidad de categoría
+end
+R -> R : convertir Account a AccountEntity
+R -> J : saveAndFlush(AccountEntity)
+J --> R : AccountEntity persistida
+R -> R : reconstruir Account con su sello de auditoría
+R --> H : Account
+@enduml

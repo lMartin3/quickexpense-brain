@@ -115,9 +115,26 @@ function Pandoc(doc)
     end
   end
 
+  -- Figuras en orden (`figuras_en_orden: true`): antes del título del punto (más abajo), de cada título interno y al
+  -- final del punto se ubican las figuras pendientes, para que una sección no empiece antes que los diagramas de la
+  -- anterior. No se aplica a todo el documento porque deja páginas a medio llenar antes de cada figura apaisada.
+  if meta_bool(meta, "figuras_en_orden") then
+    local con_barreras = {}
+    for _, b in ipairs(respuesta) do
+      if b.t == "Header" then table.insert(con_barreras, pandoc.RawBlock("latex", "\\FloatBarrier")) end
+      table.insert(con_barreras, b)
+    end
+    table.insert(con_barreras, pandoc.RawBlock("latex", "\\FloatBarrier"))
+    respuesta = con_barreras
+  end
+
   local texto = (punto ~= "" and (punto .. " ") or "") .. titulo
   local encabezado = pandoc.Header(nivel, pandoc.Inlines(texto), pandoc.Attr(etiqueta, { "unnumbered" }))
   table.insert(respuesta, 1, encabezado)
+  -- Con figuras en orden, las figuras pendientes del punto anterior se ubican antes del título de este
+  if meta_bool(meta, "figuras_en_orden") then
+    table.insert(respuesta, 1, pandoc.RawBlock("latex", "\\FloatBarrier"))
+  end
 
   return pandoc.Pandoc(respuesta, meta)
 end

@@ -18,6 +18,7 @@
 \usepackage{parskip}
 \usepackage{graphicx}
 \usepackage{rotating} % figuras apaisadas (sidewaysfigure)
+\usepackage{placeins} % \FloatBarrier en los puntos con figuras_en_orden (herramientas/latex/respuesta.lua)
 \graphicspath{{../documentacion/imagenes/}{../documentacion/imagenes/diagramas/}{../documentacion/imagenes/prototipo/}}
 \usepackage[dvipsnames]{xcolor}
 \usepackage{lastpage}
@@ -28,12 +29,16 @@
 \setcounter{tocdepth}{4}
 \titleformat{\section}{\fontsize{14pt}{17pt}\selectfont\bfseries}{}{0pt}{}
 \titleformat{\subsection}{\fontsize{13pt}{16pt}\selectfont\bfseries}{}{0pt}{}
-\titleformat{\subsubsection}{\fontsize{11pt}{14pt}\selectfont\bfseries}{}{0pt}{}
+\titleformat{\subsubsection}{\fontsize{12.5pt}{15pt}\selectfont\bfseries}{}{0pt}{}
 \titlespacing*{\section}{0pt}{0pt}{12pt}
 \titlespacing*{\subsection}{0pt}{18pt}{8pt}
 \titlespacing*{\subsubsection}{0pt}{14pt}{6pt}
-\titleformat{\paragraph}{\fontsize{11pt}{14pt}\selectfont\bfseries\itshape}{}{0pt}{}
+\titleformat{\paragraph}[block]{\fontsize{12pt}{14.5pt}\selectfont\bfseries\itshape}{}{0pt}{}
 \titlespacing*{\paragraph}{0pt}{12pt}{4pt}
+% Títulos internos de las respuestas (patrones de 10.7.3, requerimientos de 10.4.2, ...): en su propia línea y más
+% grandes que el texto, no al comienzo del párrafo como hace LaTeX por defecto
+\titleformat{\subparagraph}[block]{\fontsize{12pt}{14.5pt}\selectfont\bfseries}{}{0pt}{}
+\titlespacing*{\subparagraph}{0pt}{12pt}{4pt}
 \setcounter{tocdepth}{4}
 
 % Capítulo (punto mayor) en página nueva y subtítulos intermedios (2.1, 6.4, 10.6.2, ...)
@@ -43,6 +48,14 @@
 
 % --- Soporte para el LaTeX que genera pandoc ----------------------------------
 \usepackage{longtable,booktabs,array,calc}
+% Corrección de longtable (v4.24): al empezar una tabla vuelve a dar a la página todo el alto disponible, aunque ya
+% tenga figuras arriba. LaTeX cree entonces que hay lugar, ubica la figura siguiente «aquí» y el texto posterior queda
+% fuera de la página. Solo se restablece el alto si la página no tiene figuras arriba.
+\usepackage{etoolbox}
+\makeatletter\ExplSyntaxOn
+\patchcmd\LT@start{\global\@colroom\@colht}{\ifx\@toplist\@empty\global\@colroom\@colht\fi}{}
+  {\PackageWarningNoLine{main}{No~se~pudo~corregir~longtable~(LT@start)}}
+\ExplSyntaxOff\makeatother
 \usepackage{caption}
 \newcounter{none}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}

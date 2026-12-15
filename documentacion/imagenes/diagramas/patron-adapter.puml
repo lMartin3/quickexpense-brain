@@ -1,0 +1,18 @@
+@startuml patron-adapter
+!include _estilo.iuml
+skinparam maxMessageSize 220
+title Adapter · Almacenamiento del contenido de un documento
+
+control "SaveDocumentHandler" as H
+participant "DocumentRepository" as R
+participant "StorageService" as A
+participant "S3Client" as S
+
+H -> R : save(document) para los metadatos
+R --> H : guardado
+H -> A : save(document, data) vía DocumentStorage
+A -> A : construir PutObjectRequest con bucket, ID y MIME
+A -> S : putObject(request, RequestBody.fromBytes(data))
+S --> A : PutObjectResponse
+A --> H : Unit
+@enduml

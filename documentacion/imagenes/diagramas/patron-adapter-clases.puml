@@ -1,0 +1,33 @@
+@startuml patron-adapter-clases
+!pragma layout smetana
+!include _estilo.iuml
+hide empty attributes
+hide empty methods
+skinparam classAttributeIconSize 0
+title Adapter · Almacenamiento de documentos
+
+package "expense (aplicación)" {
+ class SaveDocumentHandler <<Cliente>>
+ interface DocumentStorage <<Objetivo>> {
+  +save(document: Document, data: ByteArray): Unit
+  +load(documentId: DocumentId): ByteArray?
+  +delete(documentId: DocumentId): Unit
+ }
+}
+package "web (infraestructura)" {
+ class StorageService <<Adaptador>> {
+  -bucketName: String
+ }
+}
+package "AWS SDK" {
+ class S3Client <<Adaptado>> {
+  +putObject(request, body)
+  +getObjectAsBytes(request)
+  +deleteObject(request)
+ }
+}
+
+SaveDocumentHandler --> DocumentStorage
+StorageService .up.|> DocumentStorage
+StorageService --> S3Client
+@enduml

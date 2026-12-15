@@ -1,0 +1,39 @@
+@startuml patron-observer-clases
+!pragma layout smetana
+!include _estilo.iuml
+hide empty attributes
+hide empty methods
+skinparam classAttributeIconSize 0
+title Observer · Reacción al guardado de un asiento
+
+class CreateJournalEntryHandler <<Publicador>>
+interface EventBus {
+ +publish(events: List<DomainEvent>): Unit
+}
+class SimpleEventBus <<Sujeto>> {
+ +publish(events: List<DomainEvent>): Unit
+ +deferringDelivery(block: () -> T): T
+}
+interface "DomainEventSubscriber<E>" as Sub <<Observador>> {
+ +eventType: KClass<E>
+ +on(event: E): Unit
+}
+class MatchRecurringExpenseOnJournalEntrySaved <<Observador concreto>> {
+ +on(event: JournalEntrySaved): Unit
+}
+interface JournalEntrySaved
+class JournalEntryCreated
+class JournalEntryUpdated
+class MatchRecurringExpenseHandler <<Ejecutor de la reacción>>
+interface CommandBus
+
+CreateJournalEntryHandler --> EventBus : publish
+SimpleEventBus .up.|> EventBus
+SimpleEventBus --> "0..*" Sub : suscriptores
+MatchRecurringExpenseOnJournalEntrySaved .up.|> Sub
+JournalEntryCreated .up.|> JournalEntrySaved
+JournalEntryUpdated .up.|> JournalEntrySaved
+MatchRecurringExpenseOnJournalEntrySaved ..> JournalEntrySaved : recibe
+MatchRecurringExpenseOnJournalEntrySaved --> CommandBus : dispatch
+CommandBus ..> MatchRecurringExpenseHandler : MatchRecurringExpenseCommand
+@enduml

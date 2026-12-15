@@ -1,0 +1,22 @@
+@startuml patron-command
+!include _estilo.iuml
+skinparam maxMessageSize 220
+title Command · Alta de una cuenta sin saldo inicial
+
+control "AccountController" as C
+participant "SimpleCommandBus" as B
+control "CreateAccountHandler" as H
+participant "AccountRepository" as R
+participant "QueryBus" as Q
+
+C -> C : generar AccountId y construir CreateAccountCommand
+C -> B : dispatch(command)
+note over B, H : el bus ejecuta la cadena de middleware configurada
+B -> H : handle(command)
+H -> R : save(account)
+R --> H : Account
+H --> B : Unit
+B --> C : Unit
+C -> Q : ask(GetAccountQuery)
+Q --> C : cuenta para la respuesta HTTP
+@enduml

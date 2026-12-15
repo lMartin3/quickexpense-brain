@@ -1,0 +1,38 @@
+@startuml patron-repository-clases
+!pragma layout smetana
+!include _estilo.iuml
+hide empty attributes
+hide empty methods
+skinparam classAttributeIconSize 0
+title Repository · Persistencia de cuentas
+
+package "expense (dominio y aplicación)" {
+ class CreateAccountHandler <<Consumidor>>
+ class Account <<Agregado>>
+ interface "BaseWorkspaceEntityRepository<T, I>" as Base {
+  +findAllByWorkspaceId(workspaceId): List<T>
+  +findById(id: I): T?
+  +deleteById(id: I): Unit
+  +save(entity: T): T
+ }
+ interface AccountRepository <<Contrato>> {
+  +findByAccountCategoryId(id): List<Account>
+  +findPageByWorkspaceId(...): PageResult<Account>
+ }
+}
+package "web (infraestructura)" {
+ class AccountSQLRepository <<Repositorio concreto>>
+ interface AccountJpaRepository <<Acceso a datos>>
+ interface AccountCategoryJpaRepository <<Acceso a datos>>
+ class AccountEntity
+}
+
+CreateAccountHandler --> AccountRepository
+AccountRepository -up-|> Base
+AccountRepository ..> Account
+AccountSQLRepository .up.|> AccountRepository
+AccountSQLRepository --> AccountJpaRepository
+AccountSQLRepository --> AccountCategoryJpaRepository
+AccountSQLRepository ..> AccountEntity : convierte
+AccountJpaRepository ..> AccountEntity
+@enduml

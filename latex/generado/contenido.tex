@@ -23283,6 +23283,8 @@ fragmentos}\label{secuencias-restricciones}
   (9.a) conserva los datos.
 \end{itemize}
 
+\FloatBarrier
+
 \subsubsection*{10.7.2 Diagrama de Clases de toda la
 solución}\label{diagrama-de-clases-de-toda-la-soluciuxf3n}
 \addcontentsline{toc}{subsubsection}{10.7.2 Diagrama de Clases de toda
@@ -23309,6 +23311,26 @@ conservan como tipos sin dibujar una caja por identificador. Una clase
 rotulada «referencia» o «adaptador» sin operaciones no pretende
 especificar su contrato completo.
 
+\FloatBarrier
+
+\subparagraph*{Diagrama consolidado}\label{s10-7-2-diagrama-consolidado}
+
+La figura siguiente reúne en un solo diagrama las 142 clases e
+interfaces y las 172 relaciones de las 18 vistas de esta sección. Cada
+clase aparece una vez, con su declaración más completa, y no se incluyen
+las notas aclaratorias de cada vista. Por su tamaño no se puede leer
+impreso; en la versión digital la figura es vectorial y admite
+ampliación. Muestra la extensión del modelo y justifica su división en
+las vistas que siguen, que agrupan las clases por colaboración.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Diagrama de clases consolidado de la solución}]{clases-consolidado.pdf}}
+\caption{Diagrama de clases consolidado de la solución}
+\end{figure}
+
+\FloatBarrier
+
 \subparagraph*{Despacho de casos de
 uso}\label{s10-7-2-despacho-de-casos-de-uso}
 
@@ -23331,6 +23353,8 @@ despachan otros comandos mientras se ejecutan: la colaboración
 compartida se resuelve mediante servicios de dominio o aplicación.
 \path{SimpleEventBus} distribuye eventos de dominio en proceso; la cola
 persistente de mensajes del chat tiene otra responsabilidad.
+
+\FloatBarrier
 
 \subparagraph*{Contabilidad y contexto de
 usuario}\label{s10-7-2-contabilidad-y-contexto-de-usuario}
@@ -23379,6 +23403,8 @@ Los filtros HTTP establecen el contexto del usuario y del espacio.
 tomada de Keycloak. El aspecto de las herramientas establece el contexto
 del chat. La autorización de los comandos y consultas se verifica además
 en el bus, usando los permisos definidos en \path{Workspace}.
+
+\FloatBarrier
 
 \subparagraph*{Chatbot y documentos}\label{s10-7-2-chatbot-y-documentos}
 
@@ -23486,6 +23512,8 @@ conciliar un resumen o aplicar una conciliación, el adaptador de
 escritura utiliza \path{ReconciliationOperations}, que separa esa
 orquestación de la herramienta.
 
+\FloatBarrier
+
 \subparagraph*{Reportes con
 inflación}\label{s10-7-2-reportes-con-inflacion}
 
@@ -23516,6 +23544,8 @@ mediante \path{ExpenseReportPdfRenderer}.
 \caption{Envío mensual y posterior comparación con inflación}
 \end{sidewaysfigure}
 \endgroup
+
+\FloatBarrier
 
 \subparagraph*{Gastos recurrentes}\label{s10-7-2-gastos-recurrentes}
 
@@ -23572,6 +23602,8 @@ confirma una ocurrencia si no encuentra una candidata inequívoca.
 \end{sidewaysfigure}
 \endgroup
 
+\FloatBarrier
+
 \subparagraph*{Conciliación}\label{s10-7-2-conciliacion}
 
 \begingroup
@@ -23593,6 +23625,373 @@ el usuario las aplica. \path{ReconciliationService.apply} consulta el
 plan, comprueba que los movimientos no hayan cambiado y ejecuta los
 comandos contables y de finalización dentro de una transacción. El
 estado final es \path{APPLIED} o \path{DISCARDED}.
+
+\FloatBarrier
+
+\FloatBarrier
+
+\subsubsection*{10.7.3 Patrones de diseño}\label{patrones-de-diseuxf1o}
+\addcontentsline{toc}{subsubsection}{10.7.3 Patrones de diseño}
+
+Los patrones se describen a partir del módulo \path{expense}, que
+contiene el dominio y los casos de uso, y del módulo \path{web}, que
+contiene HTTP e infraestructura. Cada patrón tiene un diagrama de clases
+con los roles anotados como estereotipos y un diagrama de secuencia con
+un recorrido concreto del código. Las clases también aparecen en las
+vistas de 10.7.2.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1171}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4314}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4505}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Patrón
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Problema que resuelve
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Clases principales
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Command & Invocar una escritura sin conocer sus reglas ni la
+persistencia & \path{CreateAccountCommand}, \path{SimpleCommandBus},
+\path{CreateAccountHandler} \\
+Chain of Responsibility & Aplicar autorización, transacción y auditoría
+en orden a todas las escrituras & \path{CommandMiddleware} y sus cinco
+implementaciones \\
+Observer & Reaccionar al guardado de un asiento sin acoplar a quien lo
+guarda & \path{SimpleEventBus}, \path{DomainEventSubscriber},
+\path{MatchRecurringExpenseOnJournalEntrySaved} \\
+Repository & Persistir objetos de dominio sin exponer JPA al caso de uso
+& \path{AccountRepository}, \path{AccountSQLRepository} \\
+Adapter & Guardar archivos sin que el caso de uso conozca el SDK de S3 &
+\path{DocumentStorage}, \path{StorageService}, \path{S3Client} \\
+\end{longtable}
+}
+
+\FloatBarrier
+
+\subparagraph*{Command}\label{command}
+
+\textbf{Problema.} Crear una cuenta es una operación de escritura con
+datos, permisos y un recurso auditable. El controlador necesita
+invocarla sin conocer las reglas de saldo inicial ni coordinar el acceso
+a la persistencia.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2402}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.7598}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Rol en el patrón
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Participante en Quick Expense
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Cliente & \path{AccountController.createAccount} genera el identificador
+y construye el mensaje. \\
+Comando concreto & \path{CreateAccountCommand}, que implementa
+\path{WorkspaceCommand}, contiene el identificador y la solicitud, y
+declara el objetivo de auditoría. \\
+Invocador & \path{SimpleCommandBus} busca el manejador por la clase
+exacta del comando y ejecuta la cadena de middleware. \\
+Ejecutor & \path{CreateAccountHandler}, que implementa
+\path{CommandHandler<CreateAccountCommand>}, aplica las reglas y
+persiste la cuenta. \path{ExpenseModule} registra el manejador. \\
+\end{longtable}
+}
+
+En esta variante, el comando es un objeto de datos y la operación se
+ejecuta en un manejador tipado. El diagrama de secuencia muestra el alta
+exitosa de una cuenta sin saldo inicial.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Command: roles en el alta de una cuenta}]{patron-command-clases.pdf}}
+\caption{Command: roles en el alta de una cuenta}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Command: alta de una cuenta sin saldo inicial}]{patron-command.pdf}}
+\caption{Command: alta de una cuenta sin saldo inicial}
+\end{figure}
+
+\textbf{Alternativa descartada.} El controlador podría llamar
+directamente a un servicio de cuentas, sin mensaje ni bus. Se descartó
+porque cada punto de entrada tendría que aplicar por su cuenta la
+autorización y la auditoría. Con comandos, esas responsabilidades se
+resuelven en un solo lugar para todas las escrituras.
+
+\textbf{Beneficios y costos.} El mensaje explícito identifica cada
+operación y el bus ofrece un punto de entrada común. Cada operación
+agrega un par mensaje--manejador y su registro. El alta por HTTP hace
+una consulta adicional, porque el comando no devuelve resultado.
+
+\FloatBarrier
+
+\subparagraph*{Chain of Responsibility}\label{chain-of-responsibility}
+
+\textbf{Problema.} La autorización, la transacción y la auditoría se
+aplican a muchas escrituras. Su orden tiene efectos concretos: determina
+cuándo se puede rechazar una operación, qué se revierte y cuándo se
+notifican los eventos.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2402}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.7598}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Rol en el patrón
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Participante en Quick Expense
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Contrato del eslabón & \path{CommandMiddleware.handle(envelope, next)}
+controla cuándo se invoca la continuación. \\
+Eslabones concretos & \path{LoggingMiddleware},
+\path{AuthorizationMiddleware}, \path{EventDeliveryMiddleware},
+\path{TransactionMiddleware} y \path{AuditMiddleware}. \\
+Construcción y extremo de la cadena & \path{BusConfig.commandBus} fija
+el orden. \path{SimpleCommandBus.dispatch} envuelve la invocación del
+manejador con cada eslabón, del último al primero. \\
+\end{longtable}
+}
+
+La cadena permite envolver la ejecución y también interrumpirla. El
+diagrama de secuencia muestra un comando que usa la transacción del
+middleware y termina correctamente. Si la autorización falla, la
+excepción impide ejecutar los eslabones siguientes. Los comandos que
+implementan \path{ManagesOwnTransactions} atraviesan el eslabón
+transaccional sin que este abra una transacción.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Chain of Responsibility: cadena de middleware de comandos}]{patron-cadena-clases.pdf}}
+\caption{Chain of Responsibility: cadena de middleware de comandos}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Chain of Responsibility: recorrido de un comando por la cadena}]{patron-cadena.pdf}}
+\caption{Chain of Responsibility: recorrido de un comando por la cadena}
+\end{figure}
+
+\textbf{Alternativa evaluada.} \path{SimpleCommandBus} podría ejecutar
+un flujo fijo: autorizar, abrir la transacción, invocar el manejador y
+auditar. El orden quedaría visible en un solo método, pero habría que
+modificar el bus cada vez que se incorpora una responsabilidad
+transversal, y no se podría armar una cadena distinta para las
+consultas, que solo usan registro y autorización.
+
+\textbf{Beneficios y costos.} Los manejadores se concentran en el
+negocio, y la auditoría ordinaria queda dentro de la misma transacción.
+Cambiar el orden puede alterar garantías funcionales. Para reconstruir
+el flujo hay que leer juntos la configuración y el bus.
+
+\FloatBarrier
+
+\subparagraph*{Observer}\label{observer}
+
+\textbf{Problema.} Al guardar un asiento, el sistema debe evaluar si
+paga un gasto recurrente (CU-005-004). Tanto el alta como la edición
+pueden activar esa reacción, y el reconocimiento de pagos recurrentes
+tiene sus propios criterios.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2402}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.7598}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Rol en el patrón
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Participante en Quick Expense
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Publicador & \path{CreateJournalEntryHandler} emite
+\path{JournalEntryCreated} después de persistir el asiento. \\
+Sujeto & \path{SimpleEventBus}, que implementa \path{EventBus}, mantiene
+las suscripciones y entrega cada evento a los suscriptores de su
+tipo. \\
+Observador & \path{MatchRecurringExpenseOnJournalEntrySaved}, que
+implementa \path{DomainEventSubscriber<JournalEntrySaved>}, recibe
+\path{JournalEntryCreated} y \path{JournalEntryUpdated} y despacha un
+comando de coincidencia. \path{ExpenseModule} aporta el suscriptor. \\
+Ejecutor de la reacción & \path{MatchRecurringExpenseHandler} busca una
+coincidencia y confirma la ocurrencia si hay una opción elegible
+inequívoca. \\
+\end{longtable}
+}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Observer: reacción al guardado de un asiento}]{patron-observer-clases.pdf}}
+\caption{Observer: reacción al guardado de un asiento}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Observer: reconocimiento de un pago recurrente al guardar un asiento}]{patron-observer.pdf}}
+\caption{Observer: reconocimiento de un pago recurrente al guardar un
+asiento}
+\end{figure}
+
+\textbf{Alternativa descartada.} Los manejadores de alta y de edición de
+asientos podrían llamar directamente al reconocimiento de pagos
+recurrentes. Se descartó porque son operaciones independientes: guardar
+el asiento y reconocer el pago son dos unidades atómicas, cada una en su
+propia transacción. Con el bus de eventos, el reconocimiento se despacha
+como otro comando una vez que terminó el que guardó el asiento, y un
+error al reconocer el pago no revierte el asiento.
+
+\textbf{Beneficios y costos.} Se pueden agregar reacciones sin tocar a
+los publicadores. Si un suscriptor falla, el error se registra y la
+entrega continúa con los demás. La ejecución es sincrónica y suma
+latencia al despacho. Los eventos pendientes se guardan en memoria, sin
+reintentos persistentes. Se entregan solo si el comando terminó sin
+error; si el comando se sumó a una transacción externa, la entrega puede
+ocurrir antes de que esta se confirme.
+
+\FloatBarrier
+
+\subparagraph*{Repository}\label{repository}
+
+\textbf{Problema.} El caso de uso de cuentas necesita guardar objetos de
+dominio con identificadores tipados y consultarlos por criterios del
+negocio. La representación JPA tiene sus propias relaciones y tipos de
+persistencia.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2402}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.7598}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Rol en el patrón
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Participante en Quick Expense
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Consumidor y agregado & \path{CreateAccountHandler} guarda un
+\path{Account}. \\
+Contrato de colección de dominio & \path{AccountRepository} define
+operaciones como \path{save}, \path{findById} y búsquedas por espacio de
+trabajo. \\
+Repositorio concreto & \path{AccountSQLRepository} implementa el
+contrato y convierte \path{Account} en \path{AccountEntity} y
+viceversa. \\
+Acceso a datos & \path{AccountJpaRepository} persiste la entidad, y
+\path{AccountCategoryJpaRepository} resuelve la categoría cuando
+existe. \\
+\end{longtable}
+}
+
+\begingroup
+\edef\diagrammaxheight{\the\dimexpr\textwidth-3\baselineskip\relax}
+\begin{sidewaysfigure}
+\centering
+\includegraphics[width=\textheight,height=\diagrammaxheight,keepaspectratio]{patron-repository-clases.pdf}
+\caption{Repository: persistencia de cuentas}
+\end{sidewaysfigure}
+\endgroup
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Repository: guardado de una cuenta}]{patron-repository.pdf}}
+\caption{Repository: guardado de una cuenta}
+\end{figure}
+
+\textbf{Alternativa descartada.} El manejador podría usar directamente
+el repositorio de Spring Data. Se descartó porque viola la separación de
+módulos: el caso de uso, que está en \path{expense}, dependería de JPA y
+de las entidades de persistencia, que pertenecen a \path{web}.
+
+\textbf{Beneficios y costos.} El dominio opera con \path{AccountId} y
+\path{Account}, y el manejador admite un repositorio de prueba. La
+conversión en ambos sentidos se tiene que mantener a medida que
+evolucionan el dominio y la base. Guardar una cuenta con categoría
+agrega la búsqueda de esa categoría.
+
+\FloatBarrier
+
+\subparagraph*{Adapter}\label{adapter}
+
+\textbf{Problema.} Al guardar un documento, el caso de uso debe
+almacenar su contenido. El cliente de S3 requiere un bucket, una clave,
+un cuerpo y metadatos expresados con las clases de su SDK.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2402}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.7598}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Rol en el patrón
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Participante en Quick Expense
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Cliente & \path{SaveDocumentHandler} coordina la persistencia de los
+metadatos y del contenido. \\
+Objetivo & \path{DocumentStorage} expone \path{save}, \path{load} y
+\path{delete} en términos de \path{Document}, \path{DocumentId} y
+bytes. \\
+Adaptador & \path{StorageService}, que implementa
+\path{DocumentStorage}, construye las solicitudes del SDK y usa el
+identificador del documento como clave. \\
+Adaptado & \path{S3Client} recibe las llamadas del SDK. \\
+\end{longtable}
+}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Adapter: almacenamiento de documentos}]{patron-adapter-clases.pdf}}
+\caption{Adapter: almacenamiento de documentos}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Adapter: almacenamiento del contenido de un documento}]{patron-adapter.pdf}}
+\caption{Adapter: almacenamiento del contenido de un documento}
+\end{figure}
+
+\textbf{Alternativa descartada.} El manejador podría usar directamente
+el SDK de S3. Se descartó porque cambiar el sistema de almacenamiento
+obligaría a modificar cada caso de uso que accede a los archivos: hoy,
+el guardado de documentos, y en adelante cualquier otro que se agregue.
+Con el adaptador, el cambio se limita a una nueva implementación de
+\path{DocumentStorage}.
+
+\textbf{Beneficios y costos.} El SDK queda en \path{web}, y el
+almacenamiento se puede sustituir detrás de \path{DocumentStorage}. Hay
+que mantener la traducción de tipos y de errores del proveedor. La
+escritura del archivo queda fuera de la transacción SQL: si S3 acepta el
+archivo y después falla la transacción de los metadatos, puede quedar un
+archivo huérfano.
+
+\FloatBarrier
 
 \capitulo{11 Anexos}
 

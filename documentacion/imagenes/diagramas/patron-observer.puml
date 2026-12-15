@@ -1,0 +1,23 @@
+@startuml patron-observer
+!include _estilo.iuml
+skinparam maxMessageSize 220
+title Observer · Reconocimiento de un pago recurrente al guardar un asiento
+
+control "CreateJournal\nEntryHandler" as H
+participant "JournalEntry\nRepository" as J
+participant "SimpleEventBus" as E
+control "MatchRecurringExpense\nOnJournalEntrySaved" as S
+participant "CommandBus" as B
+control "MatchRecurring\nExpenseHandler" as M
+
+H -> J : save(journalEntry)
+H -> E : publish(JournalEntryCreated)
+E -> E : guardar en el búfer del comando
+note over H, E : el handler termina y el middleware transaccional retorna
+E -> S : on(event)
+S -> B : dispatch(MatchRecurringExpenseCommand)
+B -> M : handle(command) mediante su cadena
+opt hay una mejor coincidencia inequívoca
+  M -> M : confirmar y guardar la instancia
+end
+@enduml

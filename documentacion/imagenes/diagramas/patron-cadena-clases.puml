@@ -1,0 +1,31 @@
+@startuml patron-cadena-clases
+!pragma layout smetana
+!include _estilo.iuml
+hide empty attributes
+hide empty methods
+skinparam classAttributeIconSize 0
+title Chain of Responsibility · Cadena de middleware de comandos
+
+class BusConfig <<Construcción>> {
+ +commandBus(...): CommandBus
+}
+class SimpleCommandBus <<Extremo de la cadena>> {
+ +dispatch(command: Command): Unit
+}
+interface CommandMiddleware <<Eslabón>> {
+ +handle(envelope: Envelope<Command>, next: () -> Unit): Unit
+}
+class LoggingMiddleware
+class AuthorizationMiddleware
+class EventDeliveryMiddleware
+class TransactionMiddleware
+class AuditMiddleware
+
+BusConfig ..> SimpleCommandBus : crea con la lista ordenada
+SimpleCommandBus --> "0..*" CommandMiddleware : middlewares {ordenada}
+LoggingMiddleware .up.|> CommandMiddleware
+AuthorizationMiddleware .up.|> CommandMiddleware
+EventDeliveryMiddleware .up.|> CommandMiddleware
+TransactionMiddleware .up.|> CommandMiddleware
+AuditMiddleware .up.|> CommandMiddleware
+@enduml

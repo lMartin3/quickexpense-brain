@@ -1,0 +1,27 @@
+@startuml patron-cadena
+!include _estilo.iuml
+skinparam maxMessageSize 220
+title Chain of Responsibility · Cadena de middleware de un comando
+
+participant "Logging\nMiddleware" as L
+participant "Authorization\nMiddleware" as A
+participant "EventDelivery\nMiddleware" as E
+participant "Transaction\nMiddleware" as T
+participant "Audit\nMiddleware" as U
+control "Manejador\nregistrado" as H
+
+L -> A : next()
+A -> A : verificar acceso
+A -> E : next()
+E -> T : next() con entrega diferida
+T -> U : next() dentro de inTransaction
+U -> H : next()
+H --> U : operación finalizada
+U -> U : guardar auditoría si corresponde
+U --> T : retornar
+T --> E : retornar de inTransaction
+E -> E : entregar eventos pendientes
+E --> A : retornar
+A --> L : retornar
+L -> L : registrar duración si debug está activo
+@enduml
