@@ -1,0 +1,32 @@
+@startuml secuencia-cu-009-001-borrador
+!include _estilo.iuml
+skinparam maxMessageSize 260
+skinparam BoxPadding 5
+title CU-009-001 · Crear borrador manual (4)
+
+participant "CommandBus" as CB
+control "CreateManual\nReconciliation\nHandler" as H
+participant "Reconciliation\nRepository" as R
+
+CB -> H : handle(command) [autorizado y transaccional]
+H -> R : save(borrador con ajuste de saldo)
+H --> CB : Unit
+note over H, R
+CreateManualReconciliationHandler usa
+AccountFinder
+y BalanceAdjustments para proponer el
+ajuste.
+4.b: si saldo coincide, el ajuste queda sin
+importe.
+end note
+note over CB, H
+1.a / 1.c: solo lectura impide cambios.
+1.b: chat usa los mismos comandos y
+servicio.
+3.a / 4.a: datos o cuenta inválidos: no
+guardar.
+3.b: origen resumen (CU-009-002).
+3.c: cancelar antes de crear no envía
+comando.
+end note
+@enduml

@@ -36,6 +36,7 @@ for cmd in pandoc xelatex latexmk; do
 done
 
 # Títulos de los capítulos y de los subtítulos intermedios, según la consigna
+# (capítulo 10: fuentes/consigna-propia.md)
 declare -A CAPITULOS=(
   [1]="Descripción General"
   [2]="Análisis estratégico"
@@ -56,8 +57,12 @@ declare -A INTERMEDIOS=(
   [6.5]="Precio. Estrategia de Precio"
   [6.6]="Comunicaciones integradas de marketing"
   [6.7]="Distribución"
-  [10.4]="Documento visión"
-  [10.5]="Descripción Global del Producto"
+  [10.4]="Documento visión (requerimientos)"
+  [10.5]="Análisis de requerimientos (hito RRR)"
+  [10.6]="Diseño preliminar (hito PDR)"
+  [10.6.2]="Arquitectura"
+  [10.7]="Diseño crítico (hito CDR)"
+  [10.8]="Verificación y validación"
 )
 
 # Extrae la sección "Respuesta" de un .md (vacío si el punto no se incluye).
@@ -74,7 +79,7 @@ MD_INTERMEDIO="markdown-simple_tables-multiline_tables"
 latex_crudo() { printf '```{=latex}\n%s\n```\n\n' "$1"; }
 
 # --- Casos de uso (10 - Solución Tecnológica/casos-de-uso/CU-*.md) ---------------------
-# Cada caso de uso es un .md propio: se compilan debajo de 10.5.3 y se listan en 10.5.2.
+# Cada caso de uso es un .md propio: se compilan debajo de 10.5.2 (Especificaciones de casos de uso).
 CASOS_DE_USO="$DOC/10 - Solución Tecnológica/casos-de-uso"
 
 # Valor de un campo del frontmatter (sin comillas)
@@ -98,16 +103,6 @@ casos_de_uso() {
     convertir "$f" "$MD_INTERMEDIO"
     echo
   done < <(casos_incluidos)
-}
-
-indice_casos_de_uso() {
-  local f id filas=""
-  while IFS= read -r f; do
-    id="$(campo_fm "$f" id)"
-    filas+="| $id | $(campo_fm "$f" nombre) | \\pageref{${id,,}} |"$'\n'
-  done < <(casos_incluidos)
-  [[ -z "$filas" ]] && return 0
-  printf '| Identificación | Nombre | Página |\n| --- | --- | --- |\n%s' "$filas"
 }
 
 mkdir -p "$GEN" "$BUILD"
@@ -149,12 +144,9 @@ pandoc "$DOC/00 - Preliminares/Carátula.md" -f markdown -t latex \
       cuerpo="$(convertir "$archivo" "$MD_INTERMEDIO")"
       punto="$(basename "$archivo" | grep -oE '^[0-9]+(\.[0-9]+)*')"
 
-      # 10.5.2 y 10.5.3 se completan con los archivos de casos de uso
+      # 10.5.2 se completa con los archivos de casos de uso
       extra=""
-      case "$punto" in
-        10.5.2) extra="$(indice_casos_de_uso)" ;;
-        10.5.3) extra="$(casos_de_uso)" ;;
-      esac
+      [[ "$punto" == "10.5.2" ]] && extra="$(casos_de_uso)"
       if [[ -z "$cuerpo" && -n "$extra" ]]; then
         cuerpo="$(convertir "$archivo" "$MD_INTERMEDIO" -M siempre_incluir=true)"
       fi
@@ -165,13 +157,22 @@ pandoc "$DOC/00 - Preliminares/Carátula.md" -f markdown -t latex \
         capitulo_emitido=true
       fi
 
-      if [[ "$punto" =~ ^([0-9]+\.[0-9]+)\.[0-9]+ ]]; then
-        padre="${BASH_REMATCH[1]}"
+      # Subtítulos intermedios de los ancestros (2.1, 10.6, 10.6.2...) que no tienen un .md con respuesta
+      IFS=. read -ra partes <<< "$punto"
+      padre="${partes[0]:-}"
+      for ((i = 1; i < ${#partes[@]} - 1; i++)); do
+        padre+=".${partes[i]}"
         if [[ -n "${INTERMEDIOS[$padre]:-}" && -z "${intermedio_emitido[$padre]:-}" ]]; then
-          latex_crudo "\\subcapitulo{$padre ${INTERMEDIOS[$padre]}}"
+          if ((i == 1)); then
+            latex_crudo "\\subcapitulo{$padre ${INTERMEDIOS[$padre]}}"
+          else
+            latex_crudo "\\subsubcapitulo{$padre ${INTERMEDIOS[$padre]}}"
+          fi
           intermedio_emitido[$padre]=1
         fi
-      fi
+      done
+      # Un punto que tiene su propio .md (por ejemplo, 10.6.2 Arquitectura) ya trae su título
+      [[ -n "$punto" ]] && intermedio_emitido[$punto]=1
 
       echo "$cuerpo"
       echo

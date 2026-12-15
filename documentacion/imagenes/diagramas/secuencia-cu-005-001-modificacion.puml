@@ -1,22 +1,40 @@
 @startuml secuencia-cu-005-001-modificacion
 !include _estilo.iuml
-title CU-005-001 Gestionar gasto recurrente (modificación)
+skinparam maxMessageSize 220
+skinparam BoxPadding 5
+title CU-005-001 · Solicitar edición, pausa o reactivación
 
-actor Usuario
-participant "Frontend\n(vía proxy de API)" as FE
-participant "RecurringExpense\nController" as CTRL
-participant "RecurringExpense\nService" as RES
-participant "RecurringExpense\nMaterializer" as MAT
-database "PostgreSQL" as DB
+actor Usuario as U
+boundary "Formulario de gasto\nrecurrente" as UI
+control "RecurringExpense\nController" as API
+participant "CommandBus" as CB
+control "UpdateRecurring\nExpenseHandler" as H
+control "RecurringExpense\nFinder" as FIND
+control "RecurringExpense\nMaterializer" as MAT
 
-Usuario -> FE : edita el gasto recurrente
-FE -> CTRL : PUT /recurring-expenses/{id}
-CTRL -> RES : update(id, solicitud)
-RES -> DB : findByIdForUpdate (bloqueo de la fila)
-RES -> DB : guardar cambios
-RES -> MAT : reconcile(gasto)
-note right of MAT : mismo reconcile que en el alta:\nrehace las ocurrencias PENDING
-RES --> CTRL : gasto actualizado
-CTRL --> FE : 200
-FE --> Usuario : muestra el gasto actualizado
+U -> UI : 3.a. modificar definición / estado y guardar
+UI -> API : updateRecurringExpense(id, request)
+API -> CB : dispatch(UpdateRecurringExpenseCommand(id, request))
+CB -> H : handle(command) [middleware]
+H -> FIND : findForUpdate(id)
+FIND --> H : definición existente bloqueada
+alt backfill solicitado
+ H -> H : usar fecha de inicio como materializeFrom
+else 3.b: reactivar gasto pausado
+ H -> MAT : today(workspaceId)
+ MAT --> H : comenzar hoy, sin período pausado
+else otra edición
+ H -> H : conservar materializeFrom
+end
+ref over H : Reconstrucción: secuencia-cu-005-001-reconstruccion
+alt 9.a–b: inválida
+ H --> CB : excepción; rollback
+ CB --> API : rechazo
+ API --> UI : conservar datos anteriores
+else válida
+ H --> CB : Unit
+ CB --> API : Unit
+ API --> UI : definición consultada con QueryBus
+ UI --> U : Gasto recurrente actualizado
+end
 @enduml

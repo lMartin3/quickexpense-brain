@@ -1,0 +1,26 @@
+@startuml secuencia-cu-009-001-revision
+!include _estilo.iuml
+skinparam maxMessageSize 180
+skinparam BoxPadding 5
+title CU-009-001 · Revisar propuestas y recalcular (5–6)
+
+actor Usuario as U
+boundary "Nueva / detalle de\nconciliación" as UI
+control "Reconciliation\nController" as API
+participant "CommandBus" as CB
+participant "QueryBus" as QB
+
+loop revisión del borrador
+ U -> UI : agregar, editar, aceptar/rechazar; ajustar saldo
+ UI -> API : operación del borrador
+ API -> CB : dispatch(comando de edición)
+ CB --> API : cambio auditado
+ API -> QB : ask(GetReconciliationQuery(id))
+ QB --> API : propuestas y diferencia
+ API --> UI : datos actualizados
+end
+note over UI, API
+5.d.2.a / 5.e.1.a / 5.g: rechazar cambio inválido.
+7.a: elementos incompletos impiden aplicar.
+end note
+@enduml

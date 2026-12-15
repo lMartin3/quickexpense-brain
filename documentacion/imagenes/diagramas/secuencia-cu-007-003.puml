@@ -1,0 +1,42 @@
+@startuml secuencia-cu-007-003
+!include _estilo.iuml
+skinparam maxMessageSize 180
+skinparam BoxPadding 5
+title CU-007-003 · Ejecución mensual programada
+
+actor Tiempo as T
+boundary "MonthlyReportJob" as JOB
+participant "CommandBus" as CB
+control "SendMonthlyReports\nHandler" as H
+control "MonthlyReportSender" as S
+
+T -> JOB : 1 / 7. run() al iniciar y cada hora
+JOB -> CB : dispatch(SendMonthlyReportsCommand) como sistema
+CB -> H : handle(command)
+H -> S : sendAllDue()
+note over S
+2: espacios con reporte activado y horario
+abierto,
+según WorkspaceRepository y
+NotificationSendWindow.
+2.a–b: omitir desactivados o antes de hora
+local.
+end note
+loop por espacio habilitado
+ opt primeros 7 días del mes
+  ref over S : Envío: secuencia-cu-007-003-envio
+ end
+ ref over S : Inflación: secuencia-cu-007-003-inflacion
+end
+S --> H : mapa de fallos
+H --> CB : Unit
+CB --> JOB : ejecución completa
+note over H, S
+1.a: después del día 7 omitir reporte
+inicial.
+3.d: registrar fallo aislado y continuar con
+los demás;
+lo pendiente se reevalúa en próxima
+ejecución.
+end note
+@enduml

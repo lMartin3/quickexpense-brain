@@ -1,0 +1,38 @@
+@startuml secuencia-cu-005-002-confirmacion
+!include _estilo.iuml
+skinparam maxMessageSize 110
+skinparam BoxPadding 5
+title CU-005-002 · Validar y confirmar el vínculo con el pago
+
+boundary "Detalle / editar\nocurrencia" as UI
+control "RecurringExpense\nController" as API
+participant "CommandBus" as CB
+control "UpdateRecurring\nExpenseInstance\nHandler" as H
+control "RecurringExpense\nInstanceEditor" as ED
+participant "JournalEntry\nRepository" as JR
+participant "RecurringExpense\nInstanceRepository" as IR
+entity "RecurringExpense\nInstance" as E
+
+UI -> API : updateInstance(id, instanceId, request)
+API -> CB : dispatch(UpdateRecurringExpenseInstanceCommand)
+CB -> H : handle(command) [middleware]
+H -> ED : apply(request, parent, existing)
+ED -> JR : findById(journalEntryId)
+JR --> ED : asiento
+ED -> IR : findAllByJournalEntryId(journalEntryId)
+IR --> ED : vínculos existentes
+alt 7.a / 8.a–b: falta asiento, vinculado o pago inválido
+ ED --> H : DomainException
+ H --> CB : error; rollback
+ CB --> API : motivo
+ API --> UI : volver a elegir pago
+else 8–9. válido
+ ED -> E : confirmedBy(journalEntryId, amountPaid, paidOn)
+ E --> ED : ocurrencia confirmada
+ ED --> H : ocurrencia
+ H -> IR : save(instance)
+ H --> CB : Unit
+ CB --> API : Unit
+ API --> UI : Ocurrencia actualizada
+end
+@enduml

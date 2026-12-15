@@ -1,27 +1,37 @@
 @startuml secuencia-cu-003-001-asistente
 !include _estilo.iuml
-title CU-003-001: interpretar y registrar el movimiento
+skinparam maxMessageSize 220
+skinparam BoxPadding 5
+title CU-003-001 · Turno atómico del mensaje
 
-participant "ChatService" as CHAT
-participant "AssistantService" as AS
-participant "API de\nAnthropic" as LLM
-participant "WriteAiTool\nAdapter" as TOOL
-participant "JournalEntry\nService" as JES
-database "PostgreSQL" as DB
+control "ChatService" as CHAT
+participant "TransactionTemplate" as TX
+participant "CommandBus" as CB
+control "AssistantService" as AS
+participant "InboundMessageInbox" as IN
 
-CHAT -> AS : processMessage(texto + documentos)
-AS -> DB : leer historial de la conversación
-AS -> LLM : prompt + historial + herramientas
-LLM --> AS : llamada a createJournalEntry
-AS -> TOOL : createJournalEntry(asiento)
-TOOL -> TOOL : verificar membresía al espacio de trabajo
-TOOL -> JES : createJournalEntry(solicitud)
-JES -> JES : JournalEntry.create y verificar reglas
-JES -> DB : guardar asiento y partidas (RLS por espacio)
-JES --> TOOL : asiento creado
-TOOL --> AS : resultado
-AS -> LLM : resultado de la herramienta
-LLM --> AS : texto de respuesta
-AS -> DB : guardar mensajes de la conversación
-AS --> CHAT : respuesta
+CHAT -> TX : execute(callback) en contexto usuario/espacio activate TX
+opt 6. permiso WRITE_DATA
+ loop documento preparado
+  CHAT -> CB : dispatch(SaveDocumentCommand(document, bytes))
+ end
+end
+CHAT -> AS : processMessage(AssistantRequest)
+ref over AS : Interpretación y herramientas: secuencia-cu-003-001-herramientas
+AS --> CHAT : AssistantReply
+CHAT -> IN : callback: markDone(messageId, attempt)
+alt 10.a: error o reclamación perdida
+ IN --> CHAT : false / excepción
+ CHAT --> TX : excepción: rollback del turno
+ TX --> CHAT : Failed
+else 10. turno completo
+ CHAT --> TX : resultado
+ TX --> CHAT : commit de cambios y memoria
+end deactivate TX
+note over CHAT, IN
+Callback aportado por
+InboundMessageProcessor.
+La respuesta se envía después del commit;
+ver secuencia-cu-003-001-resultado.
+end note
 @enduml

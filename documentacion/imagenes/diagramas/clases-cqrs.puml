@@ -1,0 +1,85 @@
+@startuml clases-cqrs
+!pragma layout smetana
+!include _estilo.iuml
+left to right direction
+hide empty attributes
+skinparam classAttributeIconSize 0
+title Despacho de comandos, consultas y eventos (release/0.0.5)
+interface Command {
+ +requiredAccess: RequiredAccess
+ +auditTarget: AuditTarget?
+}
+interface "Query<R>" as Query {
+ +requiredAccess: RequiredAccess
+}
+interface CommandBus {
+ +dispatch(command: Command): Unit
+}
+interface QueryBus {
+ +ask<R>(query: Query<R>): R
+}
+class SimpleCommandBus {
+ +dispatch(command: Command): Unit
+}
+class SimpleQueryBus {
+ +ask<R>(query: Query<R>): R
+}
+interface "CommandHandler<C>" as CH {
+ +commandType: KClass<C>
+ +handle(command: C): Unit
+}
+interface "QueryHandler<Q, R>" as QH {
+ +queryType: KClass<Q>
+ +handle(query: Q): R
+}
+interface CommandMiddleware {
+ +handle(envelope: Envelope<Command>, next: () -> Unit): Unit
+}
+interface QueryMiddleware {
+ +handle<R>(envelope: Envelope<Query<R>>, next: () -> R): R
+}
+class AuthorizationMiddleware {
+ +handle(envelope: Envelope<Command>, next: () -> Unit): Unit
+ +handle<R>(envelope: Envelope<Query<R>>, next: () -> R): R
+}
+class AuditMiddleware {
+ +handle(envelope: Envelope<Command>, next: () -> Unit): Unit
+}
+interface EventBus {
+ +publish(events: List<DomainEvent>): Unit
+}
+class SimpleEventBus {
+ +publish(events: List<DomainEvent>): Unit
+ +deferringDelivery<T>(block: () -> T): T
+}
+interface "DomainEventSubscriber<E>" as Subscriber {
+ +on(event: E): Unit
+}
+SimpleCommandBus .up.|> CommandBus
+SimpleQueryBus .up.|> QueryBus
+SimpleCommandBus --> "0..*" CH : registro por tipo
+SimpleQueryBus --> "0..*" QH : registro por tipo
+SimpleCommandBus --> "0..*" CommandMiddleware : cadena ordenada
+SimpleQueryBus --> "0..*" QueryMiddleware : cadena ordenada
+AuthorizationMiddleware ..|> CommandMiddleware
+AuthorizationMiddleware ..|> QueryMiddleware
+AuditMiddleware ..|> CommandMiddleware
+CommandBus ..> Command
+QueryBus ..> Query
+SimpleEventBus ..|> EventBus
+SimpleEventBus --> "0..*" Subscriber : suscriptores
+note bottom of SimpleCommandBus
+ Despacho síncrono en proceso.
+ Los handlers no despachan comandos anidados.
+ Registro y middleware ocultan el enrutamiento.
+end note
+note bottom of SimpleEventBus
+ Eventos de dominio en proceso;
+ no es la cola persistente de chat.
+end note
+note bottom of AuditMiddleware
+ Registra cambios y estado previo.
+ La transacción y la entrega diferida de eventos
+ se muestran en la vista de componentes.
+end note
+@enduml

@@ -1,0 +1,57 @@
+@startuml modelo-dominio-conciliacion
+!pragma layout smetana
+!include _estilo.iuml
+hide circle
+skinparam classAttributeIconSize 0
+title Modelo de dominio — conciliación
+class "Espacio de trabajo" as Espacio
+class Cuenta {
+  nombre
+  moneda
+}
+class "Conciliación" as Conciliacion {
+  período
+  saldo inicial y final opcionales
+  estado: borrador, aplicada o descartada
+}
+class "Línea de resumen" as Linea {
+  fecha
+  descripción
+  monto
+  moneda
+  sentido
+}
+class "Elemento de conciliación" as Elemento {
+  acción: coincidir, crear, modificar, eliminar o ajustar
+  decisión: aceptada o rechazada
+  contenido propuesto
+}
+class Documento {
+  nombre
+  contenido extraído
+}
+class Asiento {
+  fecha
+  descripción
+}
+class "Recordatorio de conciliación" as Recordatorio {
+  próximo aviso
+  recurrencia
+  activo
+}
+Espacio "1" -- "0..*" Conciliacion
+Cuenta "1" -- "0..*" Conciliacion : se revisa mediante
+Documento "0..1" -- "0..*" Conciliacion : fuente
+Conciliacion "1" *-- "0..*" Linea
+Conciliacion "1" *-- "0..*" Elemento
+Linea "0..1" -- "0..*" Elemento : origina
+Elemento "0..*" -- "0..1" Asiento : compara con
+Elemento "0..*" -- "0..1" Asiento : genera al aplicar
+Cuenta "1" -- "0..1" Recordatorio
+note bottom of Conciliacion
+La variante manual puede no tener documento ni líneas.
+Mientras es borrador no modifica movimientos.
+Solo se aplican los elementos aceptados y vigentes.
+Descartar conserva los movimientos originales.
+end note
+@enduml

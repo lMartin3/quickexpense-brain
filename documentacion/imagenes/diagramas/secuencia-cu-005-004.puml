@@ -1,0 +1,30 @@
+@startuml secuencia-cu-005-004
+!include _estilo.iuml
+skinparam maxMessageSize 70
+skinparam BoxPadding 5
+title CU-005-004 · Disparar reconocimiento de un pago
+
+actor Usuario as U
+boundary "Registro / edición\nde movimiento" as UI
+participant "CommandBus" as CB
+participant "EventBus" as EV
+control "MatchRecurring\nExpenseOnJournal\nEntrySaved" as SUB
+control "MatchRecurring\nExpenseHandler" as H
+
+U -> UI : 1. registrar o modificar movimiento
+ref over UI, CB : Guardado: secuencia-cu-002-001 (o adaptador del canal)
+CB -> EV : publicación diferida de evento del asiento
+note over CB, EV : 2. el handler del asiento terminó antes de entregar el evento.
+EV -> SUB : on(JournalEntrySaved)
+SUB -> CB : dispatch(MatchRecurringExpenseCommand(journalEntryId))
+CB -> H : handle(command)
+ref over H : Búsqueda: secuencia-cu-005-004-candidatos
+H --> CB : Unit (vínculo auditado si existe)
+note over EV, H
+6.a: el bus registra un fallo del
+suscriptor;
+no invalida el asiento ya guardado.
+La transacción exterior, si existe, aún
+puede revertirse.
+end note
+@enduml

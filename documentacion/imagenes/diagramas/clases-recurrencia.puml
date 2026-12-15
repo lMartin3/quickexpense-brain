@@ -1,74 +1,69 @@
-@startuml
+@startuml clases-recurrencia
 !pragma layout smetana
 !include _estilo.iuml
-hide empty methods
+left to right direction
+hide empty attributes
 skinparam classAttributeIconSize 0
-
-package "expense.domain.entity" as pent {
-  class RecurringExpense {
-    +recurrenceRule: RecurrenceRule
-    +recurrenceEnd: RecurrenceEnd
-    +startDate: LocalDate
-    +schedule: RecurrenceSchedule
-  }
+title Reglas de recurrencia y cálculo de fechas
+class RecurrenceSchedule {
+ +rule: RecurrenceRule
+ +startDate: LocalDate
+ +end: RecurrenceEnd
+ +occurrences(from: LocalDate, to: LocalDate): List<LocalDate>
+ +isOccurrence(date: LocalDate): Boolean
 }
-
-package "expense.domain.recurrence" as prec {
-  class RecurrenceSchedule {
-    +rule: RecurrenceRule
-    +startDate: LocalDate
-    +end: RecurrenceEnd
-    +occurrences(from: LocalDate, to: LocalDate): List<LocalDate>
-    +isOccurrence(date: LocalDate): Boolean
-  }
-
-  interface RecurrenceRule <<sealed>> {
-    +interval: Int
-  }
-  class EveryNDays
-  class EveryNWeeks
-  class EveryNMonths {
-    +days: Set<MonthDay>
-  }
-  class EveryNYears {
-    +month: Month
-    +day: MonthDay
-  }
-
-  interface RecurrenceEnd <<sealed>>
-  class Never <<object>>
-  class Until {
-    +date: LocalDate
-  }
-  class AfterOccurrences {
-    +count: Int
-  }
-
-  interface MonthDay <<sealed>> {
-    +resolveIn(month: YearMonth): LocalDate
-  }
-  class Fixed {
-    +day: Int
-  }
-  class Last <<object>>
+interface RecurrenceRule <<sealed>> {
+ +interval: Int
 }
-
-EveryNDays .up.|> RecurrenceRule
-EveryNWeeks .up.|> RecurrenceRule
-EveryNMonths .up.|> RecurrenceRule
-EveryNYears .up.|> RecurrenceRule
-Never .up.|> RecurrenceEnd
-Until .up.|> RecurrenceEnd
-AfterOccurrences .up.|> RecurrenceEnd
-Fixed .up.|> MonthDay
-Last .up.|> MonthDay
-
-
-RecurringExpense *-- "1" RecurrenceRule
-RecurringExpense *-- "1" RecurrenceEnd
-RecurringExpense ..> RecurrenceSchedule : schedule
-RecurrenceSchedule o-- RecurrenceRule
-RecurrenceSchedule o-- RecurrenceEnd
-EveryNMonths o-- "1..*" MonthDay
-EveryNYears o-- "1" MonthDay
+class EveryNDays {
+ +interval: Int
+}
+class EveryNWeeks {
+ +interval: Int
+}
+class EveryNMonths {
+ +interval: Int
+ +days: Set<MonthDay>
+}
+class EveryNYears {
+ +interval: Int
+ +month: Month
+ +day: MonthDay
+}
+interface RecurrenceEnd <<sealed>>
+class Never <<object>>
+class Until {
+ +date: LocalDate
+}
+class AfterOccurrences {
+ +count: Int
+}
+interface MonthDay <<sealed>> {
+ +resolveIn(month: YearMonth): LocalDate
+}
+class Fixed {
+ +day: Int
+ +resolveIn(month: YearMonth): LocalDate
+}
+class Last <<object>> {
+ +resolveIn(month: YearMonth): LocalDate
+}
+EveryNDays ..|> RecurrenceRule
+EveryNWeeks ..|> RecurrenceRule
+EveryNMonths ..|> RecurrenceRule
+EveryNYears ..|> RecurrenceRule
+Never ..|> RecurrenceEnd
+Until ..|> RecurrenceEnd
+AfterOccurrences ..|> RecurrenceEnd
+Fixed ..|> MonthDay
+Last ..|> MonthDay
+RecurrenceSchedule --> "1" RecurrenceRule
+RecurrenceSchedule --> "1" RecurrenceEnd
+EveryNMonths --> "1..*" MonthDay
+EveryNYears --> "1" MonthDay
+note bottom of RecurrenceSchedule
+ Selección de contratos del dominio.
+ Las variantes selladas encapsulan la periodicidad;
+ intervalos y límites se validan al construirlas.
+end note
 @enduml

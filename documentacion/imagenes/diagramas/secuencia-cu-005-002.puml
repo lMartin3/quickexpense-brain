@@ -1,38 +1,41 @@
 @startuml secuencia-cu-005-002
 !include _estilo.iuml
-title CU-005-002 Confirmar u omitir el pago de un gasto recurrente
+skinparam maxMessageSize 180
+skinparam BoxPadding 5
+title CU-005-002 · Elegir ocurrencia y asiento del pago
 
-actor Usuario
-participant "Frontend (InstanceDialog,\nvía proxy de API)" as FE
-participant "RecurringExpense\nController" as CTRL
-participant "RecurringExpenseInstance\nService" as RIS
-database "PostgreSQL" as DB
+actor Usuario as U
+boundary "Detalle / editar\nocurrencia" as UI
+control "RecurringExpense\nController" as API
+control "JournalController" as JOURNAL
+participant "QueryBus" as QB
 
-Usuario -> FE : abre una ocurrencia pendiente
-Usuario -> FE : elige confirmar (monto y fecha reales) u omitir
-opt vincular con un movimiento registrado
-  Usuario -> FE : elige el asiento del libro diario
+U -> UI : 1–4. abrir ocurrencias y editar
+UI -> API : getInstances(id)
+API -> QB : ask(ListRecurringExpenseInstancesQuery(id))
+QB --> API : ocurrencias
+API --> UI : tabla
+alt 2.a: solo lectura
+ UI --> U : sin acciones de escritura
+else 5. confirmar
+ U -> UI : seleccionar Confirmada
+ UI -> JOURNAL : getAllJournalEntries(filtro de cuenta, orden reciente)
+ JOURNAL -> QB : ask(GetJournalEntriesPageQuery)
+ QB --> JOURNAL : página de asientos
+ JOURNAL --> UI : movimientos de la cuenta
+ UI -> UI : 6. filtrar con findPayment(...)
+ alt 6.a: ningún pago candidato
+  UI --> U : registrar el pago primero
+ else pago disponible
+  U -> UI : 7. elegir asiento y guardar
+  ref over UI, API : Confirmar: secuencia-cu-005-002-confirmacion
+ end
 end
-FE -> CTRL : PUT /recurring-expenses/{id}/instances/{instanceId}
-CTRL -> RIS : update(solicitud)
-RIS -> DB : leer ocurrencia
-RIS -> RIS : validar
-note right of RIS
-  la fecha estimada no cambia;
-  confirmada: requiere monto y fecha reales;
-  no confirmada: sin datos reales
+opt 3.a–c: omitir o volver a pendiente
+ ref over UI, API : secuencia-cu-005-002-estados
+end
+note over UI, API
+2.b / 3.d: alta anticipada por createInstance.
+8.c: validar calendario y unicidad.
 end note
-opt con asiento vinculado
-  RIS -> DB : verificar que el asiento sea del mismo espacio
-end
-alt validación incumplida
-  RIS --> CTRL : DomainException
-  CTRL --> FE : 400
-  FE --> Usuario : muestra el error
-else válida
-  RIS -> DB : guardar estado (CONFIRMED / SKIPPED)
-  RIS --> CTRL : ocurrencia
-  CTRL --> FE : 200
-  FE --> Usuario : actualiza la lista de ocurrencias
-end
 @enduml

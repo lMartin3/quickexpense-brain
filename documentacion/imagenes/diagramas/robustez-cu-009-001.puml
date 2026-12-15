@@ -1,0 +1,51 @@
+@startuml robustez-cu-009-001
+!include _estilo.iuml
+!pragma layout smetana
+top to bottom direction
+skinparam nodesep 15
+skinparam ranksep 20
+title CU-009-001 · Conciliar cuenta
+
+actor Usuario as U
+boundary "Nueva conciliación" as B
+boundary "Detalle de\nconciliación" as BD
+boundary "Confirmación de\naplicación /\ndescarte" as BC
+boundary "Conversación de\nTelegram" as BT
+control "Crear borrador y\nproponer ajuste" as C1
+control "Revisar propuestas\ny recalcular\ndiferencia" as C2
+control "Validar y aplicar\ncambios aceptados" as C3
+control "Descartar\nconciliación" as C4
+control "Interpretar pedido\npor chat" as C5
+entity "Cuenta" as EC
+entity "Conciliación" as ER
+entity "Elemento de\nconciliación" as EI
+entity "Asiento" as EJ
+entity "Notificación" as EN
+U -- B
+U -- BD
+U -- BC
+U -- BT
+BT -- C5 : 1.b–c
+C5 -- C1
+C5 -- C2
+C5 -- C3
+C5 -- C4
+B -- C1 : 1–4
+C1 -- EC
+C1 -- ER
+C1 -- EI
+BD -- C2 : 5–6
+C2 -- ER
+C2 -- EI
+C2 -- EJ
+BC -- C3 : 7–10
+C3 -- ER
+C3 -- EI
+C3 -- EJ
+C3 -- EC
+C3 -- EN : dar recordatorios por leídos
+C3 -- BD
+BC -- C4 : 7.b
+C4 -- ER
+C4 -- BD
+@enduml

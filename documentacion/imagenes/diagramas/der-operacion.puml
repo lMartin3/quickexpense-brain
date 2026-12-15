@@ -1,0 +1,82 @@
+@startuml
+!pragma layout smetana
+!include _estilo.iuml
+hide circle
+title Persistencia: auditoría, colas, reportes enviados y locks
+entity workspaces {
+ * id : varchar(255) <<PK>>
+}
+entity users {
+ * id : varchar(255) <<PK>>
+}
+entity audit_entries {
+ * id : varchar(255) <<PK>>
+ * workspace_id : varchar(255)
+ * occurred_at : timestamptz
+ actor_id : varchar(255)
+ * channel : varchar(255)
+ * action : varchar(255)
+ * target_type : varchar(255)
+ * target_id : varchar(255)
+ * details : text
+ assistant_run_id : varchar(255)
+}
+entity monthly_reports_sent {
+ * workspace_id : varchar(255) <<PK, FK>>
+ * month : varchar(7) <<PK>>
+ * sent_at : timestamptz
+ inflation_sent_at : timestamptz
+}
+entity inbound_chat_messages {
+ * id : varchar(255) <<PK>>
+ * platform : varchar(255)
+ * external_id : varchar(255)
+ * conversation_key : varchar(255)
+ * payload : text
+ * status : varchar(255)
+ * attempts : integer
+ * delay_notified : boolean
+ * received_at : timestamptz
+ * next_attempt_at : timestamptz
+ locked_until : timestamptz
+ processed_at : timestamptz
+ last_error : text
+}
+entity outgoing_emails {
+ * id : varchar(255) <<PK>>
+ * recipient : varchar(255)
+ * subject : varchar(1000)
+ * text_body : text
+ html_body : text
+ inline_images : text
+ attachments : text
+ * status : varchar(255)
+ * attempts : integer
+ * next_attempt_at : timestamptz
+ locked_until : timestamptz
+ sent_at : timestamptz
+ last_error : text
+}
+entity shedlock {
+ * name : varchar(64) <<PK>>
+ * lock_until : timestamp
+ * locked_at : timestamp
+ * locked_by : varchar(255)
+}
+workspaces ||--o{ monthly_reports_sent
+workspaces ||..o{ audit_entries
+users |o..o{ audit_entries : actor
+note bottom of monthly_reports_sent
+No almacena el reporte calculado: registra el envío
+y su seguimiento cuando se publica la inflación.
+end note
+note bottom of inbound_chat_messages
+UNIQUE (platform, external_id).
+La cola se recibe antes de resolver usuario/espacio.
+Sin FK hacia mensajes de la conversación.
+end note
+legend bottom
+Columnas seleccionadas. * = NOT NULL; PK = primaria; FK = foránea.
+Continua: FK real; punteada: asociación lógica sin FK.
+endlegend
+@enduml

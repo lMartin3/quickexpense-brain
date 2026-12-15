@@ -1,132 +1,89 @@
-@startuml
+@startuml clases-dominio
 !pragma layout smetana
 !include _estilo.iuml
-hide empty methods
+hide empty attributes
 skinparam classAttributeIconSize 0
-
-package "expense.domain.entity" as pent {
-  interface WorkspaceOwned {
-    +workspaceId: WorkspaceId
-  }
-
-  class Workspace {
-    +id: WorkspaceId
-    +name: Name
-    +description: Description?
-    +color: HexColor
-    +owner: UserId
-    +members: Map<UserId, WorkspaceRole>
-    +timeZone: ZoneId
-  }
-
-  enum WorkspaceRole {
-    READ_ONLY
-    MEMBER
-    ADMIN
-  }
-
-  class User {
-    +id: UserId
-    +email: Email?
-    +emailVerified: Boolean
-    +displayName: Name?
-    +createdAt: Instant
-    +lastSeenAt: Instant
-  }
-
-  class UserSettings {
-    +userId: UserId
-    +telegramId: String?
-    +defaultChatbotWorkspaceId: WorkspaceId?
-    +uiLanguage: LanguageCode?
-  }
-
-  class Account {
-    +id: AccountId
-    +name: Name
-    +description: Description?
-    +currency: CurrencyCode
-    +accountType: AccountType
-    +accountFlag: AccountFlag?
-    +categoryId: AccountCategoryId?
-    +workspaceId: WorkspaceId
-  }
-
-  enum AccountType {
-    ASSET
-    LIABILITY
-    INCOME
-    EXPENSE
-    EQUITY
-    +allowsInitialBalance: Boolean
-  }
-
-  enum AccountFlag {
-    INITIAL_BALANCE_SOURCE
-    +accountType: AccountType
-  }
-
-  class AccountCategory {
-    +id: AccountCategoryId
-    +workspaceId: WorkspaceId
-    +name: Name
-    +description: Description?
-    +hexColor: HexColor?
-  }
-
-  class JournalEntry {
-    +journalEntryId: JournalEntryId
-    +date: Instant
-    +description: Description
-    +creationDate: Instant
-    +modificationDate: Instant
-    +categoryId: JournalCategoryId?
-    +workspaceId: WorkspaceId
-  }
-
-  class Posting {
-    +id: PostingId
-    +workspaceId: WorkspaceId
-    +accountId: AccountId
-    +amount: BigDecimal
-    +isDebit: Boolean
-  }
-
-  class JournalCategory {
-    +id: JournalCategoryId
-    +workspaceId: WorkspaceId
-    +name: Name
-    +description: Description?
-    +hexColor: HexColor?
-  }
-
+title Clases de diseño: contabilidad, usuarios y espacios
+class Workspace {
+ +id: WorkspaceId
+ +name: Name
+ +owner: UserId
+ +members: Map<UserId, WorkspaceRole>
+ +timeZone: ZoneId
+ +monthlyReportEnabled: Boolean
+ +isMember(userId: UserId): Boolean
+ +permissionsOf(userId: UserId): Set<WorkspacePermission>
+ +allows(userId: UserId, permission: WorkspacePermission): Boolean
+ +addMember(userId: UserId, role: WorkspaceRole): Workspace
+ +changeRole(userId: UserId, role: WorkspaceRole): Workspace
+ +removeMember(userId: UserId): Workspace
+ +transferOwnership(newOwner: UserId): Workspace
 }
-
-
-Workspace .up.|> WorkspaceOwned
-Account .up.|> WorkspaceOwned
-AccountCategory .up.|> WorkspaceOwned
-JournalEntry .up.|> WorkspaceOwned
-Posting .up.|> WorkspaceOwned
-JournalCategory .up.|> WorkspaceOwned
-
-Workspace "*" -- "1" User : owner
-Workspace "*" -- "*" User : members
-Workspace -- WorkspaceRole
+class User {
+ +id: UserId
+ +email: Email?
+ +displayName: Name?
+ +emailVerified: Boolean
+ +createdAt: Instant
+ +lastSeenAt: Instant
+}
+class UserSettings {
+ +userId: UserId
+ +telegramId: String?
+ +defaultChatbotWorkspaceId: WorkspaceId?
+ +allowAiAssistantWriteAccess: Boolean
+ +uiLanguage: LanguageCode?
+ +telegramUsername: String?
+ +telegramFirstName: String?
+ +withTelegram(\nchatId: String, username: String?,\nfirstName: String?): UserSettings
+ +withoutTelegram(): UserSettings
+}
+class Account {
+ +id: AccountId
+ +workspaceId: WorkspaceId
+ +name: Name
+ +description: Description?
+ +currency: CurrencyCode
+ +accountType: AccountType
+ +accountFlag: AccountFlag?
+ +categoryId: AccountCategoryId?
+ +update(\nname: Name?, description: Description?,\ncategoryId: AccountCategoryId?): Account
+}
+class JournalEntry {
+ +journalEntryId: JournalEntryId
+ +workspaceId: WorkspaceId
+ +date: Instant
+ +description: Description
+ +categoryId: JournalCategoryId?
+ +postings: List<Posting>
+ +stamp: AuditStamp?
+}
+class Posting {
+ +id: PostingId
+ +workspaceId: WorkspaceId
+ +accountId: AccountId
+ +amount: BigDecimal
+ +isDebit: Boolean
+}
+class AccountCategory <<referencia>>
+class JournalCategory <<referencia>>
+class JournalEntryValidator <<referencia>>
+Workspace "0..*" -- "1" User : propietario
+Workspace "0..*" -- "0..*" User : miembros con rol
 User "1" -- "0..1" UserSettings
-UserSettings "*" -- "0..1" Workspace : defaultChatbotWorkspaceId
-
-Workspace "1" *-- "*" Account
-Workspace "1" *-- "*" AccountCategory
-Workspace "1" *-- "*" JournalCategory
-Workspace "1" *-- "*" JournalEntry
-
-Account "*" -- "0..1" AccountCategory
-Account -- AccountType
-Account -- AccountFlag
-JournalEntry "1" *-- "2..*" Posting : postings
-Posting "*" -- "1" Account
-JournalEntry "*" -- "0..1" JournalCategory
-
+UserSettings "0..*" --> "0..1" Workspace : espacio chatbot
+Workspace "1" -- "0..*" Account
+Workspace "1" -- "0..*" JournalEntry
+JournalEntry "1" *-- "2..*" Posting
+Posting "0..*" --> "1" Account
+Account "0..*" --> "0..1" AccountCategory
+JournalEntry "0..*" --> "0..1" JournalCategory
+JournalEntryValidator ..> JournalEntry : valida partida doble
+note bottom of JournalEntry
+ Constructor exige al menos dos imputaciones.
+ Las demás reglas contables se verifican en
+ JournalEntryValidator (clases-aplicacion).
+ Propiedades val públicas; no se inventan setters.
+ Se omiten fábricas, copy y operaciones generadas.
+end note
 @enduml
-

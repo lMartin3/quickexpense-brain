@@ -9,3 +9,6 @@ skinparam sequenceMessageAlign left
 skinparam sequenceReferenceBackgroundColor white
 skinparam maxMessageSize 120
 hide footbox
+
+' Fondo explícito para exportación SVG/PDF y lectura en temas oscuros.
+skinparam backgroundColor white

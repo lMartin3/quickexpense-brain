@@ -1,34 +1,36 @@
 @startuml secuencia-cu-005-001
 !include _estilo.iuml
-title CU-005-001 Gestionar gasto recurrente (alta)
+skinparam maxMessageSize 260
+skinparam BoxPadding 5
+title CU-005-001 · Consulta, creación y eliminación
 
-actor Usuario
-participant "Frontend\n(vía proxy de API)" as FE
-participant "RecurringExpense\nController" as CTRL
-participant "RecurringExpense\nService" as RES
-participant "RecurringExpense\nMaterializer" as MAT
-database "PostgreSQL" as DB
+actor Usuario as U
+boundary "Gastos recurrentes\n/ formulario" as UI
+control "RecurringExpense\nController" as API
+participant "QueryBus" as QB
+participant "CommandBus" as CB
 
-Usuario -> FE : completa monto, cuenta, frecuencia y fecha de inicio
-FE -> CTRL : POST /recurring-expenses
-CTRL -> RES : create(solicitud)
-activate RES
-alt con carga retroactiva
-  RES -> RES : materializar desde la fecha de inicio
-else sin carga retroactiva
-  RES -> MAT : today(espacio)
-  MAT --> RES : fecha actual en la zona horaria del espacio
+U -> UI : 1. abrir Gastos recurrentes
+UI -> API : getRecurringExpenses(page, size, sort, search)
+API -> QB : ask(GetRecurringExpensesPageQuery)
+QB --> API : página o lista vacía (2.b)
+API --> UI : 2. lista
+opt 2.a / 2.c–d: buscar o abrir detalle
+ UI -> API : getRecurringExpenses(...) / getRecurringExpenseById(id)
+ API -> QB : ask(consulta de página o detalle)
+ QB --> API : datos o no encontrado
+ API --> UI : mostrar resultado
 end
-RES -> DB : guardar gasto recurrente
-RES -> MAT : reconcile(gasto, desde)
-group reconcile («include» CU-005-003)
-  MAT -> MAT : calcular fechas hasta hoy + días de anticipación
-  MAT -> DB : borrar ocurrencias PENDING que el cronograma ya no genera
-  MAT -> DB : crear las ocurrencias PENDING faltantes
-  MAT -> DB : actualizar materializedUntil
+alt 2.e: solo lectura
+ UI --> U : consultar sin acciones de escritura
+else 3–8. crear
+ U -> UI : completar datos y guardar
+ ref over UI, API : Alta: secuencia-cu-005-001-alta
 end
-RES --> CTRL : gasto recurrente
-deactivate RES
-CTRL --> FE : 200
-FE --> Usuario : muestra el gasto y sus próximas ocurrencias
+opt 3.a–b: editar, pausar o reactivar
+ ref over UI, API : secuencia-cu-005-001-modificacion
+end
+opt 3.c–d: eliminar o cancelar
+ ref over UI, API : secuencia-cu-005-001-baja
+end
 @enduml

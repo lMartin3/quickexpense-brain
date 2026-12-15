@@ -1,0 +1,28 @@
+@startuml secuencia-cu-005-003-generacion
+!include _estilo.iuml
+skinparam maxMessageSize 220
+skinparam BoxPadding 5
+title CU-005-003 · Generar fechas nuevas (2–4)
+
+control "RecurringExpense\nMaterializer" as MAT
+participant "RecurringExpense\nRepository" as R
+participant "RecurringExpense\nInstanceRepository" as IR
+
+MAT -> R : findAllActiveIds()
+R --> MAT : IDs activos
+loop por gasto, transacción propia
+ MAT -> MAT : materializeDue(id)
+ MAT -> R : findByIdForUpdate(id)
+ R --> MAT : gasto bloqueado y actualizado
+ alt 3.a: inactivo / horizonte cubierto / sin fechas
+  MAT -> MAT : continuar sin duplicar
+ else fechas nuevas hasta hoy local + leadDays
+  MAT -> IR : saveMissing(instances, notify=true)
+  MAT -> R : save(expense.copy(materializedUntil=...))
+ end
+ note over MAT, R
+4.a: si falla, rollback solo de este gasto;
+continuar y reintentar en la próxima ejecución.
+ end note
+end
+@enduml

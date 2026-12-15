@@ -21,12 +21,13 @@ Requiere `pandoc`, `xelatex` y `latexmk` (en Arch: `pandoc-cli` y los paquetes `
 1. De cada `.md` de `documentacion/` se toma **solo la sección `## Respuesta`**. El título del punto sale del frontmatter (`punto` y `titulo`).
 2. Los puntos con `estado: pendiente` o sin respuesta se omiten, salvo con `--con-pendientes`. La ficha de seguimiento y la descripción del documento siempre se incluyen.
 3. Los archivos que empiezan con `_` (guías, relevamientos) no se compilan.
-   - **Casos de uso:** cada uno es un archivo `10 - Solución Tecnológica/casos-de-uso/CU-*.md`. Los que no están pendientes se agregan debajo de 10.5.3, ordenados por ID, con el título armado desde `id` y `nombre` del frontmatter. El índice de 10.5.2 (identificación, nombre y página) se genera solo con esos mismos archivos.
+   - **Casos de uso:** cada uno es un archivo `10 - Solución Tecnológica/casos-de-uso/CU-*.md`. Los que no están pendientes se agregan debajo de 10.5.2 (Especificaciones de casos de uso), ordenados por ID, con el título armado desde `id` y `nombre` del frontmatter. Aparecen en el índice general (nivel 4).
+   - Las subcarpetas (por ejemplo, `10 - Solución Tecnológica/_descartados/`) no se compilan.
 4. La carátula se arma con la tabla de `00 - Preliminares/Carátula.md`.
 5. La conversión de Markdown a LaTeX la hace pandoc con los filtros de `herramientas/latex/`:
    - `respuesta.lua`: extrae la respuesta;
    - `caratula.lua`: arma la carátula.
-6. Los títulos de los capítulos y de los subtítulos intermedios (2.1, 6.4, etc.) están definidos en `compilar.sh`.
+6. Los títulos de los capítulos y de los subtítulos intermedios (2.1, 6.4, 10.6, 10.6.2, etc.) están definidos en `compilar.sh`. Un subtítulo intermedio se emite solo si el punto no tiene su propio `.md` con respuesta. Los del capítulo 10 siguen `fuentes/consigna-propia.md`.
 7. `latex/main.tex` es la plantilla con el formato de la consigna: títulos en Arial Bold 14/13/11, cuerpo en Arial 11 justificado, encabezado con el logo, el proyecto y el autor, y pie "Página N de M". Si Arial no está instalada se usa Liberation Sans, que tiene las mismas métricas (`paru -S ttf-ms-fonts` instala Arial).
 8. `latex/generado/` se regenera en cada compilación: no editarlo a mano.
 9. **Citas en APA 7:** las fuentes están en el frontmatter de `documentacion/_Referencias.md` y se citan con `[@clave]` en las secciones Respuesta. El contenido se convierte en un solo paso con `pandoc --citeproc` y el estilo `herramientas/latex/apa.csl` (oficial de CSL); la lista de referencias se arma sola en 11.3 con las fuentes citadas. Si una cita no existe en `_Referencias.md`, la compilación falla y la muestra.

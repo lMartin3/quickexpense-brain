@@ -1,71 +1,58 @@
-@startuml
+@startuml clases-aplicacion
 !pragma layout smetana
 !include _estilo.iuml
+left to right direction
 hide empty attributes
 skinparam classAttributeIconSize 0
-
-package "web.application.controller" as pctl {
-  class JournalController {
-    +createJournalEntry(request
-    +updateJournalEntry(id, request)
-    +getAllJournalEntries(
-    +getJournalEntryById(id
-    +deleteJournalEntryById(id
-  }
+title Registro contable: adaptador, comando y puertos
+class JournalController {
+ +createJournalEntry(\nrequest: CreateJournalEntryRequest): ResponseEntity<Any>
+ +updateJournalEntry(\nid: JournalEntryId,\nrequest: UpdateJournalEntryRequest): ResponseEntity<Any>
+ +deleteJournalEntryById(id: JournalEntryId): ResponseEntity<Any>
 }
-
-package "expense.application" as papp {
-  class JournalEntryService {
-    +createJournalEntry(request): JournalEntry
-    +updateJournalEntry(id, request): JournalEntry
-    +listAllJournalEntries(): List<JournalEntry>
-    +findJournalEntryById(id): JournalEntry
-    +deleteJournalEntryById(id)
-  }
+interface CommandBus <<referencia>>
+interface QueryBus <<referencia>>
+class CreateJournalEntryCommand {
+ +id: JournalEntryId
+ +request: CreateJournalEntryRequest
 }
-
-package "expense.domain.service" as pds {
-  interface UserContextProvider {
-    +getCurrentUserWorkspaceId(): WorkspaceId?
-  }
+class CreateJournalEntryHandler {
+ +handle(command: CreateJournalEntryCommand): Unit
 }
-
-package "expense.domain.repository" as prepo {
-  interface BaseWorkspaceEntityRepository<T, I> {
-    +findAllByWorkspaceId(workspaceId): List<T>
-    +findById(id: I): T?
-    +deleteById(id: I)
-    +save(entity: T): T
-  }
-  interface JournalEntryRepository {
-    +getBalanceForAccountId(accountId): BigDecimal
-    +getBalanceAt(accountId, date): BigDecimal
-    +getByCategoryId(categoryId): List<JournalEntry>
-    +getByAccountId(accountId): List<JournalEntry>
-  }
-  interface AccountRepository {
-    +findByAccountCategoryId(accountCategoryId): List<Account>
-    +findByFlagAndCurrencyCode(flag, currency, workspaceId): Account?
-  }
+class JournalEntryValidator {
+ +verify(entry: JournalEntry): Unit
 }
-
-package "web.infrastructure.persistence" as ppers {
-  class JournalEntrySQLRepository
-  class AccountSQLRepository
+interface "BaseWorkspaceEntityRepository<T, I>" as Base {
+ +findById(id: I): T?
+ +findAllByWorkspaceId(workspaceId: WorkspaceId): List<T>
+ +save(entity: T): T
+ +deleteById(id: I): Unit
 }
-
-JournalController --> JournalEntryService
-JournalEntryService --> JournalEntryRepository
-JournalEntryService --> AccountRepository
-JournalEntryService --> UserContextProvider
-
-
-JournalEntryRepository -up-|> BaseWorkspaceEntityRepository
-AccountRepository -up-|> BaseWorkspaceEntityRepository
-
-JournalEntrySQLRepository .up.|> JournalEntryRepository
-AccountSQLRepository .up.|> AccountRepository
-
-
-JournalEntryRepository -[hidden]down- AccountRepository
+interface JournalEntryRepository <<contrato seleccionado>> {
+ +getBalanceForAccountId(accountId: AccountId): BigDecimal
+ +getBalanceAt(accountId: AccountId, date: Instant): BigDecimal
+}
+interface AccountRepository <<contrato seleccionado>>
+class JournalEntrySQLRepository <<adaptador JPA>>
+class AccountSQLRepository <<adaptador JPA>>
+interface EventBus <<referencia>>
+class JournalEntry <<referencia>>
+JournalController --> CommandBus
+JournalController --> QueryBus
+JournalController ..> CreateJournalEntryCommand : crea
+CreateJournalEntryHandler ..> CreateJournalEntryCommand : maneja
+CreateJournalEntryHandler --> JournalEntryValidator
+CreateJournalEntryHandler --> JournalEntryRepository
+CreateJournalEntryHandler --> EventBus : publica JournalEntrySaved
+JournalEntryValidator --> AccountRepository
+CreateJournalEntryHandler ..> JournalEntry : construye
+JournalEntryRepository --|> Base
+AccountRepository --|> Base
+JournalEntrySQLRepository ..|> JournalEntryRepository
+AccountSQLRepository ..|> AccountRepository
+note bottom of CreateJournalEntryHandler
+ El bus selecciona el handler por commandType.
+ Validación contable en JournalEntryValidator;
+ persistencia detrás de puertos de expense.
+end note
 @enduml

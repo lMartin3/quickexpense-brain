@@ -1,0 +1,44 @@
+@startuml secuencia-cu-003-001-extraccion
+!include _estilo.iuml
+skinparam maxMessageSize 260
+skinparam BoxPadding 5
+title CU-003-001 · Descargar y extraer contenido
+
+control "TelegramChat\nIntegration" as INT
+participant "TelegramFileService" as FILE
+control "DocumentProcessing\nService" as DPS
+participant "DocumentProcessor\n(según tipo)" as PROC
+participant "SummaryService" as SUM
+
+loop 5. por adjunto
+ INT -> FILE : downloadFile(attachmentId)
+ alt descarga fallida
+  FILE --> INT : null / excepción
+  note over INT : 10.a: lanzar error para reintentar con el adjunto.
+ else descargado
+  FILE --> INT : bytes
+  INT -> DPS : processDocument(workspaceId, filename, mimeType, bytes, timestamp, language)
+  DPS -> PROC : process(bytes, mimeType, language)
+  PROC --> DPS : Result del texto
+  opt contenido legible
+   DPS -> SUM : summarize(content)
+   SUM --> DPS : resumen
+  end
+  DPS --> INT : Document (contenido nulo si ilegible)
+ end
+end
+note over DPS, PROC
+PDF: PdfService; audio:
+VoiceProcessingService;
+imagen: ImageProcessingService.
+La extracción no guarda el documento.
+end note
+note over INT, DPS
+5.b: conservar el adjunto ilegible y
+avisarlo.
+6.a: con solo lectura se interpreta sin
+almacenar.
+El turno guarda mediante
+SaveDocumentCommand.
+end note
+@enduml

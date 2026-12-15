@@ -1,0 +1,51 @@
+@startuml robustez-cu-007-002
+!include _estilo.iuml
+!pragma layout smetana
+top to bottom direction
+skinparam nodesep 15
+skinparam ranksep 20
+title CU-007-002 · Consultar reporte de gastos
+
+actor Usuario as U
+actor "API de indicadores" as A
+boundary "Informes" as B
+boundary "Descarga de PDF" as PDF
+boundary "Interfaz de\nindicadores" as BI
+control "Elegir período y\ngenerar informe" as C1
+control "Comparar gastos e\ninflación" as C2
+control "Presentar informe" as C3
+control "Preparar PDF" as C4
+entity "Espacio de trabajo" as EW
+entity "Período" as EP
+entity "Asiento" as EJ
+entity "Cuenta" as EC
+entity "Categoría de\ncuenta" as EK
+entity "Categoría de\nmovimiento" as EK2
+entity "Gasto recurrente" as ER
+entity "Ocurrencia de\ngasto recurrente" as EO
+entity "Índice de\ninflación" as EI
+entity "Reporte de gastos" as EF
+U -- B
+U -- PDF
+A -- BI
+B -- C1 : 1, 10–11
+C1 -- EW
+C1 -- EP
+C1 -- C2 : 2–3, 5–9
+C2 -- EJ
+C2 -- EC
+C2 -- EK
+C2 -- EK2
+C2 -- ER
+C2 -- EO
+C2 -- BI
+C2 -- EI
+C2 -- EF
+C2 -- C3
+C3 -- EF
+C3 -- B : 4–9
+B -- C4 : 12
+C4 -- C1 : regenerar período
+C4 -- EF
+C4 -- PDF : 13
+@enduml

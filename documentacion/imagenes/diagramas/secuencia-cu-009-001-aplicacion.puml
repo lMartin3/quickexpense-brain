@@ -1,0 +1,41 @@
+@startuml secuencia-cu-009-001-aplicacion
+!include _estilo.iuml
+skinparam maxMessageSize 180
+skinparam BoxPadding 5
+title CU-009-001 · Aplicar todos los cambios o ninguno (10)
+
+participant "CommandBus" as CB
+participant "QueryBus" as QB
+participant "Reconciliation\nRepository" as R
+control "Reconciliation\nService" as S
+control "GetReconciliation\nApplyPlanHandler" as PLAN
+control "Complete\nReconciliation\nHandler" as END
+participant "EventBus" as EV
+
+group transacción única
+ S -> QB : ask(GetReconciliationApplyPlanQuery(id))
+ QB -> PLAN : handle(query)
+ alt 10.a: conciliación cerrada / base modificada (CU-009-002, 9.a)
+  PLAN --> QB : excepción
+  QB --> S : error; no ejecutar cambios
+ else plan válido
+  PLAN --> QB : plan aceptado y ajuste
+  QB --> S : ReconciliationApplyPlan
+  loop operación aceptada
+   S -> CB : dispatch(Create/Update/DeleteJournalEntryCommand)
+   ref over CB : Validación y auditoría: secuencia-cu-002-001
+  end
+  S -> CB : dispatch(CompleteReconciliationCommand(id, createdEntries, adjustment))
+  CB -> END : handle(command)
+  END -> R : save(reconciliation.markApplied(...))
+  END -> EV : publish(AccountReconciled)
+ end
+end
+note over S, EV
+10.b: si falla un movimiento, rollback de
+todo.
+Tras éxito,
+MarkReconciliationRemindersRead.on(event)
+marca los avisos como leídos.
+end note
+@enduml

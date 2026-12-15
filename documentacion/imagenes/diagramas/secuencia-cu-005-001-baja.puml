@@ -1,0 +1,22 @@
+@startuml secuencia-cu-005-001-baja
+!include _estilo.iuml
+skinparam maxMessageSize 110
+skinparam BoxPadding 5
+title CU-005-001 · Confirmar o cancelar eliminación (3.c–d)
+
+actor Usuario as U
+boundary "Gastos recurrentes\n/ formulario" as UI
+control "RecurringExpense\nController" as API
+participant "CommandBus" as CB
+
+U -> UI : Eliminar
+ UI --> U : confirmar alcance
+ alt confirma
+  UI -> API : deleteRecurringExpense(id)
+  API -> CB : dispatch(DeleteRecurringExpenseCommand(id))
+  CB --> API : Unit
+  API --> UI : eliminado; asientos conservados
+ else cancela
+  UI --> U : sin cambios
+ end
+@enduml

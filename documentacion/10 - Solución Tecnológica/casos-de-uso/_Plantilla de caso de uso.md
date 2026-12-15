@@ -8,20 +8,22 @@ estado: pendiente
 
 <!--
 Plantilla: copiá este archivo como `CU-CCC-XXX Nombre.md` para cada caso de uso.
-Combina los campos de la consigna (10.5.3.1 a 10.5.3.14) con el formato de ficha en tabla del trabajo de 3.er año.
+Combina los campos de la ficha de la consigna propia (10.5.2, que toma los de la consigna original 10.5.3.1 a 10.5.3.14) con el formato de ficha en tabla del trabajo de 3.er año.
 Los textos entre corchetes son guías; reemplazalos por el contenido.
 
 Convenciones:
 - ID: CU-CCC-XXX (CCC = número de componente, XXX = número de caso de uso dentro del componente).
-- Requerimientos: los ID de 10.4.2 (RF-XX / RNF-XX) que cubre el caso de uso.
+- Requerimientos: los ID de 10.4.2 (RF-XX) y 10.4.3 (RNF-XX) que cubre el caso de uso.
 - Actores en los pasos: "Usuario", "Sistema" (incluye al asistente de IA, que es parte de la solución) y, cuando intervienen, los
-  servicios externos por su nombre ("Telegram", "API de Anthropic", "API de transcripción", "API del IPC").
-- El escenario principal describe qué hace cada actor, no cómo lo resuelve el sistema por dentro (consigna 10.5.3.12).
+  servicios externos por su nombre ("Telegram", "API de Anthropic", "API de transcripción", "API de indicadores", "Keycloak", "Servidor de correo").
+  Los procesos programados se inician con el actor "Tiempo".
+- El escenario principal describe qué hace cada actor, no cómo lo resuelve el sistema por dentro (consigna propia 10.5.2, escenario principal de éxito).
 - Caminos alternativos: se numeran con el paso donde se desvían y una letra (4.a, 4.b...). Sus pasos siguen como 4.a.1, 4.a.2...
   El último paso indica cómo termina: "Vuelve al paso N" o "Fin del caso de uso". Los errores también van acá.
 - La cantidad de guiones de la fila separadora fija el ancho relativo de cada columna en el PDF: no la cambies.
 - En las tablas, cada celda es una sola línea: para enumerar dentro de una celda, separá con punto y coma.
 - Solo se compila lo que está debajo de "## Respuesta". El título se arma con `id` y `nombre` del frontmatter.
+- Prototipo: las pantallas se reúnen en 10.5.4; la ficha muestra las que usa el caso de uso.
 - Imágenes: en `documentacion/imagenes/`, enlazadas con la ruta relativa `../../imagenes/...` (al compilar se buscan por nombre).
 -->
 

@@ -1,0 +1,36 @@
+@startuml secuencia-cu-009-002
+!include _estilo.iuml
+skinparam maxMessageSize 260
+skinparam BoxPadding 5
+title CU-009-002 · Elegir resumen y preparar el borrador
+
+actor Usuario as U
+boundary "Nueva conciliación\nSubir un archivo /\nPegar texto" as UI
+control "Reconciliation\nController" as API
+control "Reconciliation\nService" as S
+
+U -> UI : 1–2. archivo o texto; Leer resumen
+UI -> API : createReconciliationFromStatement(accountId, file, text, periodStart, periodEnd)
+API -> S : createFromStatement(accountId, file, text, periodStart, periodEnd)
+note over S
+1.a: origen exclusivo, tamaño y permiso de
+escritura.
+Cuenta y contexto se leen mediante QueryBus.
+end note
+ref over S : Extracción: secuencia-cu-009-002-extraccion
+alt 3.a / 4.a: resumen ilegible o extracción fallida
+ S --> API : excepción; sin guardar borrador ni documento
+ API --> UI : informar error; corregir origen
+else extracción válida
+ ref over S : Comparación y guardado: secuencia-cu-009-002-comparacion
+ alt 5.a: exceso de líneas o falta de período y líneas
+  S --> API : rollback; sin borrador ni documento
+  API --> UI : motivo de rechazo
+ else guardado
+  S --> API : ReconciliationId
+  API --> UI : 6. borrador consultado con QueryBus
+  UI --> U : saldo, diferencia y propuestas
+  ref over UI, S : 7–9. revisar/aplicar: secuencia-cu-009-001
+ end
+end
+@enduml

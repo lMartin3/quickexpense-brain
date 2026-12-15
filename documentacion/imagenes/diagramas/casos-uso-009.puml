@@ -1,0 +1,29 @@
+@startuml casos-uso-009
+!pragma layout smetana
+!include _estilo.iuml
+left to right direction
+title Diagrama general — Conciliación
+actor Usuario as U
+actor "Tiempo" as T
+actor "API de Anthropic" as IA
+actor "Servidor de correo" as MAIL
+actor "Servicio de push del navegador" as PUSH
+actor "Telegram" as TG
+rectangle "Quickexpense — Conciliación" {
+usecase "CU-009-001\nConciliar cuenta" as CU009001
+usecase "CU-009-002\nConciliar cuenta con un\nresumen bancario o de tarjeta" as CU009002
+usecase "CU-009-003\nRecordar conciliación de\ncuenta" as CU009003
+}
+U -- CU009001
+CU009001 -- TG
+CU009001 -- IA
+U -- CU009002
+CU009002 -- TG
+CU009002 -- IA
+U -- CU009003
+T -- CU009003
+CU009003 -- TG
+CU009003 -- MAIL
+CU009003 -- PUSH
+CU009002 ..> CU009001 : <<extend>>\nOrigen de la conciliación:\narchivo o texto
+@enduml

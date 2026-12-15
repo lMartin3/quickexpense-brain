@@ -1,58 +1,70 @@
-@startuml
+@startuml clases-chat
 !pragma layout smetana
 !include _estilo.iuml
 hide empty attributes
-left to right direction
 skinparam classAttributeIconSize 0
-
-package "web.application.controller" as pctl {
-  class TelegramWebhookController {
-    +handleUpdate(messageStr)
-  }
+title Recepción persistente y procesamiento del chat
+class TelegramWebhookController {
+ +handleUpdate(secretToken: String?, messageStr: String): ResponseEntity<Void>
 }
-
-package "web.application.service.chat.telegram" as ptg {
-  class TelegramUpdateHandler {
-    +handle(updateJson)
-  }
-  class TelegramChatIntegration
+class TelegramUpdateHandler {
+ +handle(updateJson: String): Unit
 }
-
-package "web.application.service.chat" as pchat {
-  class ChatService {
-    +routeAndProcessInboundMessage(incoming)
-    +sendMessage(outgoing)
-  }
-  interface ChatIntegration {
-    +supports(): ChatPlatform
-    +process(incoming)
-    +send(outbound)
-  }
-  class ProcessedMessageAndAttachments {
-    +message: ChatMessage
-    +attachments: Map<Document, ByteArray>
-  }
+class InboundMessageQueue {
+ +enqueue(\nplatform: ChatPlatform, externalId: String,\nconversationKey: String, payload: String): Unit
 }
-
-package "web.domain.chat.exchange" as pex {
-  interface InboundChatMessage
-  class InboundTelegramChatMessage
-  class OutboundChatMessage
+interface InboundMessageInbox <<contrato seleccionado>> {
+ +enqueue(\nplatform: ChatPlatform, externalId: String,\nconversationKey: String, payload: String): Boolean
+ +claim(limit: Int, lease: Duration): List<InboxMessage>
+ +markDone(id: String, attempt: Int): Boolean
+ +markRejected(id: String, attempt: Int, reason: String?): Boolean
+ +scheduleRetry(\nid: String, attempt: Int, delay: Duration,\nerror: String?, delayNotified: Boolean): Boolean
 }
-
-class DocumentProcessingService
-class DocumentService
-class AssistantService
-
+class InboundMessageDispatcher {
+ +dispatch(): Unit
+}
+class InboundMessageProcessor {
+ +processDue(): Int
+ +process(message: InboxMessage): Unit
+}
+class ChatService {
+ +processInboundMessage(\nincoming: InboundChatMessage,\ninTurnTransaction: () -> Unit): InboundMessageResult
+ +sendMessage(outgoing: OutboundChatMessage): Result<Unit>
+ +replyTo(incoming: InboundChatMessage, text: String): Result<Unit>
+}
+interface ChatIntegration <<contrato seleccionado>> {
+ +supports(): ChatPlatform
+ +parse(payload: String): InboundChatMessage
+ +process(incoming: InboundChatMessage): Result<ProcessedMessageAndAttachments>
+ +send(outbound: OutboundChatMessage): Result<Unit>
+}
+class ProcessedMessageAndAttachments {
+ +message: ChatMessage
+ +attachments: Map<Document, ByteArray>
+ +assistantRun: AssistantRunReport?
+}
+class AssistantService <<referencia>>
+class DocumentProcessingService <<referencia>>
+interface CommandBus <<referencia>>
+interface ChatMessageRepository <<referencia>>
 TelegramWebhookController --> TelegramUpdateHandler
-TelegramUpdateHandler --> ChatService
-TelegramUpdateHandler ..> InboundTelegramChatMessage : deserializa
-InboundTelegramChatMessage .up.|> InboundChatMessage
-TelegramChatIntegration .up.|> ChatIntegration
-ChatService "1" o-- "*" ChatIntegration : routingTable
-ChatService ..> ProcessedMessageAndAttachments
-ChatService ..> OutboundChatMessage
-ChatService --> DocumentService
-ChatService --> DocumentProcessingService
+TelegramUpdateHandler --> InboundMessageQueue
+InboundMessageQueue --> InboundMessageInbox : persiste y deduplica
+InboundMessageDispatcher --> InboundMessageInbox
+InboundMessageDispatcher --> InboundMessageProcessor
+InboundMessageProcessor --> InboundMessageInbox : finaliza o reintenta
+InboundMessageProcessor --> ChatService
+InboundMessageProcessor --> "1..*" ChatIntegration : parsea
+ChatService --> "1..*" ChatIntegration : routingTable
 ChatService --> AssistantService
+ChatService --> DocumentProcessingService
+ChatService --> CommandBus : SaveDocumentCommand
+ChatService --> ChatMessageRepository
+ChatIntegration ..> ProcessedMessageAndAttachments
+note bottom of InboundMessageProcessor
+ markDone se ejecuta dentro de la transacción
+ del turno; las respuestas se envían después.
+ Inbox y eventos del bus son mecanismos distintos.
+end note
+TelegramWebhookController -[hidden]down-> InboundMessageDispatcher
 @enduml

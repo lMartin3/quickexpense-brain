@@ -1,57 +1,40 @@
-@startuml
+@startuml clases-herramientas
 !pragma layout smetana
 !include _estilo.iuml
 hide empty attributes
-left to right direction
 skinparam classAttributeIconSize 0
-
-package "web.application.service.ai.user" as pu {
-  class AssistantService
-  class ReadAiToolAdapter {
-    +getAccounts(toolContext): List<Account>
-    +getAccountBalances(toolContext): Map<String, BigDecimal>
-    +getAccountJournalEntries(toolContext): List<JournalEntry>
-    +getJournalEntryCategories(toolContext): List<JournalCategory>
-    +getRecurringExpenses(toolContext): List<RecurringExpenseResponse>
-    +getRecurringExpenseInstances(request, toolContext)
-  }
-  class WriteAiToolAdapter {
-    +createAccount(request, toolContext): Account
-    +createJournalEntry(request, toolContext): JournalEntry
-    +updateJournalEntry(request, toolContext): JournalEntry
-    +createRecurringExpense(request, toolContext): RecurringExpenseResponse
-    +updateRecurringExpenseInstance(request, toolContext)
-  }
+title Herramientas del asistente y acceso a casos de uso
+class AssistantService <<referencia>>
+class ReadAiToolAdapter <<contrato seleccionado>> {
+ +getAccounts(toolContext: ToolContext): List<Account>
 }
-
-package "web.infrastructure.config" as pcfg {
-  class AiToolSecurityAspect {
-    +wrapWithSecurityContext(joinPoint): Any?
-  }
+class WriteAiToolAdapter <<contrato seleccionado>> {
+ +createJournalEntry(\nrequest: CreateJournalEntryAiRequest,\ntoolContext: ToolContext): JournalEntry
 }
-
-package "expense.application" as pa {
-  class JournalEntryService {
-    +createJournalEntry(request): JournalEntry
-  }
-  class AccountService
+class AiToolSecurityAspect {
+ +wrapWithSecurityContext(joinPoint: ProceedingJoinPoint): Any?
 }
-
-package "expense.application.recurring" as pr {
-  class RecurringExpenseService
-  class RecurringExpenseInstanceService
+interface QueryBus <<referencia>>
+interface CommandBus <<referencia>>
+interface ReconciliationOperations {
+ +createFromDocumentOrText(\naccountId: AccountId, documentId: DocumentId?,\ntext: String?, periodStart: LocalDate?,\nperiodEnd: LocalDate?): ReconciliationId
+ +apply(id: ReconciliationId): Unit
 }
-
+class UserWorkspaceCache <<referencia>>
 AssistantService --> ReadAiToolAdapter
 AssistantService --> WriteAiToolAdapter
+ReadAiToolAdapter --> QueryBus
+WriteAiToolAdapter --> QueryBus
+WriteAiToolAdapter --> CommandBus
+WriteAiToolAdapter --> ReconciliationOperations
 AiToolSecurityAspect ..> ReadAiToolAdapter : intercepta @Tool
 AiToolSecurityAspect ..> WriteAiToolAdapter : intercepta @Tool
-ReadAiToolAdapter --> JournalEntryService
-ReadAiToolAdapter --> AccountService
-ReadAiToolAdapter --> RecurringExpenseService
-ReadAiToolAdapter --> RecurringExpenseInstanceService
-WriteAiToolAdapter --> JournalEntryService
-WriteAiToolAdapter --> AccountService
-WriteAiToolAdapter --> RecurringExpenseService
-WriteAiToolAdapter --> RecurringExpenseInstanceService
+AiToolSecurityAspect --> UserWorkspaceCache
+note bottom of WriteAiToolAdapter
+ La escritura usa comandos y la lectura consultas.
+ Conciliación delega su orquestación de extracción
+ y aplicación en ReconciliationOperations.
+ Se muestran operaciones seleccionadas;
+ no es el catálogo completo de herramientas.
+end note
 @enduml

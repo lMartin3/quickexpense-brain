@@ -1,0 +1,27 @@
+@startuml casos-uso-007
+!pragma layout smetana
+!include _estilo.iuml
+left to right direction
+title Diagrama general — Reportes
+actor Usuario as U
+actor "Tiempo" as T
+actor "API de indicadores" as IND
+actor "Servidor de correo" as MAIL
+actor "Telegram" as TG
+rectangle "Quickexpense — Reportes" {
+usecase "CU-007-001\nConsultar evolución de saldos" as CU007001
+usecase "CU-007-002\nConsultar reporte de gastos" as CU007002
+usecase "CU-007-003\nEnviar el reporte mensual\nautomáticamente" as CU007003
+}
+U -- CU007001
+U -- CU007002
+CU007002 -- IND
+T -- CU007003
+CU007003 -- TG
+CU007003 -- IND
+CU007003 -- MAIL
+note bottom of CU007003
+Proceso programado que reutiliza el cálculo.
+No extiende la consulta interactiva.
+end note
+@enduml

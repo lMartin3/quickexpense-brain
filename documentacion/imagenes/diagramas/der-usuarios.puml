@@ -1,6 +1,7 @@
 @startuml
 !pragma layout smetana
 !include _estilo.iuml
+title Persistencia: identidad, espacios, documentos y chat (selección)
 hide circle
 
 entity users {
@@ -19,6 +20,9 @@ entity user_settings {
   telegram_id : varchar(255) <<UQ>>
   default_chatbot_workspace_id : varchar(255)
   ui_language : varchar(2)
+  * allow_ai_assistant_write_access : boolean
+  telegram_username : varchar(255)
+  telegram_first_name : varchar(255)
 }
 
 entity workspaces {
@@ -29,6 +33,7 @@ entity workspaces {
   * hex_color : varchar(255)
   * owner_id : varchar(255)
   * time_zone : varchar(255)
+  * monthly_report_enabled : boolean
 }
 
 entity workspace_members {
@@ -78,4 +83,27 @@ users ||..o{ workspaces : propietario
 users ||..o{ chat_messages
 workspaces ||..o{ chat_messages
 workspaces |o..o{ user_settings : por defecto
+entity telegram_link_tokens {
+ * code_hash : varchar(64) <<PK>>
+ * user_id : varchar(255)
+ * expires_at : timestamptz
+}
+entity invitations {
+ * id : varchar(255) <<PK>>
+ * workspace_id : varchar(255)
+ * email : varchar(255)
+ * role : varchar(255)
+ * code : varchar(16) <<UQ>>
+ * expires_at : timestamptz
+}
+users ||..o{ telegram_link_tokens
+workspaces ||..o{ invitations
+note bottom of invitations
+UNIQUE (workspace_id, email).
+No FK física hacia workspaces ni users.
+end note
+legend bottom
+Columnas seleccionadas; se omiten metadatos comunes de auditoría.
+* = NOT NULL. Continua: FK real; punteada: asociación lógica sin FK.
+endlegend
 @enduml

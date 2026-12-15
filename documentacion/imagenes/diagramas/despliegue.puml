@@ -1,56 +1,57 @@
 @startuml despliegue
 !pragma layout smetana
 !include _estilo.iuml
-title Diagrama de despliegue
-
+title Despliegue confirmado y conexiones configurables
 node "Dispositivo del usuario" as DEV {
-  artifact "Navegador web" as NAV
-  artifact "Cliente de Telegram" as TGC
+ artifact "Navegador web" as NAV
+ artifact "Cliente de Telegram" as TGC
 }
-
-cloud "Cloudflare\n(DNS y proxy, protección contra ataques)" as CF
-
-node "Servidor dedicado alquilado\n«Ubuntu Server»" as SRV {
-  node "Firewall" as FW
-  node "Traefik\n(proxy inverso, certificados HTTPS)" as TRK
-  node "Docker Compose de Quickexpense" as DC {
-    node "quickexpense-frontend\n«contenedor node:20-alpine»\npuerto 3000" as FE
-    node "quickexpense\n«contenedor eclipse-temurin:21-jre»\npuerto 8080" as BE
-    database "PostgreSQL 16\n«contenedor»" as DB
-    node "RustFS (S3)\n«contenedor»" as S3
-  }
-  node "Docker Compose de Keycloak\n(aislado de la aplicación)" as DCK {
-    node "Keycloak\n«contenedor»" as KC
-  }
+cloud "Cloudflare\nDNS/proxy y protección" as CF
+node "Servidor dedicado alquilado\nUbuntu Server (confirmado por autor)" as SRV {
+ node "Firewall / Traefik\nproxy inverso y certificados" as EDGE
+ node "Servicios Quickexpense\nDocker Compose" as DC {
+  node "Frontend Next.js\nNode 20 / puerto 3000" as FE
+  node "Backend Spring Boot\nJava 21 / puerto 8080" as BE
+  database "PostgreSQL 16" as DB
+  node "RustFS (API S3)" as S3
+ }
+ node "Compose separado" as AUTH {
+  node Keycloak as KC
+ }
+ node "Compose separado" as CURRENCY {
+  node "API de indicadores\nGo" as GO
+ }
 }
-
-cloud "GitHub" as GH {
-  node "GitHub Actions" as GA
-  node "GitHub Container Registry\n(ghcr.io)" as GHCR
+cloud "Integraciones externas" as EXT {
+ node "Telegram Bot API" as TG
+ node "Anthropic / OpenAI" as AI
+ node "Servidor SMTP\nsegún configuración" as SMTP
+ node "Servicio Web Push\ndel navegador" as PUSH
 }
-
-cloud "Servicios externos" as EXT {
-  node "Telegram Bot API" as TG
-  node "API de Anthropic" as ANT
-  node "API de OpenAI" as OAI
-}
-
+cloud "GitHub Actions / GHCR" as CI
 NAV --> CF : HTTPS
 TGC --> TG
-CF --> FW : HTTPS
-FW --> TRK
-TRK --> FE : aplicación web
-TRK --> KC : inicio de sesión
-TRK --> CF : certificados (API de Cloudflare)
-FE --> BE : REST
-FE --> KC : token
-BE --> DB : JDBC
+CF --> EDGE : HTTPS
+EDGE --> FE
+EDGE --> KC
+EDGE --> CF : API certificados
+FE --> BE : REST / SSE
+FE --> KC : OIDC
+BE --> KC : claves JWT
+BE --> DB : JDBC / LISTEN-NOTIFY
 BE --> S3 : API S3
-BE --> KC : claves del JWT
 BE --> TG : HTTPS
-BE --> ANT : HTTPS
-BE --> OAI : HTTPS
-GA --> GHCR : publica imágenes
-GA --> SRV : SSH: docker compose pull / up
-DC ..> GHCR : descarga imágenes
+BE --> AI : HTTPS
+BE ..> GO : HTTP + token\nsi configurado
+BE ..> SMTP : SMTP/TLS\nsi correo habilitado
+BE ..> PUSH : HTTPS / VAPID\nsi claves configuradas
+PUSH ..> NAV : entrega push
+CI --> SRV : SSH: actualiza contenedores
+DC ..> CI : descarga imágenes
+legend bottom
+Ubicación del servidor, Cloudflare/Traefik y servicios separados:
+confirmaciones del autor conservadas en 10.6.2.2.
+Conexiones punteadas Go/SMTP/Push: capacidades configurables
+del código; su habilitación productiva no se verificó remotamente.
+endlegend
 @enduml

@@ -1,0 +1,27 @@
+@startuml secuencia-cu-007-002-pdf
+!include _estilo.iuml
+skinparam maxMessageSize 180
+skinparam BoxPadding 5
+title CU-007-002 · Descargar PDF (12–13)
+
+actor Usuario as U
+boundary "Informes" as UI
+control "ReportController" as API
+participant "QueryBus" as QB
+control "ExpenseReportPdf\nRenderer" as PDF
+
+U -> UI : Descargar PDF (12.a: abrir pestaña)
+UI -> API : getExpenseReportPdf(period, from, to, language)
+API -> QB : ask(GenerateExpenseReportQuery(request))
+QB --> API : informe del rango pedido
+API -> PDF : render(report.toResponse(), resolveLocale(language))
+alt 13.a: falla el renderizado
+ PDF --> API : excepción
+ API --> UI : error de descarga
+ UI --> U : informar fallo y permitir reintento
+else PDF generado
+ PDF --> API : bytes
+ API --> UI : archivo
+ UI --> U : descarga o apertura
+end
+@enduml

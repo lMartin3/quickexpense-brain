@@ -1,0 +1,19 @@
+@startuml casos-uso-004-acceso
+!pragma layout smetana
+!include _estilo.iuml
+left to right direction
+title Diagrama general — Acceso y preferencias
+actor Usuario as U
+actor "Keycloak" as KC
+rectangle "Quickexpense — Acceso y preferencias" {
+usecase "CU-004-001\nIniciar sesión" as CU004001
+usecase "CU-004-002\nGestionar espacios de trabajo" as CU004002
+usecase "CU-004-003\nCambiar de espacio de trabajo\nactivo" as CU004003
+usecase "CU-004-007\nConfigurar preferencias de\nusuario" as CU004007
+}
+U -- CU004001
+CU004001 -- KC
+U -- CU004002
+U -- CU004003
+U -- CU004007
+@enduml

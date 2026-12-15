@@ -25,7 +25,7 @@
 % --- Títulos: Arial Bold 14 / 13 / 11 (consigna) ------------------------------
 \usepackage{titlesec}
 \setcounter{secnumdepth}{0}
-\setcounter{tocdepth}{3}
+\setcounter{tocdepth}{4}
 \titleformat{\section}{\fontsize{14pt}{17pt}\selectfont\bfseries}{}{0pt}{}
 \titleformat{\subsection}{\fontsize{13pt}{16pt}\selectfont\bfseries}{}{0pt}{}
 \titleformat{\subsubsection}{\fontsize{11pt}{14pt}\selectfont\bfseries}{}{0pt}{}
@@ -34,11 +34,12 @@
 \titlespacing*{\subsubsection}{0pt}{14pt}{6pt}
 \titleformat{\paragraph}{\fontsize{11pt}{14pt}\selectfont\bfseries\itshape}{}{0pt}{}
 \titlespacing*{\paragraph}{0pt}{12pt}{4pt}
-\setcounter{tocdepth}{3}
+\setcounter{tocdepth}{4}
 
-% Capítulo (punto mayor) en página nueva y subtítulos intermedios (2.1, 6.4, ...)
+% Capítulo (punto mayor) en página nueva y subtítulos intermedios (2.1, 6.4, 10.6.2, ...)
 \newcommand{\capitulo}[1]{\clearpage\section*{#1}\addcontentsline{toc}{section}{#1}}
 \newcommand{\subcapitulo}[1]{\subsection*{#1}\addcontentsline{toc}{subsection}{#1}}
+\newcommand{\subsubcapitulo}[1]{\subsubsection*{#1}\addcontentsline{toc}{subsubsection}{#1}}
 
 % --- Soporte para el LaTeX que genera pandoc ----------------------------------
 \usepackage{longtable,booktabs,array,calc}
@@ -49,7 +50,8 @@
 \newsavebox\pandoc@box
 \newcommand*\pandocbounded[1]{%
   \sbox\pandoc@box{#1}%
-  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+% Reserva espacio para el epígrafe y su separación en figuras verticales.
+  \Gscale@div\@tempa{\dimexpr\textheight-3\baselineskip\relax}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
   \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
   \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi
   \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%

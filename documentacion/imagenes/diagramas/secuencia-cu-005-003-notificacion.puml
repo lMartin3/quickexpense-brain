@@ -1,0 +1,36 @@
+@startuml secuencia-cu-005-003-notificacion
+!include _estilo.iuml
+skinparam maxMessageSize 220
+skinparam BoxPadding 5
+title CU-005-003 · Seleccionar pendientes y notificar (5–8)
+
+control "RecurringExpense\nMaterializer" as MAT
+participant "RecurringExpense\nInstanceRepository" as IR
+participant "NotificationSend\nWindow" as WIN
+participant "EventBus" as EV
+control "NotifyRecurring\nExpensesDue" as SUB
+control "NotificationService" as N
+
+MAT -> IR : findWorkspaceIdsAwaitingNotification()
+IR --> MAT : espacios con aviso pendiente
+MAT -> WIN : openWorkspaces(workspaceIds)
+WIN --> MAT : espacios cuya hora llegó
+alt 5.a: antes de hora
+ MAT -> MAT : conservar avisos para próxima ejecución
+else horario habilitado
+ MAT -> IR : claimNotifications(open.keys)
+ IR --> MAT : ocurrencias aún pendientes
+ note over MAT, IR : 6.a–b: excluir pagadas/omitidas y gastos pausados.
+ MAT -> EV : publish(RecurringExpenseInstancesDue) tras commit
+ EV -> SUB : on(event)
+ SUB -> N : notify(notificaciones de miembros)
+ N --> SUB : bandeja y canales encolados
+end
+note over SUB, N
+7–8 / 7.a: entrega según preferencias,
+vínculo
+y correo verificado, por dispatcher y
+EmailOutbox.
+Sin canal externo, se conserva la bandeja.
+end note
+@enduml

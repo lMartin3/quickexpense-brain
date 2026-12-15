@@ -1,0 +1,47 @@
+@startuml secuencia-cu-007-003-inflacion
+!include _estilo.iuml
+skinparam maxMessageSize 260
+skinparam BoxPadding 5
+title CU-007-003 · Reenvío al publicarse inflación (8–11)
+
+control "MonthlyReportSender" as S
+participant "MonthlyReport\nRepository" as R
+control "ExpenseReport\nGenerator" as G
+participant "InflationData\nProvider" as INF
+participant "EventBus" as EV
+control "NotifyMonthlyReport\nInflation" as SUBI
+control "NotificationService" as N
+
+S -> INF : findLatestUpTo(month)
+alt 9.a: índice del mes aún no publicado
+ INF --> S : null / mes anterior
+ S -> S : esperar próxima ejecución
+else índice publicado
+ INF --> S : índice del mes esperado
+ S -> R : markInflationSent(workspaceId, month, now) [en transacción]
+ alt inicial no enviado / reenvío ya registrado
+  R --> S : false; sin reenvío
+ else pendiente
+  R --> S : true
+  S -> G : generate(workspaceId, request del mes)
+  G --> S : informe actualizado
+  alt 10.a: falta índice esperado
+   S -> S : check falla; rollback del registro
+  else 10.b: sin gastos en pesos
+   S -> S : registrar sin notificar
+  else comparación disponible
+   S -> EV : publish(MonthlyReportInflationDue) tras commit
+   EV -> SUBI : on(event)
+   SUBI -> N : notify(notificaciones con comparación)
+   N --> SUBI : 11. bandeja y canales encolados
+  end
+ end
+end
+note over SUBI, N
+10.c: avisar también si nada subió más que
+inflación.
+PDF: MonthlyReportPdfs; entrega por
+dispatcher
+y bandeja de salida de correo (ver texto).
+end note
+@enduml

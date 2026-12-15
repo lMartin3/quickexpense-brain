@@ -1,0 +1,33 @@
+@startuml secuencia-cu-005-002-estados
+!include _estilo.iuml
+skinparam maxMessageSize 70
+skinparam BoxPadding 5
+title CU-005-002 · Omitir o volver a pendiente (3.a–c)
+
+actor Usuario as U
+boundary "Detalle / editar\nocurrencia" as UI
+control "RecurringExpense\nController" as API
+participant "CommandBus" as CB
+control "UpdateRecurring\nExpenseInstance\nHandler" as H
+control "RecurringExpense\nInstanceEditor" as ED
+participant "RecurringExpense\nInstanceRepository" as IR
+entity "RecurringExpense\nInstance" as E
+
+U -> UI : elegir estado
+opt omitir una ocurrencia confirmada
+ UI --> U : confirmar desvínculo
+ U -> UI : confirmar
+end
+UI -> API : updateInstance(id, instanceId, request sin asiento)
+API -> CB : dispatch(UpdateRecurringExpenseInstanceCommand)
+CB -> H : handle(command)
+H -> ED : apply(request, parent, existing)
+ED -> E : unconfirmed()
+E --> ED : sin vínculo, monto ni fecha reales
+ED --> H : copia con el estado solicitado
+H -> IR : save(instance)
+H --> CB : Unit
+CB --> API : Unit
+API --> UI : ocurrencia actualizada
+UI --> U : asiento conservado
+@enduml

@@ -1,0 +1,33 @@
+@startuml secuencia-cu-002-001-validacion
+!include _estilo.iuml
+skinparam maxMessageSize 110
+skinparam BoxPadding 5
+title CU-002-001 · Validación del asiento y persistencia
+
+participant "Authorization\nMiddleware" as MW
+control "CreateJournalEntry\nHandler" as H
+entity "JournalEntry" as E
+control "JournalEntry\nValidator" as V
+participant "JournalEntry\nRepository" as R
+participant "EventBus" as EV
+
+MW -> H : handle(command) [cadena de middleware]
+H -> E : create(date, description, postings, categoryId, workspaceId, id)
+E --> H : asiento
+H -> V : verify(journalEntry)
+alt regla incumplida
+ V --> H : DomainException
+ H --> MW : error; rollback
+else asiento válido
+ H -> R : save(journalEntry)
+ H -> EV : publish(JournalEntryCreated(id))
+ H --> MW : Unit
+ ref over EV : Reconocer pago: secuencia-cu-005-004
+end
+note over MW
+La cadena incluye autorización, transacción,
+auditoría y entrega diferida de eventos.
+En chat/conciliación se une a la transacción exterior;
+esta aún puede revertirse tras entregar eventos.
+end note
+@enduml

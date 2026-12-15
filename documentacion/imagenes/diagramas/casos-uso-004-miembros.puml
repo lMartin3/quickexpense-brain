@@ -1,0 +1,21 @@
+@startuml casos-uso-004-miembros
+!pragma layout smetana
+!include _estilo.iuml
+left to right direction
+title Diagrama general — Membresía y auditoría
+actor Usuario as U
+actor "Keycloak" as KC
+actor "Servidor de correo" as MAIL
+rectangle "Quickexpense — Membresía y auditoría" {
+usecase "CU-004-004\nInvitar miembro a un espacio\nde trabajo" as CU004004
+usecase "CU-004-005\nAceptar o rechazar invitación\na un espacio de trabajo" as CU004005
+usecase "CU-004-006\nGestionar miembros y roles" as CU004006
+usecase "CU-004-008\nConsultar el registro de\nauditoría" as CU004008
+}
+U -- CU004004
+CU004004 -- MAIL
+U -- CU004005
+CU004005 -- KC
+U -- CU004006
+U -- CU004008
+@enduml

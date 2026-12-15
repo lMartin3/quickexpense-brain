@@ -1,0 +1,33 @@
+@startuml secuencia-cu-009-002-extraccion
+!include _estilo.iuml
+skinparam maxMessageSize 220
+skinparam BoxPadding 5
+title CU-009-002 · Extraer líneas y saldos del resumen (3–4)
+
+control "Reconciliation\nService" as S
+control "DocumentProcessing\nService" as DPS
+control "StatementExtraction\nService" as EX
+boundary "ChatClient\nextracción con\nAnthropic" as AI
+
+opt archivo
+ S -> DPS : processDocument(workspaceId, filename, mimeType, bytes)
+ DPS --> S : Document con contenido extraído
+end
+S -> EX : extract(statementText, Context)
+EX -> AI : prompt() / call() [fuera del guardado]
+AI --> EX : líneas, período y saldos
+EX --> S : ExtractedStatement
+note over S, EX
+3.a: ilegible o demasiado largo: no guardar.
+4.a: fallo de IA / respuesta inválida: no
+crear.
+La extracción no compara ni aplica
+movimientos.
+end note
+note over S
+1.b: por chat, WriteAiToolAdapter llama
+createFromDocumentOrText reutilizando el
+adjunto
+guardado dentro de la transacción del turno.
+end note
+@enduml

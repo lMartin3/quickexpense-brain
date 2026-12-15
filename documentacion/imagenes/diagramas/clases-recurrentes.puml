@@ -1,81 +1,64 @@
-@startuml
+@startuml clases-recurrentes
 !pragma layout smetana
 !include _estilo.iuml
-hide empty methods
+left to right direction
+hide empty attributes
 skinparam classAttributeIconSize 0
-
-package "expense.domain.entity" as pent {
-  class RecurringExpense {
-    +id: RecurringExpenseId
-    +workspaceId: WorkspaceId
-    +name: Name
-    +description: Description?
-    +sourceAccountId: AccountId
-    +destinationAccountId: AccountId
-    +amount: BigDecimal
-    +currency: CurrencyCode
-    +recurrenceRule: RecurrenceRule
-    +recurrenceEnd: RecurrenceEnd
-    +startDate: LocalDate
-    +costType: CostType
-    +active: Boolean
-    +journalCategoryId: JournalCategoryId?
-    +estimationStrategy: EstimationStrategy?
-    +leadDays: Int
-    +materializeFrom: LocalDate
-    +materializedUntil: LocalDate?
-    +schedule: RecurrenceSchedule
-  }
-
-  class RecurringExpenseInstance {
-    +id: RecurringExpenseInstanceId
-    +workspaceId: WorkspaceId
-    +recurringExpenseId: RecurringExpenseId
-    +estimatedDate: LocalDate
-    +status: RecurringExpenseInstanceStatus
-    +realAmount: BigDecimal?
-    +journalEntryId: JournalEntryId?
-    +realDate: LocalDate?
-  }
-
-  enum RecurringExpenseInstanceStatus {
-    PENDING
-    CONFIRMED
-    SKIPPED
-  }
-
-  enum CostType {
-    FIXED
-    VARIABLE
-  }
-
-  interface EstimationStrategy <<sealed>>
-  class MatchPercentage {
-    +percentage: BigDecimal
-  }
-
-  class Account
-  class JournalCategory
-  class JournalEntry
-  class Workspace
+title Gasto recurrente y estado de sus ocurrencias
+class RecurringExpense {
+ +id: RecurringExpenseId
+ +workspaceId: WorkspaceId
+ +name: Name
+ +sourceAccountId: AccountId
+ +destinationAccountId: AccountId
+ +amount: BigDecimal
+ +currency: CurrencyCode
+ +costType: CostType
+ +active: Boolean
+ +journalCategoryId: JournalCategoryId?
+ +leadDays: Int
+ +materializeFrom: LocalDate
+ +materializedUntil: LocalDate?
+ +schedule: RecurrenceSchedule
+ +matchesAmount(paid: BigDecimal): Boolean
+ +occurrencesPayableOn(date: LocalDate): List<LocalDate>
 }
-
-package "expense.domain.recurrence" as prec {
-  class RecurrenceSchedule
-  interface RecurrenceRule <<sealed>>
-  interface RecurrenceEnd <<sealed>>
+class RecurringExpenseInstance {
+ +id: RecurringExpenseInstanceId
+ +workspaceId: WorkspaceId
+ +recurringExpenseId: RecurringExpenseId
+ +estimatedDate: LocalDate
+ +status: RecurringExpenseInstanceStatus
+ +realAmount: BigDecimal?
+ +journalEntryId: JournalEntryId?
+ +realDate: LocalDate?
+ +confirmedBy(\njournalEntryId: JournalEntryId, amount: BigDecimal,\ndate: LocalDate): RecurringExpenseInstance
+ +unconfirmed(): RecurringExpenseInstance
 }
-
-Workspace "1" *-- "*" RecurringExpense
-RecurringExpense "1" *-- "*" RecurringExpenseInstance : instancias
-RecurringExpense "*" -- "1" Account : sourceAccountId
-RecurringExpense "*" -- "1" Account : destinationAccountId
-RecurringExpense "*" -- "0..1" JournalCategory
-RecurringExpense *-- "1" RecurrenceRule
-RecurringExpense *-- "1" RecurrenceEnd
-RecurringExpense *-- "0..1" EstimationStrategy
-RecurringExpense -- CostType
-RecurringExpense ..> RecurrenceSchedule : schedule
-RecurringExpenseInstance -- RecurringExpenseInstanceStatus
-RecurringExpenseInstance "*" -- "0..1" JournalEntry : movimiento
+interface EstimationStrategy <<sealed>>
+class MatchPercentage {
+ +percentage: BigDecimal
+}
+enum RecurringExpenseInstanceStatus {
+ PENDING
+ CONFIRMED
+ SKIPPED
+}
+class Account <<referencia>>
+class JournalEntry <<referencia>>
+class RecurrenceSchedule <<referencia>>
+RecurringExpense "1" -- "0..*" RecurringExpenseInstance
+RecurringExpense "0..*" --> "1" Account : origen
+RecurringExpense "0..*" --> "1" Account : destino
+RecurringExpense --> "0..1" EstimationStrategy
+MatchPercentage ..|> EstimationStrategy
+RecurringExpense ..> RecurrenceSchedule : propiedad calculada
+RecurringExpenseInstance --> RecurringExpenseInstanceStatus
+RecurringExpenseInstance "0..*" --> "0..1" JournalEntry : pago
+note bottom of RecurringExpense
+ Valida monto positivo, cuentas distintas,
+ estimación coherente y anticipación no negativa.
+ Confirmación manual: RecurringExpenseInstanceEditor.
+ Reconocimiento automático: MatchRecurringExpenseHandler.
+end note
 @enduml

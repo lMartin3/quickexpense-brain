@@ -1,101 +1,55 @@
-@startuml
+@startuml clases-recurrentes-app
 !pragma layout smetana
 !include _estilo.iuml
+left to right direction
 hide empty attributes
 skinparam classAttributeIconSize 0
-
-package "web.application.controller" as pctl {
-  class RecurringExpenseController {
-    +getRecurringExpenses()
-    +getRecurringExpenseById(id)
-    +createRecurringExpense(request)
-    +updateRecurringExpense(id, request)
-    +deleteRecurringExpense(id)
-    +getInstances(id)
-    +getInstanceById(id, instanceId)
-    +createInstance(id, request)
-    +updateInstance(id, instanceId, request)
-  }
+title Aplicación de recurrencias y reconocimiento de pagos
+class RecurringExpenseController <<contrato seleccionado>> {
+ +createRecurringExpense(\nrequest: SaveRecurringExpenseRequest): ResponseEntity<Any>
+ +updateRecurringExpense(\nid: String,\nrequest: SaveRecurringExpenseRequest): ResponseEntity<Any>
+ +updateInstance(\nid: String, instanceId: String,\nrequest: SaveRecurringExpenseInstanceRequest):\n ResponseEntity<Any>
 }
-
-package "web.application.service.recurring" as pjob {
-  class RecurringExpenseMaterializationJob {
-    +run()
-  }
+interface CommandBus <<referencia>>
+interface QueryBus <<referencia>>
+class CreateRecurringExpenseHandler {
+ +handle(command: CreateRecurringExpenseCommand): Unit
 }
-
-package "expense.application.recurring" as papp {
-  class RecurringExpenseService {
-    +findAll(): List<RecurringExpense>
-    +findById(id): RecurringExpense
-    +create(request): RecurringExpense
-    +update(id, request): RecurringExpense
-    +delete(id)
-  }
-  class RecurringExpenseInstanceService {
-    +findAll(expenseId): List<RecurringExpenseInstance>
-    +findById(expenseId, instanceId): RecurringExpenseInstance
-    +create(expenseId, request): RecurringExpenseInstance
-    +update(expenseId, instanceId, request)
-  }
-  class RecurringExpenseMaterializer {
-    +today(workspaceId): LocalDate
-    +reconcile(expense): RecurringExpense
-    +materializeDue(id)
-    +materializeAllDue()
-  }
+class UpdateRecurringExpenseInstanceHandler {
+ +handle(command: UpdateRecurringExpenseInstanceCommand): Unit
 }
-
-package "expense.domain.service" as pds {
-  interface TransactionRunner {
-    +inTransaction(block: () -> T): T
-  }
+class RecurringExpenseInstanceEditor {
+ +apply(\nrequest: SaveRecurringExpenseInstanceRequest,\nexpense: RecurringExpense,\ninstance: RecurringExpenseInstance): RecurringExpenseInstance
 }
-
-package "expense.domain.repository" as prepo {
-  interface RecurringExpenseRepository {
-    +findByIdForUpdate(id)
-    +findAllActiveIds()
-    +existsByAccountId(accountId)
-    +existsByJournalCategoryId(categoryId)
-  }
-  interface RecurringExpenseInstanceRepository {
-    +findAllByRecurringExpenseId(id)
-    +findByRecurringExpenseIdAndEstimatedDate(id, date)
-    +saveMissing(instances)
-  }
+class RecurringExpenseMaterializationJob {
+ +run(): Unit
 }
-
-package "web.infrastructure.persistence" as ppers {
-  class RecurringExpenseSQLRepository
-  class RecurringExpenseInstanceSQLRepository
-  class SpringTransactionRunner
+class MaterializeDueRecurringExpensesHandler {
+ +handle(command: MaterializeDueRecurringExpensesCommand): Unit
 }
-
-package "expense.domain.entity" as pent {
-  class RecurringExpense
-  class RecurringExpenseInstance
+class RecurringExpenseMaterializer {
+ +reconcile(expense: RecurringExpense): RecurringExpense
+ +materializeDue(id: RecurringExpenseId): Unit
+ +materializeAllDue(): Map<RecurringExpenseId, Exception>
+ +notifyDue(): Unit
 }
-
-RecurringExpenseController --> RecurringExpenseService
-RecurringExpenseController --> RecurringExpenseInstanceService
-RecurringExpenseMaterializationJob --> RecurringExpenseMaterializer : @Scheduled + ShedLock
-
-RecurringExpenseService --> RecurringExpenseRepository
-RecurringExpenseService --> RecurringExpenseMaterializer
-RecurringExpenseService --> TransactionRunner
-RecurringExpenseInstanceService --> RecurringExpenseInstanceRepository
-RecurringExpenseInstanceService --> RecurringExpenseService
-RecurringExpenseMaterializer --> RecurringExpenseInstanceRepository
+interface RecurringExpenseRepository <<puerto>>
+interface RecurringExpenseInstanceRepository <<puerto>>
+interface EventBus <<referencia>>
+RecurringExpenseController --> CommandBus
+RecurringExpenseController --> QueryBus
+CreateRecurringExpenseHandler --> RecurringExpenseRepository
+CreateRecurringExpenseHandler --> RecurringExpenseMaterializer
+UpdateRecurringExpenseInstanceHandler --> RecurringExpenseInstanceEditor
+UpdateRecurringExpenseInstanceHandler --> RecurringExpenseInstanceRepository
+RecurringExpenseMaterializationJob --> CommandBus
+MaterializeDueRecurringExpensesHandler --> RecurringExpenseMaterializer
 RecurringExpenseMaterializer --> RecurringExpenseRepository
-RecurringExpenseMaterializer --> TransactionRunner
-
-RecurringExpenseSQLRepository .up.|> RecurringExpenseRepository
-RecurringExpenseInstanceSQLRepository .up.|> RecurringExpenseInstanceRepository
-SpringTransactionRunner .up.|> TransactionRunner
-
-RecurringExpense "1" *-- "*" RecurringExpenseInstance
-RecurringExpenseMaterializer ..> RecurringExpenseInstance : crea PENDING
-RecurringExpenseService ..> RecurringExpense : crea
-RecurringExpenseRepository -[hidden]down- RecurringExpenseInstanceRepository
+RecurringExpenseMaterializer --> RecurringExpenseInstanceRepository
+RecurringExpenseMaterializer --> EventBus : RecurringExpenseInstanceDue
+note bottom of RecurringExpenseInstanceEditor
+ Verifica el asiento y su correspondencia con el gasto
+ antes de confirmar la ocurrencia. No crea un pago
+ ficticio para una ocurrencia omitida.
+end note
 @enduml

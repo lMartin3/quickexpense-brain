@@ -1,6 +1,7 @@
 @startuml
 !pragma layout smetana
 !include _estilo.iuml
+title Persistencia: contabilidad y recurrencias (columnas seleccionadas)
 hide circle
 
 entity accounts {
@@ -9,7 +10,7 @@ entity accounts {
   * name : varchar(255)
   description : varchar(255)
   * currency : varchar(255)
-  * account_type : smallint
+  * account_type : varchar(255)
   account_flag : varchar(255)
   category_id : varchar(255) <<FK>>
   * workspace_id : varchar(255) <<FK>>
@@ -38,8 +39,8 @@ entity journal_entries {
   --
   * date : timestamp
   * description : varchar(255)
-  * creation_date : timestamp
-  * modification_date : timestamp
+  * created_at : timestamptz
+  * updated_at : timestamptz
   category_id : varchar(255) <<FK>>
   * workspace_id : varchar(255) <<FK>>
 }
@@ -90,12 +91,13 @@ entity recurring_expense_instances {
   * id : varchar(255) <<PK>>
   --
   * workspace_id : varchar(255) <<FK>>
-  * recurring_expense_id : varchar(255) <<FK, UQ>>
+  * recurring_expense_id : varchar(255) <<FK>>
   * estimated_date : date <<UQ>>
   * status : varchar(255)
   real_amount : decimal
   journal_entry_id : varchar(255) <<FK>>
   real_date : date
+  * notification_pending : boolean
 }
 
 entity workspaces {
@@ -119,4 +121,12 @@ recurring_expenses ||--o{ recurring_expense_instances
 journal_entries |o--o{ recurring_expense_instances
 accounts ||..o{ postings
 workspaces ||..o{ postings
+note bottom of recurring_expense_instances
+UNIQUE (recurring_expense_id, estimated_date).
+Las columnas de autoría y auditoría comunes se omiten.
+end note
+legend bottom
+* = NOT NULL; PK = clave primaria; FK = clave foránea.
+Línea continua: FK real. Punteada: asociación lógica sin FK.
+endlegend
 @enduml

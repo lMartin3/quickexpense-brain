@@ -1,0 +1,46 @@
+@startuml robustez-cu-009-002
+!include _estilo.iuml
+!pragma layout smetana
+top to bottom direction
+skinparam nodesep 15
+skinparam ranksep 20
+title CU-009-002 · Conciliar cuenta con un resumen bancario o de tarjeta
+
+actor Usuario as U
+actor "API de Anthropic" as A
+boundary "Nueva conciliación\nSubir un archivo /\nPegar texto" as B
+boundary "Detalle de\nconciliación" as BD
+boundary "Interfaz de\nextracción del\nresumen" as BA
+boundary "Conversación de\nTelegram" as BT
+control "Leer y extraer\nresumen" as C1
+control "Comparar líneas\ncon movimientos" as C2
+control "Crear borrador y\nmostrar propuestas" as C3
+control "Revisar elementos\ny completar saldo" as C4
+entity "Documento" as ED
+entity "Cuenta" as EC
+entity "Asiento" as EJ
+entity "Conciliación" as ER
+entity "Elemento de\nconciliación" as EI
+U -- B
+U -- BD
+U -- BT
+A -- BA
+B -- C1 : 1–4
+BT -- C1 : 1.b
+C1 -- BA
+C1 -- ED
+C1 -- EC
+C1 -- C2 : 5
+C2 -- EJ
+C2 -- EC
+C2 -- EI
+C2 -- C3 : 6
+C3 -- ER
+C3 -- EI
+C3 -- ED
+C3 -- BD
+BD -- C4 : 7–8
+C4 -- ER
+C4 -- EI
+C4 -- BD
+@enduml

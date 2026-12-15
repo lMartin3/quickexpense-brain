@@ -1,0 +1,53 @@
+@startuml clases-reportes
+!pragma layout smetana
+!include _estilo.iuml
+hide empty attributes
+skinparam classAttributeIconSize 0
+title Reportes de gastos e inflación (CU-007-002/003)
+class GenerateExpenseReportHandler {
+ +handle(query: GenerateExpenseReportQuery): ExpenseReport
+}
+class ExpenseReportGenerator {
+ +generate(\nworkspaceId: WorkspaceId,\nrequest: GenerateExpenseReportRequest): ExpenseReport
+}
+interface ExpenseReportQueryRepository {
+ +sumExpenses(\nworkspaceId: WorkspaceId, from: Instant,\nto: Instant): List<ExpenseSum>
+ +sumLiabilityPayments(\nworkspaceId: WorkspaceId, from: Instant,\nto: Instant): List<LiabilityPaymentSum>
+}
+class ExpenseReportQuerySQLRepository <<adaptador JPA>>
+interface InflationDataProvider {
+ +findLatestUpTo(month: YearMonth): InflationData?
+ +findMonths(from: YearMonth, to: YearMonth): List<InflationData>
+}
+class ExpenseReport {
+ +workspaceId: WorkspaceId
+ +period: ReportPeriod
+ +inflation: InflationSummary?
+ +currencies: List<CurrencyExpenseReport>
+ +hasActivity(): Boolean
+}
+class CurrencyExpenseReport {
+ +currency: CurrencyCode
+ +total: AmountComparison
+ +totalInflationComparison: InflationComparison?
+ +recurringExpenses: List<RecurringExpenseReportRow>
+}
+class ExpenseReportPdfRenderer {
+ +render(report: ExpenseReportResponse, locale: Locale): ByteArray
+}
+GenerateExpenseReportHandler --> ExpenseReportGenerator
+ExpenseReportGenerator --> ExpenseReportQueryRepository
+ExpenseReportGenerator --> InflationDataProvider
+ExpenseReportGenerator ..> ExpenseReport
+ExpenseReport "1" *-- "0..*" CurrencyExpenseReport
+ExpenseReportQuerySQLRepository ..|> ExpenseReportQueryRepository
+note bottom of ExpenseReportGenerator
+ También consulta cuentas, categorías, espacio y recurrencias
+ mediante sus repositorios de dominio (omitidos en esta vista).
+ No mezcla monedas; compara inflación para ARS.
+end note
+note bottom of ExpenseReportPdfRenderer
+ La API y el envío programado reutilizan el renderizador.
+ Recibe la respuesta formateada, no guarda archivos.
+end note
+@enduml

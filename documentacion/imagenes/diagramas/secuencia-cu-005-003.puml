@@ -1,33 +1,30 @@
 @startuml secuencia-cu-005-003
 !include _estilo.iuml
-title CU-005-003 Generar ocurrencias pendientes de gastos recurrentes
+skinparam maxMessageSize 110
+skinparam BoxPadding 5
+title CU-005-003 · Proceso periódico de generación y aviso
 
-actor Tiempo
-participant "RecurringExpense\nMaterializationJob" as JOB
-participant "ShedLock" as LOCK
-participant "RecurringExpense\nMaterializer" as MAT
-database "PostgreSQL" as DB
+actor Tiempo as T
+boundary "RecurringExpense\nMaterializationJob" as JOB
+participant "CommandBus" as CB
+control "MaterializeDue\nRecurringExpenses\nHandler" as H
+control "RecurringExpense\nMaterializer" as MAT
 
-Tiempo -> JOB : run() (cada una hora)
-JOB -> LOCK : tomar bloqueo
-alt otra instancia tiene el bloqueo
-  LOCK --> JOB : rechazado
-  JOB -> JOB : no hace nada
-else bloqueo obtenido
-  JOB -> MAT : materializeAllDue() (como sistema)
-  MAT -> DB : leer IDs de gastos recurrentes activos
-  loop por cada gasto (transacción propia)
-    MAT -> DB : findByIdForUpdate (bloqueo de la fila)
-    MAT -> MAT : horizonte = hoy (zona del espacio) + días de anticipación
-    alt inactivo o materializedUntil >= horizonte
-      MAT -> MAT : no hace nada
-    else hay fechas nuevas
-      MAT -> MAT : calcular fechas desde materializedUntil + 1 hasta el horizonte
-      MAT -> DB : crear las ocurrencias PENDING faltantes
-      MAT -> DB : actualizar materializedUntil
-    end
-    note right of MAT : si un gasto falla, se registra y sigue con los demás
-  end
-  JOB -> LOCK : liberar bloqueo
-end
+T -> JOB : 1. run() al iniciar y cada hora
+note over JOB : ShedLock evita ejecuciones paralelas en varios nodos.
+JOB -> CB : dispatch(MaterializeDueRecurringExpensesCommand) como sistema
+CB -> H : handle(command)
+H -> MAT : materializeAllDue()
+ref over MAT : Generación: secuencia-cu-005-003-generacion
+MAT --> H : mapa de fallos (registrar y continuar)
+H -> MAT : notifyDue()
+ref over MAT : Avisos: secuencia-cu-005-003-notificacion
+MAT --> H : terminado
+H --> CB : Unit
+CB --> JOB : ejecución completa
+note over JOB, MAT
+1.a: tras reinicio recupera fechas
+pendientes.
+Cada gasto tiene su propia transacción.
+end note
 @enduml

@@ -1,0 +1,37 @@
+@startuml secuencia-cu-003-001-procesamiento
+!include _estilo.iuml
+skinparam maxMessageSize 260
+skinparam BoxPadding 5
+title CU-003-001 · Identidad, comandos y turno
+
+participant "InboundMessage\nProcessor" as IP
+participant "InboundMessageInbox" as IN
+control "ChatService" as CHAT
+control "TelegramChat\nIntegration" as INT
+
+IP -> INT : parse(payload)
+INT --> IP : InboundChatMessage
+IP -> CHAT : processInboundMessage(incoming, callback)
+CHAT -> INT : handleCommand(incoming, callback)
+alt 1.a: comando /start
+ note over INT
+TelegramLinkService.handleStart atiende el
+vínculo y ejecuta callback markDone en su
+transacción. Responde por TelegramChatClient.
+ end note
+ INT --> CHAT : HandledCommand
+ CHAT --> IP : HandledCommand
+else pedido financiero
+ CHAT -> INT : process(incoming)
+ ref over INT : Identidad y adjuntos: secuencia-cu-003-001-adjuntos
+ alt 4.a–c / 5.a: identidad, espacio o tamaño inválidos
+  INT --> CHAT : Result.failure (ya informó al usuario)
+  CHAT --> IP : Rejected
+  IP -> IN : markRejected(id, attempt, reason)
+ else mensaje preparado
+  INT --> CHAT : mensaje y documentos con bytes
+  ref over CHAT : Turno: secuencia-cu-003-001-asistente
+  ref over IP, CHAT : Resultado: secuencia-cu-003-001-resultado
+ end
+end
+@enduml

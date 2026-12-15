@@ -2,64 +2,53 @@
 !pragma layout smetana
 !include _estilo.iuml
 skinparam componentStyle uml2
-title Diagrama de componentes (casos de uso core)
-
-actor Usuario
-[Telegram Bot API\n«externo»] as TG
-
-package "Frontend (Next.js)" {
-  [Aplicación web\n(páginas y formularios)] as UI
-  [NextAuth] as NA
-  [Proxy de API\n(/api/proxy)] as PX
+left to right direction
+title Componentes: entradas y núcleo — release/0.0.5
+actor Usuario as U
+package "Cliente web (Next.js)" {
+ [Interfaz web y\nNextAuth/proxy de API] as UI
 }
-
-package "Backend (Spring Boot)" {
-  [API REST\n(controladores)] as API
-  [Integración con Telegram] as TGI
-  [Tarea programada\n(ShedLock)] as JOB
-  [Seguridad multiespacio\n(JWT, X-Workspace, RLS)] as SEC
-  [Asistente de IA\n(Spring AI y herramientas)] as AS
-  [Procesamiento de documentos\n(PDF, audio, imagen)] as DP
-  [Contabilidad\n(asientos por partida doble)] as CONT
-  [Gastos recurrentes\n(alta, ocurrencias, confirmación)] as REC
-  [Almacenamiento de archivos] as STO
-  [Persistencia (JPA)] as PERS
+package "web: adaptadores de entrada" {
+ [Controladores REST\ny seguridad JWT/espacio] as REST
+ [Telegram + cola\npersistente\nInboundMessageQueue] as CHAT
+ [Asistente y herramientas IA;\nextracción de adjuntos\ny resúmenes] as AI
+ [Jobs: recurrencias,\nreportes y recordatorios] as JOB
 }
-
-package "Servicios de terceros" {
-  [Keycloak\n«autoalojado»] as KC
-  database "PostgreSQL\n«autoalojado»" as DB
-  [RustFS (S3)\n«autoalojado»] as S3
-  [API de Anthropic\n«externo»] as ANT
-  [API de OpenAI\n«externo»] as OAI
+package "expense: aplicación y dominio" {
+ interface "CommandBus / QueryBus" as BUSPORT
+ [Buses y middlewares\nlogging, autorización,\ntransacción y auditoría] as BUS
+ [Handlers: contabilidad,\nrecurrencias, reportes,\nconciliación y espacios] as HAND
+ [SimpleEventBus\ny suscriptores] as EVT
+ [Puertos de salida\n(ver lámina de adaptadores)] as OUTPUT
 }
-
-Usuario --> UI : navegador
-Usuario --> TG : chat
-UI --> NA : inicio de sesión
-UI --> PX : REST
-NA --> KC : OpenID Connect
-PX --> KC : renovación del token
-
-TG --> TGI : mensajes entrantes\n(webhook o polling)
-TGI --> TG : respuestas y archivos
-API --> SEC
-API --> CONT
-API --> REC
-TGI --> DP
-TGI --> AS
-JOB --> REC
-SEC --> KC : claves del JWT
-AS --> CONT : herramientas
-AS --> REC : herramientas
-AS --> ANT : modelo de lenguaje
-AS --> PERS : historial
-DP --> ANT : visión y resumen
-DP --> OAI : transcripción
-DP --> STO
-CONT --> PERS
-REC --> PERS
-PERS --> DB
-STO --> S3
-PX --> API : REST + token
+package "Servicios" {
+ [Keycloak] as KC
+ [Telegram Bot API] as TG
+ [Anthropic / OpenAI] as LLM
+}
+U --> UI
+U --> TG
+UI --> REST : HTTP
+UI --> KC : OIDC
+REST --> KC : claves JWT
+TG --> CHAT : recepción
+CHAT --> TG : respuestas
+CHAT --> AI
+AI --> LLM
+AI --> BUSPORT
+REST --> BUSPORT
+JOB --> BUSPORT
+BUS ..|> BUSPORT
+BUS --> HAND : despacho
+BUS --> EVT : entrega diferida
+EVT --> HAND : suscriptores
+HAND --> EVT : publica eventos
+HAND --> OUTPUT
+legend bottom
+Eventos: entrega al terminar correctamente el comando;
+puede existir una transacción exterior.
+Flechas discontinuas con triángulo: implementación del puerto.
+Flechas continuas: uso/comunicación; agrupan dependencias,
+no representan el orden temporal de una operación.
+endlegend
 @enduml

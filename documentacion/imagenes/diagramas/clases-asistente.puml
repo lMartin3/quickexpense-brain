@@ -1,65 +1,64 @@
-@startuml
+@startuml clases-asistente
 !pragma layout smetana
 !include _estilo.iuml
+left to right direction
 hide empty attributes
 skinparam classAttributeIconSize 0
-
-package "web.application.service.ai.user" as pu {
-  class AssistantService {
-    +processMessage(request: AssistantRequest): String
-  }
-  class ReadAiToolAdapter
-  class WriteAiToolAdapter
+title Asistente: acceso, memoria y proveedor de IA
+class AssistantService {
+ +processMessage(request: AssistantRequest): AssistantReply
 }
-
-package "web.application.service.ai" as pai {
-  class AiMemory {
-    +add(conversationId: String, messages: List<Message>)
-    +get(conversationId: String): List<Message>
-    +clear(conversationId: String)
-  }
+class AssistantAccessResolver {
+ +resolve(userId: UserId, workspace: Workspace): AssistantAccess
 }
-
-package "web.domain.assistant" as pas {
-  class AssistantRequest {
-    +userId: UserId
-    +workspaceId: WorkspaceId
-    +userMesssage: String?
-    +attachments: List<AssistantRequestAttachment>
-    +platform: ChatPlatform
-  }
+class AssistantRequest {
+ +userId: UserId
+ +workspaceId: WorkspaceId
+ +userMesssage: String?
+ +attachments: List<AssistantRequestAttachment>
+ +platform: ChatPlatform
 }
-
-package "web.domain.chat" as pch {
-  class ChatMessage
-  interface ChatMessageRepository {
-    +findLastMessagesByUserIdAndWorkspaceIdOldestFirst(...): List<ChatMessage>
-    +findLastMessagesByUserIdAndWorkspaceIdAfterTimestamp(...): List<ChatMessage>
-    +save(message: ChatMessage)
-  }
+class AssistantRequestAttachment {
+ +type: AttachmentType
+ +name: String
+ +fileSizeBytes: Long
+ +content: String
+ +documentId: DocumentId
 }
-
-package "web.infrastructure.persistence" as pp {
-  class ChatMessageSQLRepository
+class AiMemory {
+ +add(conversationId: String, messages: List<Message>): Unit
+ +get(conversationId: String): List<Message>
+ +clear(conversationId: String): Unit
 }
-
-package "expense.application" as pa {
-  class UserSettingsService
+interface ChatMessageRepository <<contrato seleccionado>> {
+ +findLastMessagesByUserIdAndWorkspaceIdOldestFirst(\nuserId: UserId, workspaceId: WorkspaceId,\nlimit: Int): List<ChatMessage>
+ +save(message: ChatMessage): Unit
 }
-
-package "Spring AI" as psp <<Rectangle>> {
-  interface ChatMemory
-  class ChatClient
-}
-
-AssistantService ..> AssistantRequest
+class ChatMessageSQLRepository <<adaptador JPA>>
+interface QueryBus <<referencia>>
+class ReadAiToolAdapter <<referencia>>
+class WriteAiToolAdapter <<referencia>>
+interface ChatMemory <<Spring AI>>
+class ChatClient <<Spring AI>>
+AssistantService --> AssistantAccessResolver
+AssistantService --> QueryBus
 AssistantService --> AiMemory
-AssistantService --> UserSettingsService
-AssistantService --> ChatClient : usa
-AssistantService --> ReadAiToolAdapter : herramientas
-AssistantService --> WriteAiToolAdapter : herramientas
-AiMemory .up.|> ChatMemory
+AssistantService --> ChatClient
+AssistantService --> ReadAiToolAdapter
+AssistantService --> WriteAiToolAdapter : solo con permiso de escritura
+AssistantAccessResolver --> QueryBus
+AssistantService ..> AssistantRequest
+AssistantRequest "1" *-- "0..*" AssistantRequestAttachment
+AiMemory ..|> ChatMemory
 AiMemory --> ChatMessageRepository
-ChatMessageSQLRepository .up.|> ChatMessageRepository
-ChatMessageRepository ..> ChatMessage
+ChatMessageSQLRepository ..|> ChatMessageRepository
+note bottom of AssistantService
+ El acceso efectivo combina rol del espacio
+ y permiso de escritura del asistente.
+ ChatClient sigue siendo dependencia real:
+ no se presupone un puerto de IA inexistente.
+end note
+note bottom of AssistantRequest
+ userMesssage conserva la grafía del código.
+end note
 @enduml

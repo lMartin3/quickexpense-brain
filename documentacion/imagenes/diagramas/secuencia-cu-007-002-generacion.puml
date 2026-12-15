@@ -1,0 +1,36 @@
+@startuml secuencia-cu-007-002-generacion
+!include _estilo.iuml
+skinparam maxMessageSize 260
+skinparam BoxPadding 5
+title CU-007-002 · Comparar gastos e inflación (2–9)
+
+control "ExpenseReport\nGenerator" as G
+participant "ExpenseReportQuery\nRepository" as R
+participant "InflationData\nProvider" as INF
+
+G -> INF : findLatestUpTo(mes final del período)
+alt 3.a: proveedor sin datos o no disponible
+ INF --> G : null
+ G -> G : generar sin comparación de inflación
+else 2–3: índice disponible
+ INF --> G : InflationData
+ note over G : 3.b: indicar rezago si es de un mes anterior.
+end
+G -> R : sumExpenses(workspaceId, inicio, fin) [actual]
+R --> G : gastos por cuenta, categoría y moneda
+G -> R : sumExpenses(workspaceId, inicio, fin) [anterior]
+R --> G : gastos del período previo
+G -> R : sumLiabilityPayments(workspaceId, inicio, fin)
+R --> G : pagos de pasivos
+note over G
+Leer cuentas, categorías y ocurrencias
+confirmadas
+por sus repositorios. Separar monedas y
+comparar.
+5.c: sin base previa, sin porcentaje de
+variación.
+5.d: inflación solo para ARS.
+10.a: rango personalizado validado antes del
+cálculo.
+end note
+@enduml

@@ -1,13 +1,13 @@
 # Documentación del proyecto
 
-Esta carpeta contiene todo lo necesario para escribir el documento de la consigna (`fuentes/consigna.md`). Hay una carpeta por cada punto mayor y un archivo por cada punto menor.
+Esta carpeta contiene todo lo necesario para escribir el documento de la consigna propia (`fuentes/consigna-propia.md`). Esa consigna toma como base la de la cátedra (`fuentes/consigna.md`) y reestructura el capítulo 10 con los criterios del checklist de la cátedra (`fuentes/checklist.html`). Hay una carpeta por cada punto mayor y un archivo por cada punto menor.
 
 ## Cómo está organizado cada archivo
 
 Cada `.md` de un punto tiene:
 
 1. **Frontmatter** con `punto`, `titulo`, `capitulo`, `estado` y `origen_respuesta`.
-2. **Consigna:** el texto literal de la consigna para ese punto.
+2. **Consigna:** el texto literal de la consigna para ese punto. En el capítulo 10 incluye los **criterios de control** del checklist, como casillas para marcar cuando haya evidencia.
 3. **Qué se espera:** explicación de lo que hay que responder.
 4. **Ideas y material disponible:** lo que ya existe en las fuentes y en otros puntos que sirve para este.
 5. **Ejemplos:** formatos o ejemplos ilustrativos (no son contenido del proyecto).
@@ -74,6 +74,7 @@ Estas decisiones resolvieron las inconsistencias entre el Parcial y `fuentes/Ide
 | Datos externos | Inflación: INDEC. Dólar: DolarHoy |
 | Infraestructura | Toda la cadena (app, PostgreSQL, Keycloak, almacenamiento S3 con RustFS) corre en el servidor dedicado alquilado |
 | Mercado Pago | Tarifa Santa Fe: 6,42% + IVA al instante (1,52% a 35 días) |
+| Casos de uso core (14/12/2026) | En orden: 1) CU-003-001 gestionar datos por el chatbot; 2) CU-007-002 reporte de gastos con inflación (+ CU-007-003 envío mensual); 3) CU-005-001/002/003 gastos recurrentes; 4) CU-009-001 conciliación de cuentas, manual como base (+ CU-009-002 con resumen). La presentación tiene dos etapas: la primera se enfoca en los core 1 y 2, la segunda en los cuatro. CU-002-001 dejó de ser core y CU-008-001 (alerta por inflación) se eliminó: el aviso lo da el reenvío del reporte mensual (ver 10.5.2). Para la primera etapa todo el capítulo 10 tiene que estar completo. Las fechas de las etapas no se conocen todavía |
 | Entrega TFI (26/10/2026) | Fecha 27/10/2026; materia "Trabajo Final de Ingeniería" en la carátula |
 | Decisiones del 26/10/2026 | Plan de contingencia (8.11) validado; precio en pesos actualizado mensualmente con el BNA; facturación manual al principio y automatizada después; dólar de DolarHoy leído con un *crawler*; cadena de valor con el modelo de Porter; habrá landing separada de la app; asesoramiento legal sin monto; no se compra hardware; honorario contable validado; ingreso del segmento entre $800.000 y $2.000.000 (mensual, a confirmar); el fundador es monotributista (no en relación de dependencia) |
 
@@ -95,6 +96,7 @@ Datos económicos actualizados el 26/10/2026 (IPC de septiembre y EMAE de agosto
 ## Otros pendientes
 
 - **Resumen ejecutivo:** versión final redactada el 26/10/2026 con los capítulos 1 a 9.
+- **Diagrama PERT (registrado el 14/12/2026):** hay que agregarlo. No lo piden `consigna.md`, `consigna-propia.md` ni `checklist.html`. Falta definir si es del plan de negocios (junto al Gantt de 5.2) o del desarrollo del TFI, y dónde va.
 - **A verificar con un profesional:** si corresponde el DReI de Rosario (8.6); AAIP, transferencia internacional de datos, términos y privacidad, clase de marca y registro en la DNDA (9.4); términos de uso de DolarHoy para el *crawler* (9.1).
 
 ## Estado por punto
@@ -229,22 +231,31 @@ Datos económicos actualizados el 26/10/2026 (IPC de septiembre y EMAE de agosto
 | --- | --- |
 | [[10 - Solución Tecnológica/10.1 Carátula\|10.1 Carátula]] | pendiente |
 | [[10 - Solución Tecnológica/10.2 Índice\|10.2 Índice]] | automatico |
-| [[10 - Solución Tecnológica/10.3 Historial de revisión\|10.3 Historial de revisión]] | pendiente |
+| [[10 - Solución Tecnológica/10.3 Historial de revisión\|10.3 Historial de revisión]] | omitido |
 | [[10 - Solución Tecnológica/10.4.1 Propuesta de valor del proyecto para la empresa\|10.4.1 Propuesta de valor del proyecto para la empresa]] | pendiente |
-| [[10 - Solución Tecnológica/10.4.2 Especificaciones de requerimientos\|10.4.2 Especificaciones de requerimientos]] | pendiente |
-| [[10 - Solución Tecnológica/10.4.3 Alcance del desarrollo\|10.4.3 Alcance del desarrollo]] | pendiente |
-| [[10 - Solución Tecnológica/10.4.4 Definiciones, acrónimos y abreviaciones\|10.4.4 Definiciones, acrónimos y abreviaciones]] | pendiente |
-| [[10 - Solución Tecnológica/10.4.5 Descripción del entorno del sistema\|10.4.5 Descripción del entorno del sistema]] | pendiente |
-| [[10 - Solución Tecnológica/10.5.1 Mapa de navegación\|10.5.1 Mapa de navegación]] | pendiente |
-| [[10 - Solución Tecnológica/10.5.2 Índice de casos de uso\|10.5.2 Índice de casos de uso]] | pendiente |
-| [[10 - Solución Tecnológica/10.5.3 Casos de uso\|10.5.3 Casos de uso]] | pendiente |
-| [[10 - Solución Tecnológica/10.5.4 Diagrama de secuencia\|10.5.4 Diagrama de secuencia]] | pendiente |
-| [[10 - Solución Tecnológica/10.5.5 Diagrama de paquetes\|10.5.5 Diagrama de paquetes]] | pendiente |
-| [[10 - Solución Tecnológica/10.5.6 Diagrama de componentes\|10.5.6 Diagrama de componentes]] | pendiente |
-| [[10 - Solución Tecnológica/10.5.7 Diagrama de clases\|10.5.7 Diagrama de clases]] | pendiente |
-| [[10 - Solución Tecnológica/10.5.8 Diagrama entidad relación\|10.5.8 Diagrama entidad relación]] | pendiente |
-| [[10 - Solución Tecnológica/10.5.9 Diagrama de despliegue\|10.5.9 Diagrama de despliegue]] | pendiente |
-| [[10 - Solución Tecnológica/10.5.10 Especificación de casos de prueba\|10.5.10 Especificación de casos de prueba]] | pendiente |
+| [[10 - Solución Tecnológica/10.4.2 Requerimientos funcionales\|10.4.2 Requerimientos funcionales]] | pendiente |
+| [[10 - Solución Tecnológica/10.4.3 Requerimientos no funcionales\|10.4.3 Requerimientos no funcionales]] | pendiente |
+| [[10 - Solución Tecnológica/10.4.4 Criterios de aceptación\|10.4.4 Criterios de aceptación]] | pendiente |
+| [[10 - Solución Tecnológica/10.4.5 Alcance del desarrollo y actores\|10.4.5 Alcance del desarrollo y actores]] | pendiente |
+| [[10 - Solución Tecnológica/10.4.6 Definiciones, acrónimos y abreviaciones\|10.4.6 Definiciones, acrónimos y abreviaciones]] | pendiente |
+| [[10 - Solución Tecnológica/10.5.1 Diagrama general de casos de uso\|10.5.1 Diagrama general de casos de uso]] | borrador |
+| [[10 - Solución Tecnológica/10.5.2 Especificaciones de casos de uso\|10.5.2 Especificaciones de casos de uso]] | pendiente |
+| [[10 - Solución Tecnológica/10.5.3 Modelo de dominio\|10.5.3 Modelo de dominio]] | borrador |
+| [[10 - Solución Tecnológica/10.5.4 Prototipo de la interfaz de usuario\|10.5.4 Prototipo de la interfaz de usuario]] | pendiente |
+| [[10 - Solución Tecnológica/10.5.5 Revisión de requerimientos (hito RRR)\|10.5.5 Revisión de requerimientos (hito RRR)]] | pendiente |
+| [[10 - Solución Tecnológica/10.6.1 Diagramas de robustez\|10.6.1 Diagramas de robustez]] | borrador |
+| [[10 - Solución Tecnológica/10.6.2 Arquitectura\|10.6.2 Arquitectura]] | borrador |
+| [[10 - Solución Tecnológica/10.6.2.1 Diagrama de componentes\|10.6.2.1 Diagrama de componentes]] | borrador |
+| [[10 - Solución Tecnológica/10.6.2.2 Diagrama de despliegue\|10.6.2.2 Diagrama de despliegue]] | borrador |
+| [[10 - Solución Tecnológica/10.6.2.3 Decisiones de arquitectura\|10.6.2.3 Decisiones de arquitectura]] | pendiente |
+| [[10 - Solución Tecnológica/10.6.3 Revisión del diseño preliminar (hito PDR)\|10.6.3 Revisión del diseño preliminar (hito PDR)]] | pendiente |
+| [[10 - Solución Tecnológica/10.7.1 Diagramas de secuencia\|10.7.1 Diagramas de secuencia]] | borrador |
+| [[10 - Solución Tecnológica/10.7.2 Diagrama de clases\|10.7.2 Diagrama de clases]] | borrador |
+| [[10 - Solución Tecnológica/10.7.3 Patrones de diseño\|10.7.3 Patrones de diseño]] | pendiente |
+| [[10 - Solución Tecnológica/10.7.4 Revisión del diseño crítico (hito CDR)\|10.7.4 Revisión del diseño crítico (hito CDR)]] | pendiente |
+| [[10 - Solución Tecnológica/10.8.1 Especificación de casos de prueba y testing estructural\|10.8.1 Especificación de casos de prueba y testing estructural]] | pendiente |
+| [[10 - Solución Tecnológica/10.8.2 Matriz de trazabilidad\|10.8.2 Matriz de trazabilidad]] | pendiente |
+| Descartados (no se compilan): `_descartados/` conserva puntos de la consigna original; las vistas actualizadas de paquetes y datos se incorporan en 10.6.2 y 10.6.2.1 | omitido |
 
 ### 11 - Anexos
 

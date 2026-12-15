@@ -1,26 +1,40 @@
 @startuml secuencia-cu-003-001
 !include _estilo.iuml
-title CU-003-001 Registrar movimiento mediante el chatbot: recepción del mensaje
+skinparam maxMessageSize 150
+skinparam BoxPadding 5
+title CU-003-001 · Recepción y cola persistente
 
-actor Usuario
-participant "Telegram" as TG
+actor Usuario as U
+boundary "Conversación de\nTelegram Telegram\nBot API" as TG
 participant "TelegramWebhook\nController" as WH
-participant "ChatService /\nTelegramChatIntegration" as CHAT
-database "PostgreSQL" as DB
+participant "TelegramUpdate\nHandler" as UP
+participant "InboundMessageQueue" as Q
+participant "InboundMessage\nDispatcher" as DISP
+participant "InboundMessage\nProcessor" as IP
+participant "InboundMessageInbox" as IN
 
-Usuario -> TG : envía mensaje (texto, audio, PDF o foto)
-TG -> WH : POST update (webhook)
-WH -> CHAT : routeAndProcess\nInboundMessage(mensaje)
-CHAT -> DB : buscar usuario por chat de Telegram
-alt usuario no vinculado, sin espacio predeterminado o sin membresía
-  CHAT -> TG : sendMessage(error)
-  TG -> Usuario : mensaje de error
-else usuario habilitado
-  opt el mensaje tiene adjuntos
-    ref over CHAT, DB : Procesar adjuntos
-  end
-  ref over CHAT, DB : Interpretar y registrar el movimiento
-  CHAT -> TG : sendMessage(respuesta)
-  TG -> Usuario : confirmación del movimiento registrado
+U -> TG : 1–2. enviar pedido
+TG -> WH : handleUpdate(secretToken, messageStr)
+WH -> UP : handle(messageStr)
+UP -> Q : enqueue(platform, updateId, chatId, payload)
+Q -> IN : enqueue(platform, externalId, conversationKey, payload)
+IN --> Q : mensaje nuevo o duplicado
+alt 3.a: duplicado
+ Q --> UP : no crear otro turno
+else 3: mensaje nuevo
+ Q --> UP : almacenado
+ WH --> TG : aceptar webhook
+ Q -> DISP : onEnqueued(event) [evento Spring]
+ DISP -> IN : claim(capacidad, lease)
+ IN --> DISP : mensajes reclamados
+ DISP -> IP : process(message)
+ ref over IP : Procesamiento: secuencia-cu-003-001-procesamiento
 end
+note over Q, DISP
+Un mensaje activo por conversación.
+El más antiguo vencido primero; un mensaje
+que espera reintento no bloquea los
+siguientes.
+Polling ingresa por el mismo handler.
+end note
 @enduml

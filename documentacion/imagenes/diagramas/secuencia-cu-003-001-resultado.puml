@@ -1,0 +1,44 @@
+@startuml secuencia-cu-003-001-resultado
+!include _estilo.iuml
+skinparam maxMessageSize 260
+skinparam BoxPadding 5
+title CU-003-001 · Respuesta, reintentos y error final
+
+actor Usuario as U
+boundary "Conversación de\nTelegram Telegram\nBot API" as TG
+participant "InboundMessage\nProcessor" as IP
+participant "InboundMessageInbox" as IN
+control "ChatService" as CHAT
+control "TelegramChat\nIntegration" as INT
+
+alt 10.a: falló y quedan reintentos
+ CHAT --> IP : Failed (turno revertido)
+ IP -> IN : scheduleRetry(id, attempt, delay, error, notified)
+ opt alcanzó umbral de aviso de demora
+  IP -> CHAT : replyTo(incoming, aviso)
+  CHAT -> INT : replyTo(incoming, aviso)
+  INT -> TG : aviso de demora
+  TG --> U : seguirá intentando
+ end
+else 10.b: falló y agotó los intentos
+ CHAT --> IP : Failed
+ IP -> IN : markDead(id, attempt, error)
+ IP -> CHAT : replyTo(incoming, SYSTEM_ERROR_MESSAGE)
+ CHAT -> INT : replyTo(incoming, error)
+ INT -> TG : error final
+ TG --> U : no pudo procesarse
+else turno confirmado
+ CHAT -> INT : send(OutboundChatMessage)
+ INT -> TG : enviar respuesta
+ TG --> U : 11. resultado del pedido
+ CHAT --> IP : Handled
+end
+note over CHAT, TG
+11.b: fallo de entrega se registra, sin
+repetir
+los cambios ya confirmados. 11.a: el
+asistente
+aporta texto alternativo si la respuesta
+quedó vacía.
+end note
+@enduml

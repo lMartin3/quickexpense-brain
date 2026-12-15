@@ -11,15 +11,32 @@
             "id": "41d0e72257f6b9cf",
             "type": "leaf",
             "state": {
-              "type": "pdf",
+              "type": "markdown",
               "state": {
-                "file": "fuentes/consigna.pdf.pdf"
+                "file": "fuentes/apuntes.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-file-text",
-              "title": "consigna.pdf"
+              "icon": "lucide-file",
+              "title": "apuntes"
+            }
+          },
+          {
+            "id": "1ecb82971b8a1e19",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "documentacion/10 - Solución Tecnológica/10.4.1 Propuesta de valor del proyecto para la empresa.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "10.4.1 Propuesta de valor del proyecto para la empresa"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -53,7 +70,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "",
+                "query": "requerimientos",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -186,53 +203,53 @@
       "bases:Create new base": false
     }
   },
-  "active": "41d0e72257f6b9cf",
+  "active": "1ecb82971b8a1e19",
   "lastOpenFiles": [
-    "documentacion/sedF5ivS4",
-    "latex/build/xelatex126113.fls",
-    "latex/build/xelatex126112.fls",
-    "latex/build/xelatex118167.fls",
-    "latex/build/xelatex118163.fls",
-    "latex/build/xelatex114514.fls",
-    "latex/build/xelatex114497.fls",
-    "herramientas/sed9fFvS3",
-    "latex/build/xelatex113241.fls",
-    "latex/build/xelatex113237.fls",
-    "herramientas/sedIfrFSv",
-    "documentacion/imagenes/diagramas/clases-chat-mensajes.svg",
-    "documentacion/imagenes/diagramas/clases-chat-telegram.svg",
-    "documentacion/imagenes/diagramas/der-usuarios.svg",
-    "documentacion/imagenes/diagramas/der-contabilidad.svg",
-    "documentacion/imagenes/diagramas/despliegue.svg",
-    "documentacion/imagenes/diagramas/componentes.svg",
-    "documentacion/imagenes/diagramas/paquetes.svg",
-    "documentacion/imagenes/diagramas/der.svg",
-    "documentacion/imagenes/diagramas/clases-herramientas.svg",
-    "documentacion/imagenes/diagramas/clases-seguridad.svg",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-008-002 Consultar alertas.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-008-001 Detectar gasto recurrente que aumenta por encima de la inflación.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-007-002 Consultar reporte mensual de gastos.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-007-001 Consultar evolución de saldos.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-006-003 Consultar indicadores económicos.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-006-002 Actualizar cotización del dólar.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-006-001 Actualizar índice de inflación.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-005-003 Generar ocurrencias pendientes de gastos recurrentes.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-005-002 Confirmar u omitir el pago de un gasto recurrente.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-005-001 Gestionar gasto recurrente.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-004-007 Configurar preferencias de usuario.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-004-006 Gestionar miembros y roles.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-004-005 Aceptar invitación a un espacio de trabajo.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-004-004 Invitar miembro a un espacio de trabajo.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-004-003 Cambiar de espacio de trabajo activo.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-004-002 Gestionar espacios de trabajo.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-004-001 Iniciar sesión.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-003-003 Vincular cuenta de Telegram.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-003-002 Consultar información financiera mediante el chatbot.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-003-001 Registrar movimiento mediante el chatbot.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-002-004 Modificar o eliminar movimiento.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-002-003 Consultar movimientos.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-002-002 Registrar movimiento mediante carga rápida.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-002-001 Registrar movimiento desde la aplicación web.md",
-    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-001-003 Gestionar categorías de movimientos.md"
+    "documentacion/10 - Solución Tecnológica/10.3 Historial de revisión.md",
+    "documentacion/10 - Solución Tecnológica/10.4.2 Requerimientos funcionales.md",
+    "documentacion/10 - Solución Tecnológica/10.4.1 Propuesta de valor del proyecto para la empresa.md",
+    "documentacion/10 - Solución Tecnológica/10.4.4 Criterios de aceptación.md",
+    "latex/build/main.pdf",
+    "latex/build/xelatex193038.fls",
+    "latex/build/xelatex191484.fls",
+    "latex/build/xelatex189642.fls",
+    "latex/build/xelatex188048.fls",
+    "latex/build/xelatex187972.fls",
+    "documentacion/imagenes/diagramas/secuencia-cu-009-002-extraccion.pdf",
+    "documentacion/imagenes/diagramas/secuencia-cu-009-002-comparacion.pdf",
+    "documentacion/imagenes/diagramas/secuencia-cu-009-001-revision.pdf",
+    "documentacion/imagenes/diagramas/secuencia-cu-009-001-borrador.pdf",
+    "documentacion/imagenes/diagramas/secuencia-cu-009-002-extraccion.svg",
+    "documentacion/imagenes/diagramas/secuencia-cu-009-002-comparacion.svg",
+    "documentacion/imagenes/diagramas/secuencia-cu-009-001-revision.svg",
+    "documentacion/imagenes/diagramas/secuencia-cu-009-001-borrador.svg",
+    "documentacion/imagenes/diagramas/secuencia-cu-009-001-aplicacion.svg",
+    "documentacion/imagenes/diagramas/secuencia-cu-007-003-inflacion.svg",
+    "documentacion/imagenes/diagramas/secuencia-cu-007-003-envio.svg",
+    "documentacion/imagenes/diagramas/secuencia-cu-007-002-pdf.svg",
+    "documentacion/imagenes/diagramas/secuencia-cu-007-002-generacion.svg",
+    "documentacion/imagenes/diagramas/secuencia-cu-005-004-candidatos.svg",
+    "documentacion/10 - Solución Tecnológica/_Registro de diagramas.md",
+    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-009-001 Conciliar cuenta.md",
+    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-008-002 Configurar preferencias de notificación.md",
+    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-007-003 Enviar el reporte mensual automáticamente.md",
+    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-005-004 Reconocer automáticamente el pago de un gasto recurrente.md",
+    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-004-008 Consultar el registro de auditoría.md",
+    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-002-005 Buscar en el espacio de trabajo.md",
+    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-009-003 Recordar conciliación de cuenta.md",
+    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-009-002 Conciliar cuenta con un resumen bancario o de tarjeta.md",
+    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-008-001 Consultar notificaciones.md",
+    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-007-002 Consultar reporte de gastos.md",
+    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-006-001 Consultar indicadores económicos.md",
+    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-004-005 Aceptar o rechazar invitación a un espacio de trabajo.md",
+    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-003-003 Vincular o desvincular la cuenta de Telegram.md",
+    "documentacion/10 - Solución Tecnológica/casos-de-uso/CU-003-001 Gestionar datos financieros mediante el chatbot.md",
+    "fuentes/apuntes.md",
+    "documentacion/10 - Solución Tecnológica/10.8.2 Matriz de trazabilidad.md",
+    "documentacion/10 - Solución Tecnológica/10.7.4 Revisión del diseño crítico (hito CDR).md",
+    "documentacion/10 - Solución Tecnológica/10.7.3 Patrones de diseño.md",
+    "documentacion/10 - Solución Tecnológica/10.6.3 Revisión del diseño preliminar (hito PDR).md",
+    "documentacion/10 - Solución Tecnológica/10.6.2.3 Decisiones de arquitectura.md",
+    "documentacion/10 - Solución Tecnológica/10.6.2 Arquitectura.md"
   ]
 }

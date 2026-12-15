@@ -6,8 +6,8 @@
 --   incluir_pendientes=true  → incluye los puntos sin respuesta con la leyenda "Pendiente"
 --   siempre_incluir=true     → incluye el punto aunque esté pendiente (preliminares)
 --   id, nombre               → casos de uso (casos-de-uso/CU-*.md): el título es "id nombre",
---                              va por debajo de 10.5.3 y lleva la etiqueta id en minúsculas
---                              (para \pageref en el índice de casos de uso, 10.5.2)
+--                              va por debajo de 10.5.2 y lleva la etiqueta id en minúsculas
+--                              (para referenciarlo con \ref o \pageref)
 
 local stringify = pandoc.utils.stringify
 
@@ -108,6 +108,9 @@ function Pandoc(doc)
     if b.t == "Header" then
       b.level = math.min(nivel + b.level - 1, 5)
       b.classes:insert("unnumbered")
+      -- El índice llega hasta el nivel 4 (puntos como 10.6.2.1 y casos de uso); los títulos internos
+      -- de ese nivel o más profundos no se listan
+      if b.level >= 4 then b.classes:insert("unlisted") end
       respuesta[i] = b
     end
   end

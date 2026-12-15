@@ -1,0 +1,64 @@
+@startuml
+!pragma layout smetana
+!include _estilo.iuml
+hide circle
+title Persistencia: notificaciones y entregas
+entity users {
+ * id : varchar(255) <<PK>>
+}
+entity workspaces {
+ * id : varchar(255) <<PK>>
+}
+entity notifications {
+ * id : varchar(255) <<PK>>
+ * user_id : varchar(255)
+ * type : varchar(255)
+ workspace_id : varchar(255)
+ * params : text
+ link : varchar(1000)
+ * created_at : timestamptz
+ read_at : timestamptz
+}
+entity notification_preferences {
+ * user_id : varchar(255) <<PK>>
+ * category : varchar(255) <<PK>>
+ * channel : varchar(255) <<PK>>
+ * enabled : boolean
+}
+entity push_subscriptions {
+ * id : varchar(255) <<PK>>
+ * user_id : varchar(255)
+ * endpoint : varchar(2000) <<UQ>>
+ * p256dh : varchar(255)
+ * auth : varchar(255)
+ user_agent : varchar(500)
+ * created_at : timestamptz
+}
+entity notification_deliveries {
+ * id : varchar(255) <<PK>>
+ * notification_id : varchar(255) <<FK>>
+ * channel : varchar(255)
+ push_subscription_id : varchar(255) <<FK>>
+ * status : varchar(255)
+ * attempts : integer
+ * next_attempt_at : timestamptz
+ locked_until : timestamptz
+ sent_at : timestamptz
+ last_error : text
+}
+users ||..o{ notifications
+users ||..o{ notification_preferences
+users ||..o{ push_subscriptions
+workspaces |o..o{ notifications
+notifications ||--o{ notification_deliveries
+push_subscriptions |o--o{ notification_deliveries
+note bottom of notification_deliveries
+Las dos FK tienen ON DELETE CASCADE.
+La bandeja pertenece al usuario y abarca varios espacios;
+estas tablas no usan RLS por espacio.
+end note
+legend bottom
+Columnas seleccionadas. * = NOT NULL; PK = primaria; FK = foránea.
+Continua: FK real; punteada: asociación lógica sin FK.
+endlegend
+@enduml

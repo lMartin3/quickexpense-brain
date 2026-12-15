@@ -1,0 +1,42 @@
+@startuml secuencia-cu-005-004-candidatos
+!include _estilo.iuml
+skinparam maxMessageSize 260
+skinparam BoxPadding 5
+title CU-005-004 · Elegir candidato y confirmar (3–6)
+
+control "MatchRecurring\nExpenseHandler" as H
+control "RecurringExpense\nPaymentReader" as READ
+participant "JournalEntry\nRepository" as JR
+participant "RecurringExpense\nRepository" as RR
+participant "RecurringExpense\nInstanceRepository" as IR
+entity "RecurringExpense\nInstance" as E
+
+H -> JR : findById(journalEntryId)
+JR --> H : asiento
+H -> RR : findActiveIdsByAccounts(workspaceId, créditos, débitos)
+RR --> H : IDs candidatos
+loop candidatos en orden estable
+ H -> RR : findByIdForUpdate(id)
+ RR --> H : gasto bloqueado
+end
+H -> IR : findAllByJournalEntryId(journalEntryId)
+alt 1.a / 3.a: ya vinculado
+ IR --> H : conservar vínculo
+else buscar mejor candidato
+ loop por gasto compatible
+  H -> READ : followsRules(expense, entry)
+  H -> READ : amountPaid(expense, entry)
+  H -> H : findPayment(expense, entry, paidOn)
+ end
+ alt 3.b / 4.a / 5.a: sin candidato o empate
+  H -> H : no confirmar ninguna ocurrencia
+ else candidato inequívoco
+  opt 4.b: todavía no se generó la ocurrencia
+   H -> E : create(workspaceId, recurringExpenseId, estimatedDate, PENDING, ...)
+  end
+  H -> E : confirmedBy(journalEntryId, amount, paidOn)
+  E --> H : ocurrencia confirmada
+  H -> IR : save(instance)
+ end
+end
+@enduml

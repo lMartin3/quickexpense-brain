@@ -1,0 +1,90 @@
+@startuml clases-conciliacion
+!pragma layout smetana
+!include _estilo.iuml
+left to right direction
+hide empty attributes
+skinparam classAttributeIconSize 0
+title Conciliación manual y con resumen (CU-009-001/002)
+interface ReconciliationOperations <<contrato seleccionado>> {
+ +apply(id: ReconciliationId): Unit
+}
+class ReconciliationService {
+ +createFromStatement(\naccountId: AccountId, file: StatementFile?,\ntext: String?, periodStart: LocalDate?,\nperiodEnd: LocalDate?): ReconciliationId
+ +createFromDocumentOrText(\naccountId: AccountId, documentId: DocumentId?,\ntext: String?, periodStart: LocalDate?,\nperiodEnd: LocalDate?): ReconciliationId
+ +apply(id: ReconciliationId): Unit
+}
+class StatementExtractionService {
+ +extract(statementText: String, context: Context): ExtractedStatement
+}
+class CreateReconciliationHandler {
+ +handle(command: CreateReconciliationCommand): Unit
+}
+class CreateManualReconciliationHandler {
+ +handle(command: CreateManualReconciliationCommand): Unit
+}
+class StatementMatcher {
+ +match(input: Input): List<ReconciliationItem>
+}
+class Reconciliation {
+ +id: ReconciliationId
+ +workspaceId: WorkspaceId
+ +accountId: AccountId
+ +documentId: DocumentId?
+ +periodStart: LocalDate
+ +periodEnd: LocalDate
+ +closingBalance: BigDecimal?
+ +status: ReconciliationStatus
+ +withClosingBalance(balance: BigDecimal?): Reconciliation
+ +editItem(\nitemId: ReconciliationItemId,\ndecision: ReconciliationDecision?,\nproposed: EntryContent?,\nadjustment: BalanceAdjustment?): Reconciliation
+ +addItem(item: ReconciliationItem): Reconciliation
+ +removeItem(itemId: ReconciliationItemId): Reconciliation
+ +discard(): Reconciliation
+}
+class StatementLine {
+ +id: StatementLineId
+ +date: LocalDate
+ +description: String
+ +amount: BigDecimal
+ +isDebit: Boolean
+ +currency: CurrencyCode?
+}
+class ReconciliationItem {
+ +id: ReconciliationItemId
+ +action: ReconciliationAction
+ +decision: ReconciliationDecision
+ +journalEntryId: JournalEntryId?
+ +baseUpdatedAt: Instant?
+ +proposed: EntryContent?
+ +edit(\ndecision: ReconciliationDecision?,\nproposed: EntryContent?,\nadjustment: BalanceAdjustment?): ReconciliationItem
+}
+interface ReconciliationRepository <<puerto>>
+class ReconciliationSQLRepository <<adaptador JPA>>
+interface CommandBus <<referencia>>
+interface QueryBus <<referencia>>
+ReconciliationService ..|> ReconciliationOperations
+ReconciliationService --> CommandBus
+ReconciliationService --> QueryBus : plan y validación de vigencia
+ReconciliationService --> StatementExtractionService
+CreateReconciliationHandler --> StatementMatcher
+CreateReconciliationHandler --> ReconciliationRepository
+CreateManualReconciliationHandler --> ReconciliationRepository
+CreateReconciliationHandler ..> Reconciliation : construye borrador
+CreateManualReconciliationHandler ..> Reconciliation : construye borrador
+Reconciliation "1" *-- "0..*" StatementLine
+Reconciliation "1" *-- "0..*" ReconciliationItem
+ReconciliationSQLRepository ..|> ReconciliationRepository
+note bottom of StatementExtractionService
+ La IA transcribe el resumen.
+ StatementMatcher compara determinísticamente
+ y produce propuestas que el usuario revisa.
+end note
+note bottom of ReconciliationService
+ apply ejecuta comandos contables y CompleteReconciliation
+ en una transacción; GetReconciliationApplyPlan verifica
+ movimientos modificados desde la creación del borrador.
+end note
+note bottom of Reconciliation
+ DRAFT admite edición; APPLIED y DISCARDED son finales.
+ Propiedades y operaciones seleccionadas del agregado real.
+end note
+@enduml

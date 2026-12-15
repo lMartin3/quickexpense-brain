@@ -1,0 +1,27 @@
+@startuml casos-uso-003
+!pragma layout smetana
+!include _estilo.iuml
+left to right direction
+title Diagrama general — Asistente por chat
+actor Usuario as U
+actor "API de transcripción" as AUD
+actor "API de Anthropic" as IA
+actor "API de indicadores" as IND
+actor "Telegram" as TG
+rectangle "Quickexpense — Asistente por chat" {
+usecase "CU-003-001\nGestionar datos financieros\nmediante el chatbot" as CU003001
+usecase "CU-003-002\nConsultar información\nfinanciera mediante el\nchatbot" as CU003002
+usecase "CU-003-003\nVincular o desvincular la\ncuenta de Telegram" as CU003003
+}
+U -- CU003001
+CU003001 -- TG
+CU003001 -- IA
+CU003001 -- AUD
+U -- CU003002
+CU003002 -- TG
+CU003002 -- IA
+CU003002 -- AUD
+CU003002 -- IND
+U -- CU003003
+CU003003 -- TG
+@enduml

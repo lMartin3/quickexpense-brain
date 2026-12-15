@@ -1,0 +1,43 @@
+@startuml robustez-cu-005-001
+!include _estilo.iuml
+!pragma layout smetana
+top to bottom direction
+skinparam nodesep 15
+skinparam ranksep 20
+title CU-005-001 · Gestionar gasto recurrente
+
+actor Usuario as U
+boundary "Gastos recurrentes" as B
+boundary "Formulario de\ngasto recurrente" as BF
+boundary "Confirmación de\neliminación" as BD
+control "Consultar y buscar\ngastos" as C1
+control "Validar y guardar\ndefinición" as C2
+control "Reconciliar\ncalendario y\nocurrencias" as C3
+control "Eliminar gasto y\nocurrencias" as C4
+entity "Espacio de trabajo" as EW
+entity "Cuenta" as EC
+entity "Categoría de\nmovimiento" as EK
+entity "Gasto recurrente" as ER
+entity "Regla de\nrecurrencia" as EG
+entity "Ocurrencia de\ngasto recurrente" as EO
+U -- B
+U -- BF
+U -- BD
+B -- C1 : 1–2
+C1 -- ER
+C1 -- EW
+BF -- C2 : 3–9
+C2 -- EC
+C2 -- EK
+C2 -- ER
+C2 -- EG
+C2 -- C3 : 9
+C3 -- ER
+C3 -- EO
+C3 -- EG
+C2 -- BF : 10
+BD -- C4 : 3.c–d
+C4 -- ER
+C4 -- EO
+C4 -- B
+@enduml

@@ -1,25 +1,47 @@
-@startuml
+@startuml clases-chat-mensajes
 !pragma layout smetana
 !include _estilo.iuml
 hide empty attributes
-left to right direction
 skinparam classAttributeIconSize 0
-
-package "web.domain.chat.exchange" as pex {
-  interface InboundChatMessage {
-    +getPlatform(): ChatPlatform
-    +getMessageContent(): String
-    +getUserId(): String
-    +getAttachments(): List<InboundChatAttachment>
-    +getTimestamp(): Long
-  }
-  class InboundTelegramChatMessage
-  class OutboundChatMessage {
-    +userId: UserId
-    +message: String
-    +platform: ChatPlatform
-  }
+title Contratos de mensajes y adjuntos del chat
+left to right direction
+interface InboundChatMessage {
+ +getPlatform(): ChatPlatform
+ +getMessageContent(): String
+ +getUserId(): String
+ +getAttachments(): List<InboundChatAttachment>
+ +getTimestamp(): Long
+ +getIdentifier(): String
 }
-
-InboundTelegramChatMessage .up.|> InboundChatMessage
+interface InboundChatAttachment {
+ +mimeType: String?
+ +fileName: String?
+ +fileSize: Long
+ +getPlatform(): ChatPlatform
+ +getAttachmentId(): String
+ +getAttachmentType(): AttachmentType
+ +getSize(): Long
+}
+class InboundTelegramChatMessage <<adaptador>>
+class OutboundChatMessage {
+ +userId: UserId
+ +message: String
+ +platform: ChatPlatform
+}
+class AssistantReply {
+ +text: String
+ +run: AssistantRunReport
+}
+class AssistantRunReport {
+ +id: AssistantRunId
+ +access: AssistantAccess
+ +changes: List<AuditEntry>
+}
+InboundTelegramChatMessage ..|> InboundChatMessage
+InboundChatMessage ..> InboundChatAttachment
+AssistantReply "1" *-- "1" AssistantRunReport
+note bottom of InboundChatMessage
+ Contratos de entrada independientes
+ de la representación JSON de Telegram.
+end note
 @enduml

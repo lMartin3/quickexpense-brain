@@ -1,0 +1,87 @@
+@startuml
+!pragma layout smetana
+!include _estilo.iuml
+hide circle
+title Persistencia: conciliación y recordatorios
+entity workspaces {
+ * id : varchar(255) <<PK>>
+}
+entity accounts {
+ * id : varchar(255) <<PK>>
+}
+entity documents {
+ * id : varchar(255) <<PK>>
+}
+entity journal_entries {
+ * id : varchar(255) <<PK>>
+}
+entity reconciliations {
+ * id : varchar(255) <<PK>>
+ * workspace_id : varchar(255) <<FK>>
+ * account_id : varchar(255) <<FK>>
+ document_id : varchar(255) <<FK>>
+ * period_start : date
+ * period_end : date
+ opening_balance : decimal
+ closing_balance : decimal
+ * status : varchar(255)
+ applied_at : timestamptz
+}
+entity reconciliation_statement_lines {
+ * id : varchar(255) <<PK>>
+ * reconciliation_id : varchar(255) <<FK>>
+ * workspace_id : varchar(255)
+ * line_number : integer
+ * date : date
+ * description : varchar(255)
+ * amount : decimal
+ * is_debit : boolean
+ currency : varchar(3)
+ suggested_account_id : varchar(255)
+ suggested_category_id : varchar(255)
+ suggested_name : varchar(255)
+ * fingerprint : varchar(64)
+}
+entity reconciliation_items {
+ * id : varchar(255) <<PK>>
+ * reconciliation_id : varchar(255) <<FK>>
+ * workspace_id : varchar(255)
+ * position : integer
+ * action : varchar(255)
+ * decision : varchar(255)
+ statement_line_id : varchar(255) <<FK>>
+ journal_entry_id : varchar(255)
+ * reason : varchar(255)
+ base : jsonb
+ base_updated_at : timestamptz
+ proposed : jsonb
+ adjustment : jsonb
+ * user_edited : boolean
+ result_journal_entry_id : varchar(255)
+}
+entity account_reconciliation_reminders {
+ * account_id : varchar(255) <<PK, FK>>
+ * workspace_id : varchar(255) <<FK>>
+ * enabled : boolean
+ * interval_days : integer
+ * enabled_on : date
+ last_reminded_on : date
+}
+workspaces ||--o{ reconciliations
+accounts ||--o{ reconciliations
+documents |o--o{ reconciliations
+reconciliations ||--o{ reconciliation_statement_lines
+reconciliations ||--o{ reconciliation_items
+reconciliation_statement_lines |o--o{ reconciliation_items
+journal_entries |o..o{ reconciliation_items : existente / resultado
+accounts ||--o| account_reconciliation_reminders
+workspaces ||--o{ account_reconciliation_reminders
+note bottom of reconciliation_items
+journal_entry_id y result_journal_entry_id no tienen FK.
+statement_line_id: FK diferida; ON DELETE CASCADE.
+end note
+legend bottom
+Columnas seleccionadas. * = NOT NULL; PK = primaria; FK = foránea.
+Continua: FK real; punteada: asociación lógica sin FK.
+endlegend
+@enduml

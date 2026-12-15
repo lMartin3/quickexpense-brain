@@ -1,0 +1,72 @@
+@startuml modelo-dominio-colaboracion
+!pragma layout smetana
+!include _estilo.iuml
+hide circle
+skinparam classAttributeIconSize 0
+title Modelo de dominio — colaboración, chat y avisos
+class Usuario {
+  nombre
+  correo
+}
+class "Espacio de trabajo" as Espacio {
+  nombre
+}
+class "Membresía" as Membresia {
+  rol
+}
+class "Invitación" as Invitacion {
+  correo invitado
+  rol ofrecido
+  estado
+  vencimiento
+}
+class "Configuración de usuario" as Configuracion {
+  idioma
+  cuenta de Telegram vinculada
+}
+class Mensaje {
+  fecha
+  texto
+  autor: usuario o asistente
+}
+class Documento {
+  nombre
+  tipo
+  contenido extraído
+  resumen
+}
+class "Notificación" as Notificacion {
+  tipo
+  título
+  contenido
+  leída
+}
+class "Preferencia de notificación" as Preferencia {
+  tipo
+  canales habilitados
+}
+class "Registro de auditoría" as Auditoria {
+  fecha
+  acción
+  recurso afectado
+}
+Usuario "1" -- "0..*" Espacio : es propietario de
+Usuario "1" -- "0..*" Membresia
+Espacio "1" -- "0..*" Membresia
+Espacio "1" -- "0..*" Invitacion : recibe
+Usuario "1" -- "0..1" Configuracion
+Configuracion "0..*" -- "0..1" Espacio : predeterminado para el chat
+Usuario "1" -- "0..*" Mensaje : conversación de
+Espacio "1" -- "0..*" Mensaje
+Espacio "1" -- "0..*" Documento
+Mensaje "0..1" -- "0..*" Documento : adjunta
+Usuario "1" -- "0..*" Notificacion : destinatario
+Usuario "1" -- "0..*" Preferencia : elige
+Espacio "0..1" -- "0..*" Notificacion : contexto
+Espacio "1" -- "0..*" Auditoria : registra actividad
+note bottom of Membresia
+El propietario tiene todos los permisos aunque no
+figure como miembro adicional. La membresía expresa
+el acceso de cada usuario al espacio, con su rol.
+end note
+@enduml

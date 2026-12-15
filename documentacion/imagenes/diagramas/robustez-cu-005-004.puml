@@ -1,0 +1,37 @@
+@startuml robustez-cu-005-004
+!include _estilo.iuml
+!pragma layout smetana
+top to bottom direction
+skinparam nodesep 15
+skinparam ranksep 20
+title CU-005-004 · Reconocer automáticamente el pago de un gasto recurrente
+
+actor Usuario as U
+boundary "Registro / edición\nde movimiento\n(web, carga\nrápida, chat o\nconciliación)" as B
+control "Guardar movimiento" as C1
+control "Buscar gasto y\nocurrencia\ncompatibles" as C2
+control "Elegir candidato\ninequívoco" as C3
+control "Confirmar y\nvincular pago" as C4
+entity "Asiento" as EJ
+entity "Cuenta" as EC
+entity "Gasto recurrente" as ER
+entity "Ocurrencia de\ngasto recurrente" as EO
+entity "Regla de\nrecurrencia" as EG
+entity "Categoría de\nmovimiento" as EK
+U -- B
+B -- C1 : 1–2
+C1 -- EJ
+C1 -- C2 : 3–4
+C2 -- EJ
+C2 -- EC
+C2 -- ER
+C2 -- EO
+C2 -- EG
+C2 -- C3 : 5
+C3 -- EK
+C3 -- EJ
+C3 -- ER
+C3 -- C4 : 6
+C4 -- EO
+C4 -- EJ
+@enduml

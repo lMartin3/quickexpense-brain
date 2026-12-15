@@ -1,0 +1,36 @@
+@startuml secuencia-cu-009-001
+!include _estilo.iuml
+skinparam maxMessageSize 150
+skinparam BoxPadding 5
+title CU-009-001 · Borrador, revisión y decisión del usuario
+
+actor Usuario as U
+boundary "Nueva / detalle de\nconciliación" as UI
+control "Reconciliation\nController" as API
+participant "CommandBus" as CB
+participant "QueryBus" as QB
+control "Reconciliation\nService" as S
+
+U -> UI : 1–3. cuenta, Solo el saldo, fecha y saldo
+UI -> API : createManualReconciliation(request)
+API -> CB : dispatch(CreateManualReconciliationCommand(id, request))
+ref over CB : Borrador: secuencia-cu-009-001-borrador
+API -> QB : ask(GetReconciliationQuery(id))
+QB --> API : borrador, saldo y diferencia
+API --> UI : 4. mostrar propuestas
+ref over UI, API : Revisión: secuencia-cu-009-001-revision
+alt 7.b: descartar
+ U -> UI : Descartar y confirmar
+ UI -> API : discardReconciliation(id)
+ API -> CB : dispatch(DiscardReconciliationCommand(id))
+ CB --> API : Unit
+ API --> UI : descartada; cuenta intacta
+else 7–9: aplicar y confirmar
+ U -> UI : Aplicar cambios; confirmar resumen
+ UI -> API : applyReconciliation(id)
+ API -> S : apply(id)
+ ref over S : Aplicación: secuencia-cu-009-001-aplicacion
+ S --> API : resultado o excepción
+ API --> UI : éxito o motivo del rechazo
+end
+@enduml

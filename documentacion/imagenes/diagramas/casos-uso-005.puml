@@ -1,0 +1,26 @@
+@startuml casos-uso-005
+!pragma layout smetana
+!include _estilo.iuml
+left to right direction
+title Diagrama general — Gastos recurrentes
+actor Usuario as U
+actor "Tiempo" as T
+actor "Servidor de correo" as MAIL
+actor "Telegram" as TG
+rectangle "Quickexpense — Gastos recurrentes" {
+usecase "CU-005-001\nGestionar gasto recurrente" as CU005001
+usecase "CU-005-002\nConfirmar u omitir el pago de\nun gasto recurrente" as CU005002
+usecase "CU-005-003\nGenerar ocurrencias\npendientes de gastos\nrecurrentes" as CU005003
+usecase "CU-005-004\nReconocer automáticamente el\npago de un gasto recurrente" as CU005004
+}
+U -- CU005001
+U -- CU005002
+T -- CU005003
+CU005003 -- TG
+CU005003 -- MAIL
+note right of CU005004
+Se activa al guardar o modificar un asiento.
+El usuario origina la operación financiera.
+end note
+CU005002 ..> CU005001 : <<extend>>\nseleccionar una ocurrencia
+@enduml

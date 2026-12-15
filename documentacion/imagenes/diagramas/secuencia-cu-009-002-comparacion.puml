@@ -1,0 +1,34 @@
+@startuml secuencia-cu-009-002-comparacion
+!include _estilo.iuml
+skinparam maxMessageSize 220
+skinparam BoxPadding 5
+title CU-009-002 · Comparar y guardar documento y borrador (5–6)
+
+control "Reconciliation\nService" as S
+participant "CommandBus" as CB
+control "Create\nReconciliation\nHandler" as H
+control "StatementMatcher" as MATCH
+participant "Reconciliation\nRepository" as R
+
+group transacción de documento y borrador
+ opt archivo nuevo
+  S -> CB : dispatch(SaveDocumentCommand(document, bytes))
+ end
+ S -> CB : dispatch(CreateReconciliationCommand(id, statement.toRequest(...)))
+ CB -> H : handle(command)
+ H -> MATCH : match(Input)
+ MATCH --> H : Coincide / Crear / Modificar / Eliminar
+ H -> R : save(reconciliation)
+ H --> CB : Unit
+ CB --> S : operación completa
+end
+note over H, MATCH
+5.a: validar líneas y período; error
+revierte el conjunto.
+5.b: sin otra cuenta, marcar para revisión.
+5.c: advertir división / moneda distinta.
+Comparación determinista, no decisión del
+modelo.
+Eliminar se propone rechazado por defecto.
+end note
+@enduml

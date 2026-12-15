@@ -1,69 +1,57 @@
-@startuml
+@startuml clases-documentos
 !pragma layout smetana
 !include _estilo.iuml
+left to right direction
 hide empty attributes
 skinparam classAttributeIconSize 0
-
-package "web.application.service.document" as pdoc {
-  class DocumentProcessingService {
-    +processDocument(workspaceId, filename, mimeType, data, uploadTime): Document
-    +extractDocumentContent(type: DocumentType, mimeType: String?, data: ByteArray): Result<String>
-  }
-  class StorageService
+title Procesamiento y almacenamiento de documentos
+class DocumentProcessingService {
+ +processDocument(\nworkspaceId: WorkspaceId, filename: String,\nmimeType: String?, data: ByteArray, uploadTime: Long,\nlanguage: LanguageCode?): Document
+ +extractDocumentContent(\ntype: DocumentType, mimeType: String?, data: ByteArray,\nlanguage: LanguageCode?): Result<String>
 }
-
-package "web.application.service.document.processing" as pproc {
-  interface DocumentProcessor {
-    +getSupportedType(): DocumentType
-    +process(data: ByteArray, mimeType: String?): String
-  }
-  class PdfService
-  class VoiceProcessingService
-  class ImageProcessingService
+interface DocumentProcessor {
+ +getSupportedType(): DocumentType
+ +process(data: ByteArray, mimeType: String?, language: LanguageCode?): String
 }
-
-package "web.application.service.ai" as pai {
-  class SummaryService {
-    +summarize(text: String): Result<String>
-  }
+class PdfService <<procesador PDF>>
+class VoiceProcessingService <<transcripción>>
+class ImageProcessingService <<visión>>
+class SummaryService {
+ +summarize(text: String): Result<String>
 }
-
-package "expense.application.document" as pdocapp {
-  class DocumentService {
-    +findAllDocuments(): List<Document>
-    +findDocumentById(id: DocumentId): Document
-    +findDocumentDataById(id: DocumentId): Pair<Document, ByteArray>
-    +saveDocument(document: Document, data: ByteArray)
-    +deleteDocumentById(id: DocumentId)
-  }
-  interface DocumentStorage {
-    +save(document: Document, data: ByteArray)
-    +load(documentId: DocumentId): ByteArray?
-    +delete(documentId: DocumentId)
-  }
+class SaveDocumentHandler {
+ +handle(command: SaveDocumentCommand): Unit
 }
-
-package "expense.domain.repository" as prepo {
-  interface DocumentRepository
+class GetDocumentHandler {
+ +handle(query: GetDocumentQuery): Document
 }
-
-package "web.infrastructure.persistence" as ppers {
-  class DocumentSQLRepository
+interface DocumentStorage {
+ +save(document: Document, data: ByteArray): Unit
+ +load(documentId: DocumentId): ByteArray?
+ +delete(documentId: DocumentId): Unit
 }
-
-package "expense.domain.entity" as pent {
-  class Document
+interface DocumentRepository <<puerto de expense>>
+class StorageService <<adaptador S3>> {
+ +save(document: Document, data: ByteArray): Unit
+ +load(documentId: DocumentId): ByteArray?
+ +delete(documentId: DocumentId): Unit
 }
-
-DocumentProcessingService "1" o-- "*" DocumentProcessor
+class DocumentSQLRepository <<adaptador JPA>>
+class Document <<referencia>>
+DocumentProcessingService --> "1..*" DocumentProcessor : selecciona por tipo
 DocumentProcessingService --> SummaryService
-PdfService .up.|> DocumentProcessor
-VoiceProcessingService .up.|> DocumentProcessor
-ImageProcessingService .up.|> DocumentProcessor
-DocumentProcessingService ..> Document : crea
-DocumentService --> DocumentRepository
-DocumentService --> DocumentStorage
-DocumentService ..> Document
-StorageService .up.|> DocumentStorage
-DocumentSQLRepository .up.|> DocumentRepository
+DocumentProcessingService ..> Document : crea sin persistir
+PdfService ..|> DocumentProcessor
+VoiceProcessingService ..|> DocumentProcessor
+ImageProcessingService ..|> DocumentProcessor
+SaveDocumentHandler --> DocumentRepository
+SaveDocumentHandler --> DocumentStorage
+GetDocumentHandler --> DocumentRepository
+StorageService ..|> DocumentStorage
+DocumentSQLRepository ..|> DocumentRepository
+note bottom of DocumentProcessingService
+ Extraer contenido y resumir no guarda el documento.
+ SaveDocumentCommand coordina metadatos y bytes.
+ Parámetros por defecto omitidos en las firmas.
+end note
 @enduml

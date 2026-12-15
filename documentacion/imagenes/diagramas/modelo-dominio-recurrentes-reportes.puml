@@ -1,0 +1,72 @@
+@startuml modelo-dominio-recurrentes-reportes
+!pragma layout smetana
+!include _estilo.iuml
+hide circle
+skinparam classAttributeIconSize 0
+title Modelo de dominio — recurrencias y reportes
+class "Espacio de trabajo" as Espacio {
+  zona horaria
+  envío mensual habilitado
+}
+class Cuenta {
+  nombre
+  moneda
+}
+class "Gasto recurrente" as Gasto {
+  nombre
+  monto
+  costo fijo o variable
+  activo
+  anticipación del aviso
+}
+class "Regla de recurrencia" as Regla {
+  periodicidad
+  fecha inicial
+  condición de fin
+}
+class "Ocurrencia de gasto recurrente" as Ocurrencia {
+  fecha estimada
+  estado: pendiente, confirmada u omitida
+  monto y fecha reales opcionales
+}
+class Asiento {
+  fecha
+  descripción
+}
+class "Reporte de gastos" as Reporte {
+  fecha de generación
+  totales separados por moneda
+  comparación con período anterior
+}
+class "Período" as Periodo {
+  inicio
+  fin
+}
+class "Índice de inflación" as Indice {
+  mes
+  variación porcentual
+}
+class "Categoría de cuenta" as CategoriaCuenta
+class "Categoría de movimiento" as CategoriaMovimiento
+Espacio "1" -- "0..*" Gasto
+Cuenta "1" -- "0..*" Gasto : origen
+Cuenta "1" -- "0..*" Gasto : destino
+Gasto "1" *-- "1" Regla
+Gasto "1" -- "0..*" Ocurrencia
+Asiento "0..1" -- "0..*" Ocurrencia : acredita el pago de
+Espacio "1" -- "0..*" Reporte : se calcula para
+Reporte "0..*" -- "1" Periodo : período consultado
+Reporte "0..*" -- "1" Periodo : período anterior
+Reporte "0..*" -- "0..*" Indice : compara importes ARS con
+Reporte ..> Ocurrencia : resume
+Reporte ..> Cuenta : agrupa por
+Reporte ..> CategoriaCuenta : agrupa por
+Reporte ..> CategoriaMovimiento : desglosa por
+note bottom of Reporte
+El reporte es un resultado calculado, no un registro
+persistido. Sin índice disponible se informa la falta
+de comparación; las monedas se mantienen separadas.
+Las flechas punteadas indican datos consultados,
+no relaciones de propiedad.
+end note
+@enduml

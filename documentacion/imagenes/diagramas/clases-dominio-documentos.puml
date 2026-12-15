@@ -1,68 +1,61 @@
-@startuml
+@startuml clases-dominio-documentos
 !pragma layout smetana
 !include _estilo.iuml
-hide empty methods
+left to right direction
+hide empty attributes
 skinparam classAttributeIconSize 0
-
-package "expense.domain.entity" as pent {
-  interface WorkspaceOwned {
-    +workspaceId: WorkspaceId
-  }
-  class Workspace
-  class User
-  class Document {
-    +id: DocumentId
-    +workspaceId: WorkspaceId
-    +filename: String
-    +filesizeBytes: Long
-    +type: DocumentType
-    +mimeType: String
-    +uploadTime: Long
-    +summary: String?
-    +content: String?
-  }
-
-  enum DocumentType {
-    PDF
-    IMAGE
-    AUDIO
-    SPREADSHEET
-    TEXT
-    UNKNOWN
-  }
+title Documentos y memoria de conversación
+class Document {
+ +id: DocumentId
+ +workspaceId: WorkspaceId
+ +filename: String
+ +filesizeBytes: Long
+ +type: DocumentType
+ +mimeType: String
+ +uploadTime: Long
+ +summary: String?
+ +content: String?
 }
-
-package "web.domain.chat" as pchat {
-  class ChatMessage {
-    +id: ChatMessageId
-    +timestamp: Long
-    +message: String
-    +author: ChatMessageAuthor
-    +userId: UserId
-    +workspaceId: WorkspaceId
-    +documentIds: List<DocumentId>
-    +chatPlatform: ChatPlatform
-    +metadata: Map<String, Any>
-  }
-
-  enum ChatMessageAuthor {
-    USER
-    ASSISTANT
-    SYSTEM
-    TOOL
-  }
-
-  enum ChatPlatform {
-    TELEGRAM
-  }
+class ChatMessage {
+ +id: ChatMessageId
+ +timestamp: Long
+ +message: String
+ +author: ChatMessageAuthor
+ +userId: UserId
+ +workspaceId: WorkspaceId
+ +documentIds: List<DocumentId>
+ +chatPlatform: ChatPlatform
+ +metadata: Map<String, Any>
 }
-
-Document .up.|> WorkspaceOwned
-Workspace "1" *-- "*" Document
-Document -- DocumentType
-ChatMessage "*" -- "0..*" Document : documentIds
-ChatMessage "*" -- "1" User : userId
-ChatMessage "*" -- "1" Workspace : workspaceId
-ChatMessage -- ChatMessageAuthor
-ChatMessage -- ChatPlatform
+enum DocumentType {
+ PDF
+ IMAGE
+ AUDIO
+ SPREADSHEET
+ TEXT
+ UNKNOWN
+}
+enum ChatMessageAuthor {
+ USER
+ ASSISTANT
+ SYSTEM
+ TOOL
+}
+enum ChatPlatform {
+ TELEGRAM
+}
+class Workspace <<referencia>>
+class User <<referencia>>
+Document "0..*" --> "1" Workspace
+Document --> DocumentType
+ChatMessage "0..*" --> "0..*" Document : documentIds
+ChatMessage "0..*" --> "1" User
+ChatMessage "0..*" --> "1" Workspace
+ChatMessage --> ChatMessageAuthor
+ChatMessage --> ChatPlatform
+note bottom of Document
+ Metadatos y contenido extraído en PostgreSQL;
+ los bytes se guardan mediante DocumentStorage.
+ No se representan operaciones generadas de data class.
+end note
 @enduml

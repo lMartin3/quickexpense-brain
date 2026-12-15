@@ -1,0 +1,26 @@
+@startuml secuencia-cu-005-001-reconstruccion
+!include _estilo.iuml
+skinparam maxMessageSize 220
+skinparam BoxPadding 5
+title CU-005-001 · Reconstruir definición y pendientes
+
+control "UpdateRecurring\nExpenseHandler" as H
+control "RecurringExpense\nAssembler" as ASM
+control "RecurringExpense\nMaterializer" as MAT
+participant "RecurringExpense\nRepository" as R
+
+H -> ASM : assemble(id, workspaceId, request, materializeFrom, materializedUntil)
+alt 9.a–b: definición inválida
+ ASM --> H : excepción
+else válida
+ ASM --> H : nueva definición
+ H -> R : save(recurringExpense)
+ H -> MAT : reconcile(recurringExpense)
+ MAT --> H : definición y ocurrencias coherentes
+end
+note over MAT
+Revisar pendientes según calendario nuevo.
+En pausa no genera nuevas ocurrencias.
+Conservar confirmadas y omitidas.
+end note
+@enduml

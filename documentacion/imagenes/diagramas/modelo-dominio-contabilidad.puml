@@ -1,0 +1,45 @@
+@startuml modelo-dominio-contabilidad
+!pragma layout smetana
+!include _estilo.iuml
+hide circle
+skinparam classAttributeIconSize 0
+title Modelo de dominio — contabilidad
+class "Espacio de trabajo" as Espacio {
+  nombre
+  zona horaria
+}
+class Cuenta {
+  nombre
+  tipo: activo, pasivo, ingreso, gasto o patrimonio
+  moneda
+}
+class "Categoría de cuenta" as CategoriaCuenta {
+  nombre
+  color
+}
+class "Categoría de movimiento" as CategoriaMovimiento {
+  nombre
+  color
+}
+class Asiento {
+  fecha
+  descripción
+}
+class "Imputación" as Imputacion {
+  monto positivo
+  sentido: débito o crédito
+}
+Espacio "1" -- "0..*" Cuenta : contiene
+Espacio "1" -- "0..*" Asiento : registra
+Espacio "1" -- "0..*" CategoriaCuenta : define
+Espacio "1" -- "0..*" CategoriaMovimiento : define
+CategoriaCuenta "0..1" -- "0..*" Cuenta : clasifica
+CategoriaMovimiento "0..1" -- "0..*" Asiento : clasifica
+Asiento "1" *-- "2..*" Imputacion : se compone de
+Cuenta "1" -- "0..*" Imputacion : recibe
+note bottom of Asiento
+Un movimiento registrado se representa con un asiento.
+Sus imputaciones pertenecen al mismo espacio de trabajo.
+El diseño detalla la validación contable y multimoneda.
+end note
+@enduml

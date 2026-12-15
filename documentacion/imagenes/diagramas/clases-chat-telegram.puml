@@ -1,46 +1,41 @@
-@startuml
+@startuml clases-chat-telegram
 !pragma layout smetana
 !include _estilo.iuml
-hide empty attributes
 left to right direction
+hide empty attributes
 skinparam classAttributeIconSize 0
-
-package "web.application.service.chat.telegram" as ptg {
-  class TelegramChatIntegration {
-    -maxAttachmentSizeBytes: Long
-    +supports(): ChatPlatform
-    +process(incoming): Result<ProcessedMessageAndAttachments>
-    +send(outbound): Result<Unit>
-  }
-  class TelegramFileService {
-    +downloadFile(fileId): ByteArray?
-  }
-  class TelegramChatClient {
-    +sendMessage(chatId, text): Result<Unit>
-  }
+title Adaptador Telegram y vinculación de identidad
+interface ChatIntegration <<referencia>>
+class TelegramChatIntegration {
+ -maxAttachmentSizeBytes: Long
+ +supports(): ChatPlatform
+ +parse(payload: String): InboundChatMessage
+ +handleCommand(\nincoming: InboundChatMessage,\ninTurnTransaction: () -> Unit): InboundMessageResult?
+ +process(incoming: InboundChatMessage): Result<ProcessedMessageAndAttachments>
+ +send(outbound: OutboundChatMessage): Result<Unit>
+ +replyTo(incoming: InboundChatMessage, text: String): Result<Unit>
 }
-
-package "web.application.service.chat" as pchat {
-  interface ChatIntegration
+class TelegramFileService {
+ +downloadFile(fileId: String): ByteArray?
 }
-
-package "web.domain.chat.exchange" as pex {
-  interface InboundChatMessage
+class TelegramChatClient <<contrato seleccionado>> {
+ +sendMessage(chatId: Long, text: String): Result<Unit>
+ +sendDocument(\nchatId: Long, filename: String, contentType: String,\ndata: ByteArray, caption: String): Result<Unit>
 }
-
-package "expense.application" as papp {
-  class UserSettingsService {
-    +getUserSettingsByTelegramIdInternal(telegramId)
-    +saveUserSettings(userSettings)
-  }
-}
-
-class DocumentProcessingService
-
-TelegramChatIntegration .up.|> ChatIntegration
+class TelegramLinkService <<referencia>>
+class DocumentProcessingService <<referencia>>
+class UserWorkspaceCache <<referencia>>
+interface QueryBus <<referencia>>
+TelegramChatIntegration ..|> ChatIntegration
 TelegramChatIntegration --> TelegramFileService
 TelegramChatIntegration --> TelegramChatClient
-TelegramChatIntegration --> UserSettingsService
+TelegramChatIntegration --> TelegramLinkService
 TelegramChatIntegration --> DocumentProcessingService
-TelegramChatIntegration ..> InboundChatMessage
+TelegramChatIntegration --> QueryBus : configuración del usuario
+TelegramChatIntegration --> UserWorkspaceCache
+note bottom of TelegramChatIntegration
+ Oculta protocolo y descarga de Telegram.
+ El vínculo comprobado identifica al usuario;
+ valida espacio y tamaño antes de procesar adjuntos.
+end note
 @enduml

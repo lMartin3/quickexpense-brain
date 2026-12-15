@@ -1,0 +1,46 @@
+@startuml secuencia-cu-005-001-alta
+!include _estilo.iuml
+skinparam maxMessageSize 220
+skinparam BoxPadding 5
+title CU-005-001 · Alta y reconciliación del calendario
+
+boundary "Gastos recurrentes\n/ formulario" as UI
+control "RecurringExpense\nController" as API
+participant "QueryBus" as QB
+participant "CommandBus" as CB
+control "CreateRecurring\nExpenseHandler" as H
+control "RecurringExpense\nAssembler" as ASM
+control "RecurringExpense\nMaterializer" as MAT
+participant "RecurringExpense\nRepository" as R
+
+UI -> API : createRecurringExpense(request)
+API -> CB : dispatch(CreateRecurringExpenseCommand(id, request))
+CB -> H : handle(command) [autorizado, transaccional y auditado]
+H -> MAT : today(workspaceId) [salvo backfill]
+MAT --> H : fecha local
+H -> ASM : assemble(id, workspaceId, request, materializeFrom, null)
+alt 9.a–b: datos, cuentas, moneda o categoría inválidos
+ ASM --> H : excepción
+ H --> CB : error; rollback
+ CB --> API : motivo
+ API --> UI : corregir formulario
+else definición válida
+ ASM --> H : RecurringExpense
+ H -> R : save(recurringExpense)
+ H -> MAT : reconcile(recurringExpense)
+ MAT --> H : definición y ocurrencias coherentes
+ H --> CB : Unit
+ CB --> API : Unit
+ API -> QB : ask(GetRecurringExpenseQuery(id))
+ QB --> API : gasto y ocurrencias
+ API --> UI : 10. Gasto recurrente creado
+end
+note over ASM, MAT
+7.a–c: calendario, fin y tolerancia según
+formulario.
+Reconciliar pendientes, conservar
+confirmadas/omitidas.
+Mismo cálculo periódico, sin relación UML
+include.
+end note
+@enduml

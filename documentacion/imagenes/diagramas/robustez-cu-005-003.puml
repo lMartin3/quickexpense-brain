@@ -1,0 +1,47 @@
+@startuml robustez-cu-005-003
+!include _estilo.iuml
+!pragma layout smetana
+top to bottom direction
+skinparam nodesep 15
+skinparam ranksep 20
+title CU-005-003 · Generar ocurrencias pendientes de gastos recurrentes
+
+actor Tiempo as T
+actor Usuario as U
+actor Telegram as TG
+actor "Servidor de correo" as MAIL
+boundary "Disparador\nprogramado" as B
+boundary "Bandeja de\nnotificaciones" as BN
+boundary "Interfaz de\nTelegram" as BT
+boundary "Interfaz de correo" as BM
+control "Generar\nocurrencias\nvencidas" as C1
+control "Seleccionar\npendientes para\navisar" as C2
+control "Notificar\nvencimientos" as C3
+entity "Espacio de trabajo" as EW
+entity "Gasto recurrente" as ER
+entity "Regla de\nrecurrencia" as EG
+entity "Ocurrencia de\ngasto recurrente" as EO
+entity "Notificación" as EN
+entity "Preferencia de\nnotificación" as EP
+entity "Usuario" as EU
+T -- B
+B -- C1 : 1–4
+C1 -- EW
+C1 -- ER
+C1 -- EG
+C1 -- EO
+C1 -- C2 : 5
+C2 -- EW
+C2 -- ER
+C2 -- EO
+C2 -- C3 : 6
+C3 -- EN
+C3 -- EP
+C3 -- EU
+C3 -- BN
+C3 -- BT
+C3 -- BM
+U -- BN
+TG -- BT
+MAIL -- BM
+@enduml

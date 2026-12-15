@@ -1,34 +1,31 @@
 @startuml secuencia-cu-003-001-adjuntos
 !include _estilo.iuml
-title CU-003-001: procesar adjuntos
+skinparam maxMessageSize 260
+skinparam BoxPadding 5
+title CU-003-001 · Identificar usuario y validar adjuntos
 
-participant "ChatService" as CHAT
-participant "Telegram" as TG
-participant "DocumentProcessing\nService" as DPS
-participant "APIs de IA\n(OpenAI / Anthropic)" as IA
-participant "DocumentService" as DOC
-database "PostgreSQL" as DB
-participant "S3" as S3
+control "TelegramChat\nIntegration" as INT
+participant "QueryBus" as QB
+participant "UserWorkspaceCache" as CACHE
+boundary "TelegramChatClient" as TG
 
-CHAT -> CHAT : verificar tamaño de los adjuntos
-loop por cada adjunto
-  CHAT -> TG : getFile (descarga)
-  TG --> CHAT : bytes
-  CHAT -> DPS : processDocument(archivo, tipo MIME)
-  alt PDF
-    DPS -> DPS : extraer texto (PDFBox)
-  else audio
-    DPS -> IA : transcribir (OpenAI whisper-1)
-    IA --> DPS : transcripción
-  else imagen
-    DPS -> IA : transcribir ticket (visión de Anthropic)
-    IA --> DPS : texto del ticket
+INT -> QB : ask(FindUserSettingsByTelegramIdQuery(chatId))
+QB --> INT : UserSettings o null
+alt 4.a–b: no vinculado / sin espacio predeterminado
+ INT -> TG : sendMessage(chatId, instrucciones)
+ INT --> INT : Result.failure
+else configuración disponible
+ INT -> CACHE : getWorkspaces(userId)
+ CACHE --> INT : espacios actuales
+ alt 4.c: ya no es miembro
+  INT -> TG : sendMessage(chatId, elegir otro espacio)
+ else miembro habilitado
+  alt 5.a: supera límite configurado (5 MB)
+   INT -> TG : sendMessage(chatId, attachmentTooLargeMessage(limit))
+  else tamaños válidos
+   ref over INT : Extracción: secuencia-cu-003-001-extraccion
+   INT --> INT : ProcessedMessageAndAttachments
   end
-  DPS -> IA : resumir contenido (Anthropic)
-  IA --> DPS : resumen
-  DPS --> CHAT : Document
-  CHAT -> DOC : saveDocument(Document)
-  DOC -> DB : guardar documento
-  DOC -> S3 : guardar archivo
+ end
 end
 @enduml

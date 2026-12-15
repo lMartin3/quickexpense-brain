@@ -1,0 +1,52 @@
+@startuml robustez-cu-007-003
+!include _estilo.iuml
+!pragma layout smetana
+top to bottom direction
+skinparam nodesep 15
+skinparam ranksep 20
+title CU-007-003 · Enviar el reporte mensual automáticamente
+
+actor Tiempo as T
+actor Usuario as U
+actor "API de indicadores" as A
+actor Telegram as TG
+actor "Servidor de correo" as MAIL
+boundary "Disparador\nprogramado" as B
+boundary "Interfaz de\nindicadores" as BI
+boundary "Bandeja de\nnotificaciones" as BN
+boundary "Interfaz de\nTelegram" as BT
+boundary "Interfaz de correo" as BM
+control "Seleccionar\nespacios y envíos\npendientes" as C1
+control "Generar reporte\nmensual" as C2
+control "Consultar\ninflación y\npreparar reenvío" as C3
+control "Notificar reporte\ny entregar PDF" as C4
+entity "Espacio de trabajo" as EW
+entity "Período" as EP
+entity "Reporte de gastos" as ER
+entity "Índice de\ninflación" as EI
+entity "Usuario" as EU
+entity "Notificación" as EN
+entity "Preferencia de\nnotificación" as EF
+T -- B
+B -- C1 : 1–2
+C1 -- EW
+C1 -- EP
+C1 -- C2 : 3
+C2 -- ER
+C2 -- C4 : 4–6
+C1 -- C3 : 7–10
+C3 -- BI
+A -- BI
+C3 -- EI
+C3 -- C2 : regenerar con inflación
+C3 -- C4 : 11
+C4 -- EU
+C4 -- EN
+C4 -- EF
+C4 -- BN
+C4 -- BT
+C4 -- BM
+U -- BN
+TG -- BT
+MAIL -- BM
+@enduml

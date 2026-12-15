@@ -1,0 +1,40 @@
+@startuml secuencia-cu-007-003-envio
+!include _estilo.iuml
+skinparam maxMessageSize 260
+skinparam BoxPadding 5
+title CU-007-003 · Primer envío del reporte (3–6)
+
+control "MonthlyReportSender" as S
+participant "MonthlyReport\nRepository" as R
+control "ExpenseReport\nGenerator" as G
+participant "EventBus" as EV
+control "NotifyMonthlyReport" as SUB
+control "NotificationService" as N
+
+S -> R : markSent(workspaceId, month, now) [en transacción]
+alt 3.a: ya enviado
+ R --> S : false; no repetir
+else primer envío
+ R --> S : true
+ S -> G : generate(workspaceId, request del mes anterior)
+ G --> S : ExpenseReport
+ opt 3.b: sin actividad / 3.c: inflación ya incluida
+  S -> R : markInflationSent(workspaceId, month, now)
+ end
+ S -> EV : publish(MonthlyReportDue) tras commit
+ EV -> SUB : on(event)
+ SUB -> N : notify(notificaciones de miembros)
+ N --> SUB : bandeja y entregas encoladas
+end
+note over SUB, N
+3.b: sin actividad, avisar sin PDF ni
+reenvío.
+3.c: inflación incluida, no reenviar.
+5.a: si falla PDF, enviar enlace sin
+adjunto.
+5.b: respetar preferencias y canales
+disponibles.
+6.a: Telegram reintenta fallo recuperable;
+abandona rechazo definitivo.
+end note
+@enduml

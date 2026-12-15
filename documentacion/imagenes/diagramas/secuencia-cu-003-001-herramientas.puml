@@ -1,0 +1,44 @@
+@startuml secuencia-cu-003-001-herramientas
+!include _estilo.iuml
+skinparam maxMessageSize 260
+skinparam BoxPadding 5
+title CU-003-001 · Interpretación, herramientas y memoria
+
+participant "CommandBus" as CB
+control "AssistantService" as AS
+participant "ChatClient Spring\nAI" as AI
+participant "AiMemory" as MEM
+control "WriteAiToolAdapter" as TOOL
+participant "QueryBus" as QB
+
+AS -> AI : prompt() / call() con herramientas permitidas
+AI -> MEM : get(conversationId)
+MEM --> AI : conversación reciente
+alt 7.a–b: rol o preferencia de solo lectura
+ note over AI, TOOL : no habilitar herramientas de escritura
+else 7–8. cambio suficientemente especificado
+ loop por operación solicitada
+  AI -> TOOL : createJournalEntry(request, toolContext) [ejemplo]
+  TOOL -> CB : dispatch(CreateJournalEntryCommand(id, request))
+  ref over CB : Registro: secuencia-cu-002-001
+  alt 8.a: rechazo del dominio
+   CB --> TOOL : DomainException
+   TOOL --> AI : error de la herramienta
+  else cambio válido
+   TOOL -> QB : ask(GetJournalEntryQuery(id))
+   QB --> TOOL : asiento
+   TOOL --> AI : resultado
+  end
+ end
+end
+AI -> MEM : add(conversationId, messages)
+AI --> AS : contenido y datos de ejecución
+note over AS, AI
+7.c: pedir dato faltante; 7.d: solo
+consultar;
+7.e: orientar pedido ajeno a finanzas.
+8.c: herramientas delegan conciliación en su
+servicio.
+11.a: texto alternativo si respuesta vacía.
+end note
+@enduml

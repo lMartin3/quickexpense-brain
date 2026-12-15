@@ -1,58 +1,53 @@
-@startuml
+@startuml clases-seguridad
 !pragma layout smetana
 !include _estilo.iuml
+left to right direction
 hide empty attributes
 skinparam classAttributeIconSize 0
-
-package "web.infrastructure.security" as psec {
-  class WorkspaceAuthenticationFilter {
-    #doFilterInternal(request, response, chain)
-  }
-  class AuthenticatedUserSyncFilter {
-    #doFilterInternal(request, response, chain)
-  }
+title Contexto de usuario y autorización compartida
+class WorkspaceAuthenticationFilter {
+ #doFilterInternal(\nrequest: HttpServletRequest,\nresponse: HttpServletResponse,\nfilterChain: FilterChain): Unit
 }
-
-package "expense.application" as papp {
-  class UserService {
-    +recordAuthenticatedUser(request): User
-    +getCurrentUser(): User
-  }
+class AuthenticatedUserSyncFilter <<filtro JWT>>
+class AuthenticationService {
+ +getCurrentUserId(): UserId
+ +getCurrentUserWorkspaceId(): WorkspaceId?
+ +getCurrentUserFullName(): String
+ +canUserAccessData(targetDataOwner: UserId): Boolean
 }
-
-package "web.infrastructure.config" as pcfg {
-  class AiToolSecurityAspect {
-    +wrapWithSecurityContext(joinPoint): Any?
-  }
+interface UserContextProvider {
+ +getCurrentUserId(): UserId
+ +getCurrentUserWorkspaceId(): WorkspaceId?
+ +getCurrentUserFullName(): String
+ +requireCurrentWorkspaceId(): WorkspaceId
+ +canUserAccessData(targetDataOwner: UserId): Boolean
 }
-
-package "web.application.service" as psvc {
-  class AuthenticationService
+class UserWorkspaceCache {
+ +getWorkspaces(userId: UserId): List<Workspace>
+ +permissionsOf(\nuserId: UserId,\nworkspaceId: WorkspaceId): Set<WorkspacePermission>
+ +evict(userId: UserId): Unit
 }
-
-package "web.infrastructure.cache" as pcache {
-  class UserWorkspaceCache {
-    +getWorkspaces(userId: UserId): List<Workspace>
-    +evict(userId: UserId)
-    +clear()
-  }
+class AiToolSecurityAspect {
+ +wrapWithSecurityContext(joinPoint: ProceedingJoinPoint): Any?
 }
-
-package "expense.domain.service" as pds {
-  interface UserContextProvider {
-    +getCurrentUserId(): UserId
-    +getCurrentUserFullName(): String
-    +getCurrentUserWorkspaceId(): WorkspaceId?
-    +canUserAccessData(targetDataOwner: UserId): Boolean
-    +canReadWorkspaceData(targetDataOwner: WorkspaceId): Boolean
-    +canWriteWorkspaceData(targetDataOwner: WorkspaceId): Boolean
-  }
+class RecordAuthenticatedUserHandler {
+ +handle(command: RecordAuthenticatedUserCommand): Unit
 }
-
-AuthenticationService .up.|> UserContextProvider
+class AuthorizationMiddleware <<referencia>>
+interface CommandBus <<referencia>>
+interface UserRepository <<puerto>>
+AuthenticationService ..|> UserContextProvider
 WorkspaceAuthenticationFilter --> UserContextProvider
 WorkspaceAuthenticationFilter --> UserWorkspaceCache
 AiToolSecurityAspect --> UserWorkspaceCache
-AuthenticatedUserSyncFilter --> UserService
-UserService --> UserContextProvider
+AuthenticatedUserSyncFilter --> CommandBus
+RecordAuthenticatedUserHandler --> UserRepository
+RecordAuthenticatedUserHandler --> UserContextProvider
+AuthorizationMiddleware ..> UserWorkspaceCache : consulta por función inyectada
+note bottom of AuthorizationMiddleware
+ El bus aplica RequiredAccess para comandos y consultas.
+ Workspace.permissionsOf define los permisos por rol.
+ Filtros HTTP y aspecto del asistente establecen contexto;
+ no sustituyen la autorización del caso de uso.
+end note
 @enduml
