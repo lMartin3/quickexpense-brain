@@ -21,6 +21,7 @@ estado: borrador
   - ~~Los movimientos divididos o en otra moneda se señalan, pero no se ajustan.~~ Corrección (14/12/2026): un movimiento dividido (más de dos cuentas) que coincide por descripción con otro monto se propone solo con la fecha del resumen, sin ajustar el monto, y rechazado (aviso `SPLIT_ENTRY`). Si la contrapartida está en otra moneda, se ajusta el monto de la cuenta conciliada pero no el de la contrapartida (aviso `CROSS_CURRENCY_ENTRY`). Las líneas del resumen en otra moneda se guardan, pero no se concilian.
 - Los recordatorios de conciliación son otro caso de uso: ~~CU-009-002~~ CU-009-003 (decisión del autor, 14/12/2026; renumerado). Al aplicar una conciliación se reinicia la cuenta de días del recordatorio.
 - En el plan de negocios la conciliación figuraba como "carga masiva desde resúmenes" para el lanzamiento (5.2) y en Plane como QUICK-43 (backlog). Resuelto (15/12/2026): el concepto de carga masiva se eliminó de todo el documento y la conciliación está en la Alpha; Plane no se actualiza (decisión del autor).
+- **Plan gratuito (decisión del autor, 15/12/2026):** conciliar con un resumen es del plan premium (6.4.1 y 6.5.2). Se agregó como regla de negocio y como camino alternativo 3.b, con el mismo criterio que el tope del asistente en CU-003-001: el plan se toma como un dato del usuario y cómo se asigna queda fuera del alcance (10.4.5). Por el chatbot ya lo impiden las restricciones de CU-003-001 (5.c y 7.f). **No está implementado:** el código no distingue planes.
 - El nombre del caso de uso es propuesta; el autor lo llamó "reconciliación de cuentas".
 - Código:
   - `web/.../service/reconciliation/ReconciliationService.kt` (`createFromStatement`: archivo o texto, uno de los dos; límite `quickexpense.reconciliation.max-statement-size-bytes` = 10 MB; verifica el permiso de escritura antes de llamar al modelo; guarda el documento y la conciliación en la misma transacción), `StatementExtractionService.kt` (modelo `claude-sonnet-5-5`, hasta 120 000 caracteres de texto; si no puede leerlo, `UnreadableStatementException`), `DocumentProcessingService.kt` (extrae el texto del archivo).
@@ -42,6 +43,7 @@ estado: borrador
 | --- | --- | --- | --- |
 | 1.0 | Martín Luraschi | Versión inicial | 14/12/2026 |
 | 1.1 | Martín Luraschi | Vocabulario unificado: movimiento y línea, y textos de la interfaz actualizados | 15/12/2026 |
+| 1.2 | Martín Luraschi | Se agrega la restricción del plan gratuito | 15/12/2026 |
 
 **Ficha del caso de uso**
 
@@ -60,7 +62,7 @@ estado: borrador
 | Poscondición | Queda una conciliación en borrador con las líneas del resumen y los cambios propuestos, y el archivo, si se subió, queda guardado como documento del espacio de trabajo; el resto sigue como en CU-009-001. |
 | Casos de uso relacionados | «extend»: CU-009-001 Conciliar cuenta |
 | Puntos de extensión y condiciones | Extiende CU-009-001 en el punto "Origen de la conciliación" (paso 3), cuando el usuario elige conciliar contra un resumen en lugar de ingresar solo el saldo; al terminar, el flujo vuelve al paso 5 de CU-009-001 (revisión, ajuste de saldo, aplicar o descartar). La ficha describe solo lo que agrega la extensión. |
-| Reglas de negocio | El resumen se envía como archivo (PDF, imagen, CSV o texto) de hasta 10 MB o como texto pegado, uno de los dos; el texto se lee de una vez hasta un máximo, y un resumen más largo se divide en períodos más cortos; un resumen tiene como máximo 2000 líneas; el período es el que indica el usuario o, si no, el que figura en el resumen o el de la primera y la última línea; el modelo de lenguaje solo transcribe el resumen y la comparación con los movimientos la hace el sistema sin IA; una línea y un movimiento se emparejan si mueven la cuenta en el mismo sentido con hasta 4 días de diferencia, primero los de igual monto (los días más cercanos primero) y después los de descripción parecida cuyos montos difieren hasta un 30 %; mismo día y monto se marca "Coincide"; otro día u otro monto se propone "Modificar" con la fecha y el monto del resumen; una línea sin movimiento se propone "Crear", con la otra cuenta y la categoría del movimiento pasado más parecido o, si no hay, de la sugerencia del modelo; un movimiento del período que no figura en el resumen se propone "Eliminar", pero rechazado, porque puede no haberse acreditado todavía; sin líneas en la moneda de la cuenta no se propone eliminar nada; las líneas en otra moneda se guardan pero no se concilian; un movimiento dividido en varias cuentas no se ajusta en monto y se propone rechazado; si la otra cuenta está en otra moneda, su monto no se modifica; los elementos que vienen del resumen no se pueden quitar, solo rechazar; editar un elemento "Coincide" lo convierte en "Modificar"; no se aplica si un movimiento que la conciliación modifica o elimina cambió o se eliminó después de leer el resumen. |
+| Reglas de negocio | Conciliar con un resumen es una función del plan premium (el mes de prueba cuenta como premium): un usuario del plan gratuito solo puede conciliar ingresando el saldo real (CU-009-001), y por el chatbot no puede enviar el resumen, porque en su plan el asistente solo recibe texto y notas de voz y solo registra gastos y consulta el saldo (CU-003-001); el resumen se envía como archivo (PDF, imagen, CSV o texto) de hasta 10 MB o como texto pegado, uno de los dos; el texto se lee de una vez hasta un máximo, y un resumen más largo se divide en períodos más cortos; un resumen tiene como máximo 2000 líneas; el período es el que indica el usuario o, si no, el que figura en el resumen o el de la primera y la última línea; el modelo de lenguaje solo transcribe el resumen y la comparación con los movimientos la hace el sistema sin IA; una línea y un movimiento se emparejan si mueven la cuenta en el mismo sentido con hasta 4 días de diferencia, primero los de igual monto (los días más cercanos primero) y después los de descripción parecida cuyos montos difieren hasta un 30 %; mismo día y monto se marca "Coincide"; otro día u otro monto se propone "Modificar" con la fecha y el monto del resumen; una línea sin movimiento se propone "Crear", con la otra cuenta y la categoría del movimiento pasado más parecido o, si no hay, de la sugerencia del modelo; un movimiento del período que no figura en el resumen se propone "Eliminar", pero rechazado, porque puede no haberse acreditado todavía; sin líneas en la moneda de la cuenta no se propone eliminar nada; las líneas en otra moneda se guardan pero no se concilian; un movimiento dividido en varias cuentas no se ajusta en monto y se propone rechazado; si la otra cuenta está en otra moneda, su monto no se modifica; los elementos que vienen del resumen no se pueden quitar, solo rechazar; editar un elemento "Coincide" lo convierte en "Modificar"; no se aplica si un movimiento que la conciliación modifica o elimina cambió o se eliminó después de leer el resumen. |
 
 **Escenario principal de éxito**
 
@@ -102,6 +104,13 @@ estado: borrador
 | -- | --- | ---------------- |
 | 3.a.1 | Sistema | Informa que el resumen no se pudo leer y que hay que enviar un PDF, una imagen, un CSV o texto, o, si es demasiado largo, que hay que dividirlo en períodos más cortos. No crea nada. |
 | 3.a.2 | — | Vuelve al paso 1. |
+
+*3.b · El Usuario está en el plan gratuito*
+
+| N.° | Actor | Acción |
+| -- | --- | ---------------- |
+| 3.b.1 | Sistema | Informa que conciliar con un resumen está disponible en el plan premium y que en el plan gratuito puede conciliar la cuenta ingresando su saldo real. No envía el resumen a la API de Anthropic ni crea nada. |
+| 3.b.2 | — | Vuelve al paso 3 de CU-009-001. |
 
 *4.a · La API de Anthropic falla o su respuesta no se puede interpretar*
 

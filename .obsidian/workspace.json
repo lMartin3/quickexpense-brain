@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "documentacion/10 - Solución Tecnológica/10.6.2 Arquitectura.md",
+                "file": "documentacion/10 - Solución Tecnológica/10.6.2.2 Diagrama de despliegue.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "10.6.2 Arquitectura"
+              "title": "10.6.2.2 Diagrama de despliegue"
             }
           },
           {
@@ -232,6 +232,10 @@
   },
   "active": "44d356abad6c8558",
   "lastOpenFiles": [
+    "latex/build/xelatex305695.fls",
+    "latex/build/xelatex305685.fls",
+    "documentacion/10 - Solución Tecnológica/10.6.2.1 Diagrama de componentes.md",
+    "documentacion/10 - Solución Tecnológica/10.6.2 Arquitectura.md",
     "latex/build/xelatex303141.fls",
     "latex/build/xelatex300158.fls",
     "latex/build/xelatex298694.fls",
@@ -241,14 +245,10 @@
     "latex/build/xelatex288003.fls",
     "latex/build/xelatex287992.fls",
     "latex/build/xelatex285358.fls",
-    "latex/build/xelatex285341.fls",
     "documentacion/10 - Solución Tecnológica/10.4.2 Requerimientos funcionales.md",
     "documentacion/10 - Solución Tecnológica/10.5.4 Prototipo de la interfaz de usuario.md",
-    "documentacion/10 - Solución Tecnológica/10.6.2 Arquitectura.md",
-    "latex/build/main.pdf",
     "documentacion/10 - Solución Tecnológica/10.4.3 Requerimientos no funcionales.md",
     "documentacion/10 - Solución Tecnológica/10.4.6 Definiciones, acrónimos y abreviaciones.md",
-    "documentacion/10 - Solución Tecnológica/10.6.2.1 Diagrama de componentes.md",
     "documentacion/10 - Solución Tecnológica/10.5.3 Modelo de dominio.md",
     "documentacion/10 - Solución Tecnológica/10.5.5 Revisión de requerimientos (hito RRR).md",
     "documentacion/10 - Solución Tecnológica/10.5.2 Especificaciones de casos de uso.md",

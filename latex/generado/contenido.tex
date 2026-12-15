@@ -5579,7 +5579,8 @@ cuenta de activo o de pasivo con su saldo real al final de un día,
 agregar los movimientos que faltan y un ajuste por la diferencia; o, a
 partir del resumen del banco o de la tarjeta, proponer qué movimientos
 crear, modificar o eliminar. Ningún cambio se aplica hasta que el
-usuario lo confirma. \\
+usuario lo confirma. La conciliación con un resumen está disponible solo
+en el plan premium. \\
 Datos obligatorios & Cuenta (de activo o de pasivo); y, según el origen,
 la fecha (no posterior a hoy) y el saldo real al final de ese día, o el
 resumen como archivo (PDF, imagen, CSV o texto de hasta 10 MB) o como
@@ -5613,6 +5614,11 @@ Casos de uso & CU-009-001; CU-009-002 \\
   \textbf{CA-20.4.} Dada una conciliación que modifica un movimiento
   existente, cuando ese movimiento cambió después de crearla, entonces
   el sistema no la aplica.
+\item
+  \textbf{CA-20.5.} Dado un usuario del plan gratuito, cuando intenta
+  conciliar una cuenta con un resumen, entonces el sistema no lee el
+  resumen, no crea la conciliación y le indica que puede conciliarla
+  ingresando el saldo real.
 \end{itemize}
 
 \subparagraph*{RF-21 Recibir recordatorios de
@@ -6595,9 +6601,9 @@ y su envío mensual, que señala los gastos que subieron más que ella. &
 RF-15 a RF-18 \\
 Notificaciones & Bandeja de notificaciones y elección de los canales
 para cada tipo de aviso. & RF-19 \\
-Conciliación & Conciliación de cuentas con el saldo real o con un
-resumen bancario o de tarjeta, y recordatorios de conciliación. & RF-20;
-RF-21 \\
+Conciliación & Conciliación de cuentas con el saldo real o, en el plan
+premium, con un resumen bancario o de tarjeta, y recordatorios de
+conciliación. & RF-20; RF-21 \\
 \end{longtable}
 }
 
@@ -20373,6 +20379,8 @@ Fecha
 1.0 & Martín Luraschi & Versión inicial & 14/12/2026 \\
 1.1 & Martín Luraschi & Vocabulario unificado: movimiento y línea, y
 textos de la interfaz actualizados & 15/12/2026 \\
+1.2 & Martín Luraschi & Se agrega la restricción del plan gratuito &
+15/12/2026 \\
 \end{longtable}
 }
 
@@ -20427,11 +20435,16 @@ conciliar contra un resumen en lugar de ingresar solo el saldo; al
 terminar, el flujo vuelve al paso 5 de CU-009-001 (revisión, ajuste de
 saldo, aplicar o descartar). La ficha describe solo lo que agrega la
 extensión. \\
-Reglas de negocio & El resumen se envía como archivo (PDF, imagen, CSV o
-texto) de hasta 10 MB o como texto pegado, uno de los dos; el texto se
-lee de una vez hasta un máximo, y un resumen más largo se divide en
-períodos más cortos; un resumen tiene como máximo 2000 líneas; el
-período es el que indica el usuario o, si no, el que figura en el
+Reglas de negocio & Conciliar con un resumen es una función del plan
+premium (el mes de prueba cuenta como premium): un usuario del plan
+gratuito solo puede conciliar ingresando el saldo real (CU-009-001), y
+por el chatbot no puede enviar el resumen, porque en su plan el
+asistente solo recibe texto y notas de voz y solo registra gastos y
+consulta el saldo (CU-003-001); el resumen se envía como archivo (PDF,
+imagen, CSV o texto) de hasta 10 MB o como texto pegado, uno de los dos;
+el texto se lee de una vez hasta un máximo, y un resumen más largo se
+divide en períodos más cortos; un resumen tiene como máximo 2000 líneas;
+el período es el que indica el usuario o, si no, el que figura en el
 resumen o el de la primera y la última línea; el modelo de lenguaje solo
 transcribe el resumen y la comparación con los movimientos la hace el
 sistema sin IA; una línea y un movimiento se emparejan si mueven la
@@ -20592,6 +20605,35 @@ hay que dividirlo en períodos más cortos. No crea nada. \\
 3.a.2 & \begin{minipage}[t]{\linewidth}\raggedright
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 \end{minipage} & Vuelve al paso 1. \\
+\end{longtable}
+}
+
+\emph{3.b · El Usuario está en el plan gratuito}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.0951}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1421}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.7618}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+N.°
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Actor
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Acción
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+3.b.1 & Sistema & Informa que conciliar con un resumen está disponible
+en el plan premium y que en el plan gratuito puede conciliar la cuenta
+ingresando su saldo real. No envía el resumen a la API de Anthropic ni
+crea nada. \\
+3.b.2 & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+\end{minipage} & Vuelve al paso 3 de CU-009-001. \\
 \end{longtable}
 }
 
