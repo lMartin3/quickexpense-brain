@@ -1,6 +1,5 @@
 @startuml
-!pragma layout smetana
-!include _estilo.iuml
+!include _estilo-ortogonal.iuml
 title Persistencia: identidad, espacios, documentos y chat (selección)
 hide circle
 

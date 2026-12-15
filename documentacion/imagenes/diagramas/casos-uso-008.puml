@@ -1,6 +1,5 @@
 @startuml casos-uso-008
-!pragma layout smetana
-!include _estilo.iuml
+!include _estilo-ortogonal.iuml
 left to right direction
 title Diagrama general — Notificaciones
 actor Usuario as U

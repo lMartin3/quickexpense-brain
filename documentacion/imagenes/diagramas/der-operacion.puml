@@ -1,6 +1,5 @@
 @startuml
-!pragma layout smetana
-!include _estilo.iuml
+!include _estilo-ortogonal.iuml
 hide circle
 title Persistencia: auditoría, colas, reportes enviados y locks
 entity workspaces {

@@ -1,8 +1,9 @@
 @startuml componentes-adaptadores
-!pragma layout smetana
-!include _estilo.iuml
+!include _estilo-ortogonal.iuml
 skinparam componentStyle uml2
-left to right direction
+skinparam nodesep 150
+skinparam ranksep 70
+top to bottom direction
 title Componentes: puertos y adaptadores de salida — release/0.0.5
 package "expense: contratos" {
  interface "Repositorios de dominio /\nExpenseReportQueryRepository" as REPO
@@ -23,16 +24,23 @@ package "Servicios" {
  [RustFS (S3)] as S3
  [SMTP / Web Push / Telegram] as OUT
 }
-SQL ..|> REPO
-CUR ..|> IND
-S3A ..|> STORAGE
-NTF ..|> NOTIFY
-SQL --> DB
-CUR --> GO
-S3A --> S3
-NTF --> OUT
-NTF --> DB : colas de salida
-NTF --> GENERATOR : genera PDF
+SQL .down.|> REPO
+CUR .down.|> IND
+S3A .down.|> STORAGE
+NTF .down.|> NOTIFY
+SQL -up-> DB
+CUR -up-> GO
+S3A -up-> S3
+NTF -up-> OUT
+NTF -up-> DB : colas de salida
+NTF -down-> GENERATOR : genera PDF
+REPO -[hidden]right- IND
+IND -[hidden]right- STORAGE
+STORAGE -[hidden]right- NOTIFY
+NOTIFY -[hidden]right- GENERATOR
+SQL -[hidden]right- CUR
+CUR -[hidden]right- S3A
+S3A -[hidden]right- NTF
 legend bottom
 Realización discontinua: el adaptador implementa el puerto del núcleo.
 Las conexiones a proveedores dependen de la configuración del ambiente.

@@ -1,6 +1,5 @@
 @startuml casos-uso-004-miembros
-!pragma layout smetana
-!include _estilo.iuml
+!include _estilo-ortogonal.iuml
 left to right direction
 title Diagrama general — Membresía y auditoría
 actor Usuario as U

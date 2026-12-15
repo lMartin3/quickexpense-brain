@@ -1,6 +1,8 @@
 @startuml
-!pragma layout smetana
-!include _estilo.iuml
+!include _estilo-ortogonal.iuml
+left to right direction
+skinparam ranksep 35
+skinparam nodesep 20
 title Persistencia: contabilidad y recurrencias (columnas seleccionadas)
 hide circle
 
@@ -104,23 +106,34 @@ entity workspaces {
   * id : varchar(255) <<PK>>
 }
 
-workspaces ||--o{ account_categories
-workspaces ||--o{ journal_categories
-workspaces ||--o{ accounts
-workspaces ||--o{ journal_entries
-workspaces ||--o{ recurring_expenses
-workspaces ||--o{ recurring_expense_instances
-account_categories |o--o{ accounts
-journal_categories |o--o{ journal_entries
-journal_categories |o--o{ recurring_expenses
-journal_entries ||--o{ journal_entries_postings
-postings ||--o| journal_entries_postings
-accounts ||--o{ recurring_expenses : origen
-accounts ||--o{ recurring_expenses : destino
-recurring_expenses ||--o{ recurring_expense_instances
-journal_entries |o--o{ recurring_expense_instances
-accounts ||..o{ postings
-workspaces ||..o{ postings
+workspaces ||-[norank]-o{ account_categories
+workspaces ||-[norank]-o{ journal_categories
+workspaces ||-[norank]-o{ accounts
+workspaces ||-[norank]-o{ journal_entries
+workspaces ||-[norank]-o{ recurring_expenses
+workspaces ||-[norank]-o{ recurring_expense_instances
+account_categories |o-[norank]-o{ accounts
+journal_categories |o-[norank]-o{ journal_entries
+journal_categories |o-[norank]-o{ recurring_expenses
+journal_entries ||-[norank]-o{ journal_entries_postings
+postings ||-[norank]-o| journal_entries_postings
+accounts ||-[norank]-o{ recurring_expenses : origen
+accounts ||-[norank]-o{ recurring_expenses : destino
+recurring_expenses ||-[norank]-o{ recurring_expense_instances
+journal_entries |o-[norank]-o{ recurring_expense_instances
+accounts ||.[norank].o{ postings
+workspaces ||.[norank].o{ postings
+
+' Columnas de lectura; los enlaces ocultos no agregan relaciones de datos.
+workspaces -[hidden]right- account_categories
+account_categories -[hidden]right- accounts
+accounts -[hidden]right- postings
+journal_categories -[hidden]right- journal_entries
+journal_entries -[hidden]right- journal_entries_postings
+recurring_expenses -[hidden]right- recurring_expense_instances
+workspaces -[hidden]-> journal_categories
+journal_categories -[hidden]-> recurring_expenses
+
 note bottom of recurring_expense_instances
 UNIQUE (recurring_expense_id, estimated_date).
 Las columnas de autoría y auditoría comunes se omiten.

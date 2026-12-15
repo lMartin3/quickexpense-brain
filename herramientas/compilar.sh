@@ -6,8 +6,13 @@
 #   herramientas/compilar.sh --con-pendientes incluye los puntos sin respuesta (con la leyenda "Pendiente")
 #   herramientas/compilar.sh --solo-latex     genera latex/generado/ sin compilar
 #   herramientas/compilar.sh --limpiar        borra latex/build/
+#   herramientas/compilar.sh --entregable NOMBRE
+#                                             compila un entregable parcial con el perfil
+#                                             herramientas/entregables/NOMBRE.conf (PUNTOS, CASOS, SALIDA)
+#   herramientas/compilar.sh --puntos SPEC    solo los puntos indicados, por ejemplo "1-5.2,10,11"
+#   herramientas/compilar.sh --casos LISTA    solo los casos de uso indicados, por ejemplo "CU-003-001,CU-005-001"
 #
-# Resultado: latex/build/main.pdf
+# Resultado: latex/build/main.pdf (o latex/build/SALIDA.pdf en un entregable parcial)
 # Requiere: pandoc, xelatex y latexmk.
 
 set -euo pipefail
@@ -18,18 +23,41 @@ LATEX="$RAIZ/latex"
 GEN="$LATEX/generado"
 BUILD="$LATEX/build"
 FILTROS="$RAIZ/herramientas/latex"
+ENTREGABLES="$RAIZ/herramientas/entregables"
 
 CON_PENDIENTES=false
 COMPILAR=true
-for arg in "$@"; do
+PUNTOS="" CASOS="" SALIDA=""
+ARG_PUNTOS="" ARG_CASOS=""
+valor_de() { [[ $# -ge 2 && -n "$2" ]] || { echo "Falta el valor de $1 (ver --help)" >&2; exit 1; }; }
+while (($#)); do
+  arg="$1"
   case "$arg" in
+    --entregable)
+      valor_de "$@"
+      perfil="$ENTREGABLES/$2.conf"
+      if [[ ! -f "$perfil" ]]; then
+        echo "No existe el entregable '$2'. Disponibles:" >&2
+        for f in "$ENTREGABLES"/*.conf; do [[ -e "$f" ]] && echo "  $(basename "$f" .conf)" >&2; done
+        exit 1
+      fi
+      # shellcheck disable=SC1090
+      source "$perfil"
+      shift ;;
+    --puntos) valor_de "$@"; ARG_PUNTOS="$2"; shift ;;
+    --casos) valor_de "$@"; ARG_CASOS="$2"; shift ;;
     --con-pendientes) CON_PENDIENTES=true ;;
     --solo-latex) COMPILAR=false ;;
     --limpiar) rm -rf "$BUILD"; echo "Borrado $BUILD"; exit 0 ;;
-    -h|--help) sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "Opción desconocida: $arg (ver --help)" >&2; exit 1 ;;
   esac
+  shift
 done
+# --puntos y --casos pisan lo definido por el perfil
+[[ -n "$ARG_PUNTOS" ]] && PUNTOS="$ARG_PUNTOS"
+[[ -n "$ARG_CASOS" ]] && CASOS="$ARG_CASOS"
+CASOS_SEL="${CASOS//,/ }"
 
 for cmd in pandoc xelatex latexmk; do
   command -v "$cmd" >/dev/null || { echo "Falta '$cmd' en el PATH" >&2; exit 1; }
@@ -71,7 +99,39 @@ convertir() {
   local archivo="$1" formato="$2"; shift 2
   pandoc "$archivo" -f markdown -t "$formato" \
     --lua-filter="$FILTROS/respuesta.lua" \
-    -M incluir_pendientes="$CON_PENDIENTES" "$@"
+    -M incluir_pendientes="$CON_PENDIENTES" \
+    ${CASOS_SEL:+-M casos="$CASOS_SEL"} "$@"
+}
+
+# --- Filtro de puntos (PUNTOS) --------------------------------------------------------
+# Compara componente a componente, con semántica de prefijo: "10" incluye 10.x y "1-5.2"
+# incluye de 1.1 a 5.2 (y 5.2.x), pero no 5.3. Sin PUNTOS se incluye todo.
+# Devuelve -1, 0 o 1 según el primer argumento (truncado a la cantidad de componentes del
+# segundo) sea menor, igual o mayor que el segundo.
+comparar_prefijo() {
+  local -a p b
+  IFS=. read -ra p <<< "$1"
+  IFS=. read -ra b <<< "$2"
+  local i x y
+  for ((i = 0; i < ${#b[@]}; i++)); do
+    x=$((10#${p[i]:-0})); y=$((10#${b[i]}))
+    ((x < y)) && { echo -1; return; }
+    ((x > y)) && { echo 1; return; }
+  done
+  echo 0
+}
+
+punto_incluido() {
+  [[ -z "$PUNTOS" ]] && return 0
+  local punto="$1" item desde hasta
+  local -a items
+  IFS=, read -ra items <<< "$PUNTOS"
+  for item in "${items[@]}"; do
+    item="${item// /}"
+    desde="${item%%-*}"; hasta="${item##*-}"
+    [[ "$(comparar_prefijo "$punto" "$desde")" -ge 0 && "$(comparar_prefijo "$punto" "$hasta")" -le 0 ]] && return 0
+  done
+  return 1
 }
 # Markdown intermedio con pipe/grid tables, que conservan el ancho de las columnas
 MD_INTERMEDIO="markdown-simple_tables-multiline_tables"
@@ -93,6 +153,11 @@ casos_incluidos() {
   [[ -d "$CASOS_DE_USO" ]] || return 0
   local f
   while IFS= read -r f; do
+    if [[ -n "$CASOS" ]]; then
+      local id
+      id="$(campo_fm "$f" id)"
+      [[ ",${CASOS// /}," == *",$id,"* ]] || continue
+    fi
     [[ -n "$(convertir "$f" "$MD_INTERMEDIO")" ]] && echo "$f"
   done < <(find "$CASOS_DE_USO" -maxdepth 1 -type f -name 'CU-*.md' | sort -V)
 }
@@ -141,8 +206,9 @@ pandoc "$DOC/00 - Preliminares/Carátula.md" -f markdown -t latex \
     declare -A intermedio_emitido=()
 
     while IFS= read -r archivo; do
-      cuerpo="$(convertir "$archivo" "$MD_INTERMEDIO")"
       punto="$(basename "$archivo" | grep -oE '^[0-9]+(\.[0-9]+)*')"
+      punto_incluido "$punto" || continue
+      cuerpo="$(convertir "$archivo" "$MD_INTERMEDIO")"
 
       # 10.5.2 se completa con los archivos de casos de uso
       extra=""
@@ -204,9 +270,10 @@ $COMPILAR || exit 0
 # --- Compilación ---------------------------------------------------------------------
 mkdir -p "$BUILD"
 cd "$LATEX"
-latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir="$BUILD" main.tex >"$BUILD/latexmk.log" 2>&1 || {
-  echo "Error al compilar. Detalle en $BUILD/main.log:" >&2
-  grep -E -A5 '^!' "$BUILD/main.log" | head -30 >&2 || tail -30 "$BUILD/latexmk.log" >&2
+JOB="${SALIDA:-main}"
+latexmk -xelatex -interaction=nonstopmode -halt-on-error -jobname="$JOB" -outdir="$BUILD" main.tex >"$BUILD/latexmk.log" 2>&1 || {
+  echo "Error al compilar. Detalle en $BUILD/$JOB.log:" >&2
+  grep -E -A5 '^!' "$BUILD/$JOB.log" | head -30 >&2 || tail -30 "$BUILD/latexmk.log" >&2
   exit 1
 }
-echo "PDF generado: $BUILD/main.pdf"
+echo "PDF generado: $BUILD/$JOB.pdf"

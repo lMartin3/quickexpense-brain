@@ -1,6 +1,8 @@
 @startuml modelo-dominio-recurrentes-reportes
-!pragma layout smetana
-!include _estilo.iuml
+!include _estilo-ortogonal.iuml
+left to right direction
+skinparam ranksep 60
+skinparam nodesep 45
 hide circle
 skinparam classAttributeIconSize 0
 title Modelo de dominio — recurrencias y reportes
@@ -62,7 +64,7 @@ Reporte ..> Ocurrencia : resume
 Reporte ..> Cuenta : agrupa por
 Reporte ..> CategoriaCuenta : agrupa por
 Reporte ..> CategoriaMovimiento : desglosa por
-note bottom of Reporte
+note left of Reporte
 El reporte es un resultado calculado, no un registro
 persistido. Sin índice disponible se informa la falta
 de comparación; las monedas se mantienen separadas.

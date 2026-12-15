@@ -1,6 +1,7 @@
 @startuml patron-command-clases
-!pragma layout smetana
-!include _estilo.iuml
+!include _estilo-ortogonal.iuml
+skinparam nodesep 35
+skinparam ranksep 50
 hide empty attributes
 hide empty methods
 skinparam classAttributeIconSize 0

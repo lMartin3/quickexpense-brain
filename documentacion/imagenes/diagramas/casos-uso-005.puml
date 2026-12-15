@@ -1,6 +1,5 @@
 @startuml casos-uso-005
-!pragma layout smetana
-!include _estilo.iuml
+!include _estilo-ortogonal.iuml
 left to right direction
 title Diagrama general — Gastos recurrentes
 actor Usuario as U
@@ -22,5 +21,5 @@ note right of CU005004
 Se activa al guardar o modificar un movimiento.
 El usuario origina la operación financiera.
 end note
-CU005002 ..> CU005001 : <<extend>>\nseleccionar una ocurrencia
+CU005002 .right.> CU005001 : <<extend>>\nseleccionar una ocurrencia
 @enduml

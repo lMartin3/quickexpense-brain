@@ -42,7 +42,7 @@ def vistas():
     texto = PUNTO.read_text(encoding="utf-8")
     vistas, vistos = [], set()
     for nombre in re.findall(r"diagramas/(clases-[\w-]+)\.svg", texto):
-        if nombre not in vistos:
+        if nombre != "clases-consolidado" and nombre not in vistos:
             vistos.add(nombre)
             vistas.append(DIR / f"{nombre}.puml")
     return vistas
@@ -129,6 +129,7 @@ def main():
         "' Generado por herramientas/clases_consolidado.py a partir de las vistas de 10.7.2. No editar a mano.",
         "' Vistas: " + ", ".join(vistas_leidas),
         "!include _estilo.iuml",
+        "skinparam linetype ortho",
         # De izquierda a derecha queda casi cuadrado; de arriba abajo, una franja muy ancha
         "left to right direction",
         "hide empty attributes",

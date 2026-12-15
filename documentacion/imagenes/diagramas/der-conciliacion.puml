@@ -1,6 +1,8 @@
 @startuml
-!pragma layout smetana
-!include _estilo.iuml
+!include _estilo-ortogonal.iuml
+left to right direction
+skinparam ranksep 25
+skinparam nodesep 20
 hide circle
 title Persistencia: conciliación y recordatorios
 entity workspaces {
@@ -74,7 +76,7 @@ reconciliations ||--o{ reconciliation_statement_lines
 reconciliations ||--o{ reconciliation_items
 reconciliation_statement_lines |o--o{ reconciliation_items
 journal_entries |o..o{ reconciliation_items : existente / resultado
-accounts ||--o| account_reconciliation_reminders
+accounts ||-right-o| account_reconciliation_reminders
 workspaces ||--o{ account_reconciliation_reminders
 note bottom of reconciliation_items
 journal_entry_id y result_journal_entry_id no tienen FK.

@@ -1,6 +1,7 @@
 @startuml clases-conciliacion
-!pragma layout smetana
-!include _estilo.iuml
+!include _estilo-ortogonal.iuml
+skinparam nodesep 30
+skinparam ranksep 40
 left to right direction
 hide empty attributes
 skinparam classAttributeIconSize 0
@@ -14,13 +15,13 @@ class ReconciliationService {
  +apply(id: ReconciliationId): Unit
 }
 class StatementExtractionService {
- +extract(statementText: String, context: Context): ExtractedStatement
+ +extract(statementText: String,\ncontext: Context): ExtractedStatement
 }
 class CreateReconciliationHandler {
- +handle(command: CreateReconciliationCommand): Unit
+ +handle(command:\nCreateReconciliationCommand): Unit
 }
 class CreateManualReconciliationHandler {
- +handle(command: CreateManualReconciliationCommand): Unit
+ +handle(command:\nCreateManualReconciliationCommand): Unit
 }
 class StatementMatcher {
  +match(input: Input): List<ReconciliationItem>
@@ -34,10 +35,10 @@ class Reconciliation {
  +periodEnd: LocalDate
  +closingBalance: BigDecimal?
  +status: ReconciliationStatus
- +withClosingBalance(balance: BigDecimal?): Reconciliation
+ +withClosingBalance(\nbalance: BigDecimal?): Reconciliation
  +editItem(\nitemId: ReconciliationItemId,\ndecision: ReconciliationDecision?,\nproposed: EntryContent?,\nadjustment: BalanceAdjustment?): Reconciliation
- +addItem(item: ReconciliationItem): Reconciliation
- +removeItem(itemId: ReconciliationItemId): Reconciliation
+ +addItem(\nitem: ReconciliationItem): Reconciliation
+ +removeItem(itemId: ReconciliationItemId):\nReconciliation
  +discard(): Reconciliation
 }
 class StatementLine {
@@ -83,7 +84,7 @@ note bottom of ReconciliationService
  en una transacción; GetReconciliationApplyPlan verifica
  movimientos modificados desde la creación del borrador.
 end note
-note bottom of Reconciliation
+note top of Reconciliation
  DRAFT admite edición; APPLIED y DISCARDED son finales.
  Propiedades y operaciones seleccionadas del agregado real.
 end note

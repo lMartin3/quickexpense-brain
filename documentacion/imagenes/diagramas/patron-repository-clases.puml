@@ -1,6 +1,7 @@
 @startuml patron-repository-clases
-!pragma layout smetana
-!include _estilo.iuml
+!include _estilo-ortogonal.iuml
+skinparam nodesep 20
+skinparam ranksep 25
 hide empty attributes
 hide empty methods
 skinparam classAttributeIconSize 0
@@ -34,5 +35,5 @@ AccountSQLRepository .up.|> AccountRepository
 AccountSQLRepository --> AccountJpaRepository
 AccountSQLRepository --> AccountCategoryJpaRepository
 AccountSQLRepository ..> AccountEntity : convierte
-AccountJpaRepository ..> AccountEntity
+AccountJpaRepository .left.> AccountEntity
 @enduml

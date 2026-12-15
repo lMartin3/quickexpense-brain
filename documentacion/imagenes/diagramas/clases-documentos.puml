@@ -1,6 +1,7 @@
 @startuml clases-documentos
-!pragma layout smetana
-!include _estilo.iuml
+!include _estilo-ortogonal.iuml
+skinparam nodesep 20
+skinparam ranksep 25
 left to right direction
 hide empty attributes
 skinparam classAttributeIconSize 0

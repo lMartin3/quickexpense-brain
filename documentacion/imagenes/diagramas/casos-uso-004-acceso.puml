@@ -1,6 +1,5 @@
 @startuml casos-uso-004-acceso
-!pragma layout smetana
-!include _estilo.iuml
+!include _estilo-ortogonal.iuml
 left to right direction
 title Diagrama general — Acceso y preferencias
 actor Usuario as U

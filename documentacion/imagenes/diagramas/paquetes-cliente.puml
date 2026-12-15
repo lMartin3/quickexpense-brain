@@ -1,6 +1,5 @@
 @startuml paquetes-cliente
-!pragma layout smetana
-!include _estilo.iuml
+!include _estilo-ortogonal.iuml
 left to right direction
 title Paquetes del cliente web — release/0.0.5
 package "quickexpense-frontend" as FRONT {

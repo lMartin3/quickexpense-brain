@@ -1,6 +1,5 @@
 @startuml
-!pragma layout smetana
-!include _estilo.iuml
+!include _estilo-ortogonal.iuml
 hide circle
 title Persistencia: notificaciones y entregas
 entity users {
@@ -51,7 +50,7 @@ users ||..o{ notification_preferences
 users ||..o{ push_subscriptions
 workspaces |o..o{ notifications
 notifications ||--o{ notification_deliveries
-push_subscriptions |o--o{ notification_deliveries
+push_subscriptions |o-down-o{ notification_deliveries
 note bottom of notification_deliveries
 Las dos FK tienen ON DELETE CASCADE.
 La bandeja pertenece al usuario y abarca varios espacios;

@@ -1,6 +1,8 @@
 @startuml patron-adapter-clases
-!pragma layout smetana
-!include _estilo.iuml
+!include _estilo-ortogonal.iuml
+skinparam packageStyle folder
+skinparam nodesep 20
+skinparam ranksep 25
 hide empty attributes
 hide empty methods
 skinparam classAttributeIconSize 0
@@ -28,6 +30,6 @@ package "AWS SDK" {
 }
 
 SaveDocumentHandler --> DocumentStorage
-StorageService .up.|> DocumentStorage
+StorageService .left.|> DocumentStorage
 StorageService --> S3Client
 @enduml

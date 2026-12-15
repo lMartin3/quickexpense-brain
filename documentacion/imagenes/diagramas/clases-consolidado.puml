@@ -2,6 +2,7 @@
 ' Generado por herramientas/clases_consolidado.py a partir de las vistas de 10.7.2. No editar a mano.
 ' Vistas: clases-cqrs, clases-dominio, clases-aplicacion, clases-seguridad, clases-chat, clases-chat-telegram, clases-chat-mensajes, clases-dominio-documentos, clases-documentos, clases-asistente, clases-herramientas, clases-reportes, clases-reportes-envio, clases-recurrentes, clases-recurrencia, clases-recurrentes-app, clases-recurrentes-reconocimiento, clases-conciliacion
 !include _estilo.iuml
+skinparam linetype ortho
 left to right direction
 hide empty attributes
 hide empty methods

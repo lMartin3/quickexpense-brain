@@ -1,6 +1,5 @@
 @startuml casos-uso-006
-!pragma layout smetana
-!include _estilo.iuml
+!include _estilo-ortogonal.iuml
 left to right direction
 title Diagrama general — Indicadores económicos
 actor Usuario as U

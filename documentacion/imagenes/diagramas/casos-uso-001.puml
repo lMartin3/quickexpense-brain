@@ -1,6 +1,5 @@
 @startuml casos-uso-001
-!pragma layout smetana
-!include _estilo.iuml
+!include _estilo-ortogonal.iuml
 left to right direction
 title Diagrama general — Cuentas y categorías
 actor Usuario as U

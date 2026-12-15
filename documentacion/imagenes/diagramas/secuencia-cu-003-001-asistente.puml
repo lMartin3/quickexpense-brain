@@ -5,12 +5,13 @@ skinparam BoxPadding 5
 title CU-003-001 · Turno atómico del mensaje
 
 control "ChatService" as CHAT
-participant "TransactionTemplate" as TX
 participant "CommandBus" as CB
 control "AssistantService" as AS
 participant "InboundMessageInbox" as IN
+participant "TransactionTemplate" as TX
 
-CHAT -> TX : execute(callback) en contexto usuario/espacio activate TX
+CHAT -> TX : execute(callback) en contexto usuario/espacio
+activate TX
 opt 6. permiso WRITE_DATA
  loop documento preparado
   CHAT -> CB : dispatch(SaveDocumentCommand(document, bytes))
@@ -27,7 +28,8 @@ alt 10.a: error o reclamación perdida
 else 10. turno completo
  CHAT --> TX : resultado
  TX --> CHAT : commit de cambios y memoria
-end deactivate TX
+end
+deactivate TX
 note over CHAT, IN
 Callback aportado por
 InboundMessageProcessor.

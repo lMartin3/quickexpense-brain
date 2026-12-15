@@ -1,6 +1,5 @@
 @startuml casos-uso-007
-!pragma layout smetana
-!include _estilo.iuml
+!include _estilo-ortogonal.iuml
 left to right direction
 title Diagrama general — Reportes
 actor Usuario as U

@@ -1,6 +1,5 @@
 @startuml modelo-dominio-conciliacion
-!pragma layout smetana
-!include _estilo.iuml
+!include _estilo-ortogonal.iuml
 hide circle
 skinparam classAttributeIconSize 0
 title Modelo de dominio — conciliación

@@ -13,11 +13,11 @@ control "MatchRecurring\nExpenseHandler" as M
 H -> J : save(journalEntry)
 H -> E : publish(JournalEntryCreated)
 E -> E : guardar en el búfer del comando
-note over H, E : el handler termina y el middleware transaccional retorna
+note over H, E : el handler termina y el middleware\ntransaccional retorna
 E -> S : on(event)
 S -> B : dispatch(MatchRecurringExpenseCommand)
 B -> M : handle(command) mediante su cadena
-opt hay una mejor coincidencia inequívoca
+opt hay una mejor coincidencia\ninequívoca
   M -> M : confirmar y guardar la instancia
 end
 @enduml

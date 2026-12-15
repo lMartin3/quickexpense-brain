@@ -1,6 +1,7 @@
 @startuml clases-chat-mensajes
-!pragma layout smetana
-!include _estilo.iuml
+!include _estilo-ortogonal.iuml
+skinparam nodesep 35
+skinparam ranksep 50
 hide empty attributes
 skinparam classAttributeIconSize 0
 title Contratos de mensajes y adjuntos del chat

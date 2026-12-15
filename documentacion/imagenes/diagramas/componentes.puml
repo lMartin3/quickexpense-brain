@@ -1,8 +1,9 @@
 @startuml componentes
-!pragma layout smetana
-!include _estilo.iuml
+!include _estilo-ortogonal.iuml
 skinparam componentStyle uml2
-left to right direction
+skinparam nodesep 60
+skinparam ranksep 60
+top to bottom direction
 title Componentes: entradas y núcleo — release/0.0.5
 actor Usuario as U
 package "Cliente web (Next.js)" {
@@ -26,24 +27,30 @@ package "Servicios" {
  [Telegram Bot API] as TG
  [Anthropic / OpenAI] as LLM
 }
-U --> UI
-U --> TG
-UI --> REST : HTTP
-UI --> KC : OIDC
-REST --> KC : claves JWT
-TG --> CHAT : recepción
-CHAT --> TG : respuestas
-CHAT --> AI
-AI --> LLM
-AI --> BUSPORT
-REST --> BUSPORT
-JOB --> BUSPORT
-BUS ..|> BUSPORT
-BUS --> HAND : despacho
-BUS --> EVT : entrega diferida
-EVT --> HAND : suscriptores
-HAND --> EVT : publica eventos
-HAND --> OUTPUT
+U -right-> UI
+U -down-> TG
+UI -right-> REST : HTTP
+UI -down-> KC : OIDC
+REST -down-> KC : claves JWT
+TG -right-> CHAT : recepción
+CHAT -left-> TG : respuestas
+CHAT -down-> AI
+AI -left-> LLM
+AI -right-> BUSPORT
+REST -right-> BUSPORT
+JOB -right-> BUSPORT
+BUS .left.|> BUSPORT
+BUS -right-> HAND : despacho
+BUS -down-> EVT : entrega diferida
+EVT -right-> HAND : suscriptores
+HAND -left-> EVT : publica eventos
+HAND -right-> OUTPUT
+KC -[hidden]down- TG
+TG -[hidden]down- LLM
+LLM -[hidden]right- KC
+REST -[hidden]down- CHAT
+KC -[hidden]right- CHAT
+AI -[hidden]down- JOB
 legend bottom
 Eventos: entrega al terminar correctamente el comando;
 puede existir una transacción exterior.

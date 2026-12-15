@@ -1,6 +1,7 @@
 @startuml clases-reportes
-!pragma layout smetana
-!include _estilo.iuml
+!include _estilo-ortogonal.iuml
+skinparam nodesep 20
+skinparam ranksep 25
 hide empty attributes
 skinparam classAttributeIconSize 0
 title Reportes de gastos e inflación (CU-007-002/003)

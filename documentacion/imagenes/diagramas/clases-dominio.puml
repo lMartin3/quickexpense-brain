@@ -1,6 +1,8 @@
 @startuml clases-dominio
-!pragma layout smetana
-!include _estilo.iuml
+!include _estilo-ortogonal.iuml
+skinparam nodesep 35
+skinparam ranksep 50
+left to right direction
 hide empty attributes
 skinparam classAttributeIconSize 0
 title Clases de diseño: contabilidad, usuarios y espacios
@@ -12,10 +14,10 @@ class Workspace {
  +timeZone: ZoneId
  +monthlyReportEnabled: Boolean
  +isMember(userId: UserId): Boolean
- +permissionsOf(userId: UserId): Set<WorkspacePermission>
- +allows(userId: UserId, permission: WorkspacePermission): Boolean
- +addMember(userId: UserId, role: WorkspaceRole): Workspace
- +changeRole(userId: UserId, role: WorkspaceRole): Workspace
+ +permissionsOf(userId: UserId):\nSet<WorkspacePermission>
+ +allows(userId: UserId,\npermission: WorkspacePermission): Boolean
+ +addMember(userId: UserId,\nrole: WorkspaceRole): Workspace
+ +changeRole(userId: UserId,\nrole: WorkspaceRole): Workspace
  +removeMember(userId: UserId): Workspace
  +transferOwnership(newOwner: UserId): Workspace
 }

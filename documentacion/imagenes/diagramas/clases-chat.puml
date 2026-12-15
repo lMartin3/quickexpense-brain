@@ -1,6 +1,7 @@
 @startuml clases-chat
-!pragma layout smetana
-!include _estilo.iuml
+!include _estilo-ortogonal.iuml
+skinparam nodesep 35
+skinparam ranksep 50
 hide empty attributes
 skinparam classAttributeIconSize 0
 title Recepción persistente y procesamiento del chat
@@ -52,7 +53,7 @@ TelegramUpdateHandler --> InboundMessageQueue
 InboundMessageQueue --> InboundMessageInbox : persiste y deduplica
 InboundMessageDispatcher --> InboundMessageInbox
 InboundMessageDispatcher --> InboundMessageProcessor
-InboundMessageProcessor --> InboundMessageInbox : finaliza o reintenta
+InboundMessageProcessor -left-> InboundMessageInbox : finaliza o reintenta
 InboundMessageProcessor --> ChatService
 InboundMessageProcessor --> "1..*" ChatIntegration : parsea
 ChatService --> "1..*" ChatIntegration : routingTable

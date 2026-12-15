@@ -1,6 +1,7 @@
 @startuml despliegue
-!pragma layout smetana
-!include _estilo.iuml
+!include _estilo-ortogonal.iuml
+skinparam nodesep 60
+skinparam ranksep 90
 title Despliegue confirmado y conexiones configurables
 node "Dispositivo del usuario" as DEV {
  artifact "Navegador web" as NAV
@@ -30,7 +31,7 @@ node "Servidor de monitoreo del autor" as HOME {
  node Grafana as GRAF
 }
 cloud "Backblaze B2\nalmacenamiento S3" as B2
-cloud "Integraciones externas" as EXT {
+cloud "Integraciones\nexternas\n " as EXT {
  node "Telegram Bot API" as TG
  node "Anthropic / OpenAI" as AI
  node "Servidor SMTP\nsegún configuración" as SMTP

@@ -1,7 +1,8 @@
 @startuml paquetes
-!pragma layout smetana
-!include _estilo.iuml
+!include _estilo-ortogonal.iuml
 top to bottom direction
+skinparam nodesep 60
+skinparam ranksep 80
 title Paquetes del backend — release/0.0.5
 package "quickexpense: módulo web" as WEB {
  package "application.controller" as CONT
@@ -18,22 +19,22 @@ package "quickexpense: módulo expense" as EXP {
  package "domain.repository,\ndomain.service;\napplication: puertos" as PORTS
  package "request" as REQ
 }
-CONT ..> SERVICES
-CONT ..> BUS
-CONT ..> REQ
-SERVICES ..> CHAT
-SERVICES ..> BUS
-SERVICES ..> HAND
-SERVICES ..> ADAPTERS
-BUS ..> HAND : despacho
-HAND ..> DOMAIN
-HAND ..> PORTS
-HAND ..> REQ
-PERSIST ..> PORTS : implementa
-ADAPTERS ..> PORTS : implementa
-CONFIG ..> BUS : ensambla
-CONFIG ..> PERSIST
-CONFIG ..> ADAPTERS
+CONT .down.> SERVICES
+CONT .right.> BUS
+CONT .right.> REQ
+SERVICES .down.> CHAT
+SERVICES .right.> BUS
+SERVICES .right.> HAND
+SERVICES .down.> ADAPTERS
+BUS .down.> HAND : despacho
+HAND .down.> DOMAIN
+HAND .down.> PORTS
+HAND .down.> REQ
+PERSIST .down.> PORTS : implementa
+ADAPTERS .down.> PORTS : implementa
+CONFIG .right.> BUS : ensambla
+CONFIG .down.> PERSIST
+CONFIG .down.> ADAPTERS
 note bottom of EXP
 Los nombres agrupados son paquetes seleccionados,
 no un inventario de todos los archivos.

@@ -1,6 +1,5 @@
 @startuml modelo-dominio-contabilidad
-!pragma layout smetana
-!include _estilo.iuml
+!include _estilo-ortogonal.iuml
 hide circle
 skinparam classAttributeIconSize 0
 title Modelo de dominio — contabilidad
@@ -29,14 +28,14 @@ class "Línea" as Linea {
   monto positivo
   sentido: débito o crédito
 }
-Espacio "1" -- "0..*" Cuenta : contiene
-Espacio "1" -- "0..*" Movimiento : registra
-Espacio "1" -- "0..*" CategoriaCuenta : define
-Espacio "1" -- "0..*" CategoriaMovimiento : define
-CategoriaCuenta "0..1" -- "0..*" Cuenta : clasifica
-CategoriaMovimiento "0..1" -- "0..*" Movimiento : clasifica
-Movimiento "1" *-- "2..*" Linea : se compone de
-Cuenta "1" -- "0..*" Linea : recibe
+Espacio "1" -down- "0..*" Cuenta : contiene
+Espacio "1" -down- "0..*" Movimiento : registra
+Espacio "1" -left- "0..*" CategoriaCuenta : define
+Espacio "1" -right- "0..*" CategoriaMovimiento : define
+CategoriaCuenta "0..1" -down- "0..*" Cuenta : clasifica
+CategoriaMovimiento "0..1" -down- "0..*" Movimiento : clasifica
+Movimiento "1" *-left- "2..*" Linea : se compone de
+Cuenta "1" -down- "0..*" Linea : recibe
 note bottom of Movimiento
 Un movimiento se compone de al menos dos líneas,
 todas sobre cuentas del mismo espacio de trabajo.

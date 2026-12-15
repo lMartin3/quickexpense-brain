@@ -60,3 +60,10 @@ Los puntos se mantienen en `borrador`: RF/RNF, criterios de aceptación, glosari
 Los nueve diagramas de robustez de los casos de uso core se rehicieron en formato horizontal, con conexiones ortogonales y grupos de interfaces, controles y entidades. Las referencias de pasos se ubican dentro de los rótulos para evitar la superposición de etiquetas flotantes. Las APIs y los servicios externos se distinguen como colaboradores pasivos (rectángulos, sin símbolo de actor); el usuario inicia los mensajes de Telegram.
 
 Por decisión del autor, la robustez se limita a los casos de uso core (anotado en la consigna propia, 10.6.1). Se había probado ampliarla a los 32 casos de uso especificados; esa ampliación se descartó y se eliminaron las 23 figuras que no son core. El inventario de robustez sigue siendo de nueve fuentes.
+
+
+## Conexiones ortogonales en las demás familias — 15/12/2026
+
+Se revisan los 89 diagramas restantes: 48 vistas estructurales parciales (casos de uso, dominio, DER, arquitectura, clases y patrones de clases), 40 secuencias y el consolidado completo de clases. No se crean diagramas nuevos ni se amplía la robustez: se mantienen sus nueve casos core.
+
+Las vistas estructurales usan Graphviz con conexiones ortogonales. La generación SVG reserva espacio para las etiquetas de relaciones y cardinalidades conservando los textos, los extremos y los tipos de relación. Las secuencias conservan sus flechas rectas nativas y se revisan notas, bloques y mensajes. El consolidado completo solo recibe el cambio de flechas, por indicación del autor; queda excluido de los ajustes y la validación de legibilidad.

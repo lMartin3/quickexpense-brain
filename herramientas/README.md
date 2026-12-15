@@ -6,15 +6,44 @@
 herramientas/compilar.sh
 ```
 
-Genera `latex/build/main.pdf` a partir de `documentacion/`.
+Genera `latex/build/main.pdf` a partir de `documentacion/` (o el PDF del entregable, ver más abajo).
 
 | Opción | Efecto |
 | --- | --- |
 | `--con-pendientes` | Incluye también los puntos sin respuesta, con la leyenda "Pendiente" |
 | `--solo-latex` | Regenera `latex/generado/` sin compilar |
 | `--limpiar` | Borra `latex/build/` |
+| `--entregable NOMBRE` | Compila un entregable parcial con el perfil `herramientas/entregables/NOMBRE.conf` (si no existe, lista los disponibles) |
+| `--puntos SPEC` | Incluye solo los puntos indicados, por ejemplo `"1-5.2,10,11"` (pisa el valor del perfil) |
+| `--casos LISTA` | Incluye solo los casos de uso indicados, por ejemplo `"CU-003-001,CU-005-001"` (pisa el valor del perfil) |
 
 Requiere `pandoc`, `xelatex` y `latexmk` (en Arch: `pandoc-cli` y los paquetes `texlive-*` instalados).
+
+### Entregables parciales
+
+Un entregable parcial compila solo una parte de los puntos y de los casos de uso, sin tocar la compilación completa. Se define con un perfil en `herramientas/entregables/NOMBRE.conf` (un archivo de bash con tres variables):
+
+```sh
+PUNTOS="1-5.2,10,11"             # puntos a incluir
+CASOS="CU-003-001,CU-005-001"    # casos de uso a incluir
+SALIDA="entregable-parcial"      # nombre del PDF: latex/build/entregable-parcial.pdf
+```
+
+```sh
+herramientas/compilar.sh --entregable parcial-cu-core
+```
+
+- **`PUNTOS`:** lista separada por comas de puntos sueltos (`10`) o rangos (`1-5.2`). Un punto entra si está dentro de algún elemento, comparando número a número: `10` incluye todos los `10.x` y `1-5.2` incluye de 1.1 a 5.2 (y sus subpuntos), pero no 5.3. Los capítulos sin ningún punto incluido no aparecen. La ficha, la descripción del documento, la carátula y el resumen ejecutivo siempre se incluyen. Sin `PUNTOS` se incluye todo.
+- **`CASOS`:** lista de ids de casos de uso separada por comas. Solo se agregan debajo de 10.5.2 los archivos `CU-*.md` cuyo `id` esté en la lista, y se filtran las marcas descritas abajo en cualquier punto.
+- `--puntos` y `--casos` pisan lo que defina el perfil. Sin `SALIDA`, el PDF es `latex/build/main.pdf`.
+
+**Marcas de casos de uso en los `.md`.** Son comentarios HTML, así que Obsidian no los muestra y no afectan la compilación completa (las marcas en línea se quitan siempre de la salida):
+
+- **Región:** `<!-- cu: CU-005-002 CU-005-003 -->` abre una región y `<!-- /cu -->` la cierra. Pueden anidarse.
+- **En línea:** `<!-- cu: CU-005-002 -->` dentro de una fila de tabla (en cualquier celda), de un ítem de lista o de un párrafo descarta esa fila, ese ítem o ese párrafo. Si una lista o una tabla se queda sin elementos, también se descarta.
+- En ambos casos el contenido **se conserva si alguno de los ids está seleccionado**. Sin `CASOS` no se filtra nada.
+
+Ejemplos reales: `10.6.1 Diagramas de robustez.md` y `10.7.1 Diagramas de secuencia.md`.
 
 ## Cómo funciona
 
@@ -36,7 +65,7 @@ Requiere `pandoc`, `xelatex` y `latexmk` (en Arch: `pandoc-cli` y los paquetes `
 
 - **Imágenes:** guardarlas en `documentacion/imagenes/` y referenciarlas con `![Descripción](../imagenes/archivo.png)`.
 - **Figuras apaisadas:** agregar `{.apaisada}` después de la imagen (`![Descripción](../imagenes/diagramas/x.svg){.apaisada}`) la ubica sola en una página, rotada 90°. Conviene para diagramas mucho más anchos que altos (lo resuelve `herramientas/latex/figuras.lua`).
-- **Diagramas:** las fuentes PlantUML están en `documentacion/imagenes/diagramas/*.puml` e incluyen `_estilo.iuml`. Los diagramas de robustez usan Graphviz (`dot`) para organizar los grupos horizontales. `herramientas/diagramas.sh` genera el SVG (para Obsidian) y el PDF (para LaTeX); en el `.md` se enlaza el SVG. Para que el texto se lea en A4, cada diagrama no debería pasar de unos 900 px de ancho. La excepción es `clases-consolidado.puml`, que une todas las vistas de clases de 10.7.2 y se genera con `herramientas/clases_consolidado.py` (no editarlo a mano; después, `herramientas/diagramas.sh clases-consolidado`).
+- **Diagramas:** las fuentes PlantUML están en `documentacion/imagenes/diagramas/*.puml` e incluyen `_estilo.iuml`. Los diagramas de robustez usan Graphviz (`dot`) para organizar los grupos horizontales. Las demás vistas estructurales incluyen `_estilo-ortogonal.iuml` y usan también Graphviz: Smetana no respeta las conexiones ortogonales. Al generar estas vistas, `ajustar_etiquetas_svg.py` (Python 3, biblioteca estándar) reserva espacio para las etiquetas de relaciones y cardinalidades antes de exportar el PDF; conserva los textos y su asociación con cada enlace. Las secuencias mantienen las flechas rectas nativas de PlantUML. El consolidado completo recibe solo la configuración ortogonal, sin ajustes de legibilidad. `herramientas/diagramas.sh` genera el SVG (para Obsidian) y el PDF (para LaTeX); en el `.md` se enlaza el SVG. Para que el texto se lea en A4, cada diagrama no debería pasar de unos 900 px de ancho. La excepción es `clases-consolidado.puml`, que une todas las vistas de clases de 10.7.2 y se genera con `herramientas/clases_consolidado.py` (no editarlo a mano; después, `herramientas/diagramas.sh clases-consolidado`).
 - **Ancho de las columnas de una tabla:** se controla con la cantidad de guiones de la línea separadora. Por ejemplo, `| ---------- | ------------------------------ |` da una columna angosta y otra ancha. Obsidian lo ignora al mostrar. Pandoc solo usa esos anchos si alguna línea de la tabla supera los 72 caracteres (si no, alargar la línea separadora manteniendo la proporción) y, además, los reajusta según el contenido. Para que se respete la proporción exacta, agregar `anchos_exactos: true` al frontmatter del punto; los casos de uso ya lo tienen activado.
 - **Orden de las figuras:** LaTeX ubica cada figura donde entra, así que el texto puede adelantarse a los diagramas de su sección. Con `figuras_en_orden: true` en el frontmatter del punto, las figuras pendientes se ubican antes del título del punto, antes de cada título interno y al final del punto. No está activado en todo el documento porque deja páginas a medio llenar antes de las figuras apaisadas.
 

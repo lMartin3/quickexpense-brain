@@ -3,3 +3,6 @@ latex/build/
 
 # Credenciales de Plane (herramientas/plane.py)
 herramientas/plane.env
+
+# Caché de Python (herramientas)
+__pycache__/
