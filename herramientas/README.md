@@ -15,13 +15,13 @@ Genera `latex/build/main.pdf` a partir de `documentacion/` (o el PDF del entrega
 | `--limpiar` | Borra `latex/build/` |
 | `--entregable NOMBRE` | Compila un entregable parcial con el perfil `herramientas/entregables/NOMBRE.conf` (si no existe, lista los disponibles) |
 | `--puntos SPEC` | Incluye solo los puntos indicados, por ejemplo `"1-5.2,10,11"` (pisa el valor del perfil) |
-| `--casos LISTA` | Incluye solo los casos de uso indicados, por ejemplo `"CU-003-001,CU-005-001"` (pisa el valor del perfil) |
+| `--casos LISTA` | Incluye en 10.5.2 solo las fichas de casos de uso indicadas, por ejemplo `"CU-003-001,CU-005-001"` (pisa el valor del perfil) |
 
 Requiere `pandoc`, `xelatex` y `latexmk` (en Arch: `pandoc-cli` y los paquetes `texlive-*` instalados).
 
 ### Entregables parciales
 
-Un entregable parcial compila solo una parte de los puntos y de los casos de uso, sin tocar la compilación completa. Se define con un perfil en `herramientas/entregables/NOMBRE.conf` (un archivo de bash con tres variables):
+Un entregable parcial compila solo una parte de los puntos y de las fichas de casos de uso, sin tocar la compilación completa. Se define con un perfil en `herramientas/entregables/NOMBRE.conf` (un archivo de bash con tres variables):
 
 ```sh
 PUNTOS="1-5.2,10,11"             # puntos a incluir
@@ -34,16 +34,8 @@ herramientas/compilar.sh --entregable parcial-cu-core
 ```
 
 - **`PUNTOS`:** lista separada por comas de puntos sueltos (`10`) o rangos (`1-5.2`). Un punto entra si está dentro de algún elemento, comparando número a número: `10` incluye todos los `10.x` y `1-5.2` incluye de 1.1 a 5.2 (y sus subpuntos), pero no 5.3. Los capítulos sin ningún punto incluido no aparecen. La ficha, la descripción del documento, la carátula y el resumen ejecutivo siempre se incluyen. Sin `PUNTOS` se incluye todo.
-- **`CASOS`:** lista de ids de casos de uso separada por comas. Solo se agregan debajo de 10.5.2 los archivos `CU-*.md` cuyo `id` esté en la lista, y se filtran las marcas descritas abajo en cualquier punto.
+- **`CASOS`:** lista de ids de casos de uso separada por comas. Solo se agregan debajo de 10.5.2 las fichas `CU-*.md` cuyo `id` esté en la lista. El resto de los puntos (robustez, secuencias, clases, etc.) se compila completo.
 - `--puntos` y `--casos` pisan lo que defina el perfil. Sin `SALIDA`, el PDF es `latex/build/main.pdf`.
-
-**Marcas de casos de uso en los `.md`.** Son comentarios HTML, así que Obsidian no los muestra y no afectan la compilación completa (las marcas en línea se quitan siempre de la salida):
-
-- **Región:** `<!-- cu: CU-005-002 CU-005-003 -->` abre una región y `<!-- /cu -->` la cierra. Pueden anidarse.
-- **En línea:** `<!-- cu: CU-005-002 -->` dentro de una fila de tabla (en cualquier celda), de un ítem de lista o de un párrafo descarta esa fila, ese ítem o ese párrafo. Si una lista o una tabla se queda sin elementos, también se descarta.
-- En ambos casos el contenido **se conserva si alguno de los ids está seleccionado**. Sin `CASOS` no se filtra nada.
-
-Ejemplos reales: `10.6.1 Diagramas de robustez.md` y `10.7.1 Diagramas de secuencia.md`.
 
 ## Cómo funciona
 

@@ -10,7 +10,7 @@
 #                                             compila un entregable parcial con el perfil
 #                                             herramientas/entregables/NOMBRE.conf (PUNTOS, CASOS, SALIDA)
 #   herramientas/compilar.sh --puntos SPEC    solo los puntos indicados, por ejemplo "1-5.2,10,11"
-#   herramientas/compilar.sh --casos LISTA    solo los casos de uso indicados, por ejemplo "CU-003-001,CU-005-001"
+#   herramientas/compilar.sh --casos LISTA    solo las fichas de casos de uso indicadas en 10.5.2, por ejemplo "CU-003-001,CU-005-001"
 #
 # Resultado: latex/build/main.pdf (o latex/build/SALIDA.pdf en un entregable parcial)
 # Requiere: pandoc, xelatex y latexmk.
@@ -57,7 +57,6 @@ done
 # --puntos y --casos pisan lo definido por el perfil
 [[ -n "$ARG_PUNTOS" ]] && PUNTOS="$ARG_PUNTOS"
 [[ -n "$ARG_CASOS" ]] && CASOS="$ARG_CASOS"
-CASOS_SEL="${CASOS//,/ }"
 
 for cmd in pandoc xelatex latexmk; do
   command -v "$cmd" >/dev/null || { echo "Falta '$cmd' en el PATH" >&2; exit 1; }
@@ -99,8 +98,7 @@ convertir() {
   local archivo="$1" formato="$2"; shift 2
   pandoc "$archivo" -f markdown -t "$formato" \
     --lua-filter="$FILTROS/respuesta.lua" \
-    -M incluir_pendientes="$CON_PENDIENTES" \
-    ${CASOS_SEL:+-M casos="$CASOS_SEL"} "$@"
+    -M incluir_pendientes="$CON_PENDIENTES" "$@"
 }
 
 # --- Filtro de puntos (PUNTOS) --------------------------------------------------------
