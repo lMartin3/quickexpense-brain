@@ -230,6 +230,8 @@
   },
   "active": "41d0e72257f6b9cf",
   "lastOpenFiles": [
+    "latex/build/xelatex420623.fls",
+    "latex/build/xelatex420599.fls",
     "latex/build/xelatex417052.fls",
     "latex/build/xelatex417036.fls",
     "latex/build/xelatex415217.fls",
@@ -241,8 +243,6 @@
     "documentacion/imagenes/diagramas/testing-journal-importes.pdf",
     "documentacion/imagenes/diagramas/testing-journal-importes.svg",
     "documentacion/imagenes/diagramas/testing-matcher-ajuste.puml",
-    "documentacion/imagenes/diagramas/testing-journal-importes.puml",
-    "documentacion/imagenes/diagramas/testing-matcher.pdf",
     "documentacion/imagenes/diagramas/testing-matcher.svg",
     "documentacion/imagenes/diagramas/testing-recurrencia.svg",
     "documentacion/imagenes/diagramas/testing-journal.svg",

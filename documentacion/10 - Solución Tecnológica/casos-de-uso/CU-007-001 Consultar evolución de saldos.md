@@ -10,6 +10,8 @@ estado: borrador
 
 ## Notas internas
 
+- Confirmación del autor (16/12/2026): Inicio ya muestra un resumen de saldos; la consulta detallada y la evolución se mantienen en Saldos.
+
 - Relevado contra el código el 14/12/2026 (rama `release/0.0.5`).
 - Frontend: `src/app/dashboard/balances/page.tsx` (sección "Saldos" del menú), `BalanceAreaChart.tsx`, `src/components/RangePicker.tsx`, hooks `useBalances` y `useTotalBalanceReport` (`useBalanceReports.ts`). Textos en `messages/es/balances.json` y `messages/es/dateRange.json`.
 - Backend (`BalanceController`, `/balance`):
@@ -44,7 +46,7 @@ estado: borrador
 | Componente | 007 Reportes |
 | Requerimientos | RF-16; RNF transversales (ver 10.4.3) |
 | Objetivo | Que el usuario conozca el saldo actual de sus cuentas, el total por moneda y cómo evolucionó el saldo de sus cuentas de activo en un período. |
-| Descripción | El usuario quiere saber cuánto dinero tiene y cuánto debe. En la sección "Saldos" ve el saldo actual de cada cuenta de activo y de pasivo, con su tipo y su moneda, y el total por moneda. Debajo, un gráfico muestra cómo cambió día a día el saldo de cada cuenta de activo en el período que elija: este mes, el mes pasado, este trimestre, los últimos 90 días, este año, el año pasado o un rango de fechas propio. |
+| Descripción | El usuario quiere saber cuánto dinero tiene y cuánto debe. Inicio ofrece un resumen de saldos. En la sección "Saldos" ve el saldo actual de cada cuenta de activo y de pasivo, con su tipo y su moneda, y el total por moneda. Debajo, un gráfico muestra cómo cambió día a día el saldo de cada cuenta de activo en el período que elija: este mes, el mes pasado, este trimestre, los últimos 90 días, este año, el año pasado o un rango de fechas propio. |
 | Actores primarios | Usuario |
 | Actores secundarios | Ninguno |
 | Evento disparador | El usuario quiere consultar sus saldos o su evolución. |

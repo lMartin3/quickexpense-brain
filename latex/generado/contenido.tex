@@ -1634,18 +1634,17 @@ Funciones
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Alpha (fines de 2026) & \textbf{Ya disponibles:} cuentas, movimientos y
-categorías; chatbot con mensajes de texto, audios y documentos PDF;
+Alpha (fines de 2026) & \textbf{Ya implementadas:} cuentas, movimientos
+y categorías; chatbot con mensajes de texto, audios y documentos PDF;
 espacios de trabajo compartidos con roles; evolución de saldos; cuentas
 en distintas monedas; cuentas de pasivo, que permiten registrar deudas
-con familiares o amigos. \textbf{A incorporar:} interpretación de fotos
-de tickets; categorización automática de gastos; invitación de miembros
-por email; seguimiento mensual de la inflación; seguimiento del tipo de
-cambio del dólar; reportes mensuales de gastos; gastos recurrentes;
-alerta ante gastos recurrentes que aumentan por encima de la inflación;
-conciliación de cuentas con el saldo real o con un resumen de tarjeta o
-de banco; instalación en el celular como aplicación web progresiva
-(PWA). \\
+con familiares o amigos; interpretación de fotos de tickets;
+categorización automática de gastos; invitación de miembros por email;
+seguimiento mensual de la inflación; seguimiento del tipo de cambio del
+dólar; reportes mensuales de gastos; gastos recurrentes; alerta ante
+gastos recurrentes que aumentan por encima de la inflación; conciliación
+de cuentas con el saldo real o con un resumen de tarjeta o de banco;
+instalación en el celular como aplicación web progresiva (PWA). \\
 Beta (febrero de 2027) & Deuda de tarjetas de crédito y cuotas
 pendientes; metas de ahorro. \\
 Lanzamiento (junio de 2027) & Integración con WhatsApp para el plan
@@ -17843,11 +17842,12 @@ Objetivo & Que el usuario conozca el saldo actual de sus cuentas, el
 total por moneda y cómo evolucionó el saldo de sus cuentas de activo en
 un período. \\
 Descripción & El usuario quiere saber cuánto dinero tiene y cuánto debe.
-En la sección ``Saldos'' ve el saldo actual de cada cuenta de activo y
-de pasivo, con su tipo y su moneda, y el total por moneda. Debajo, un
-gráfico muestra cómo cambió día a día el saldo de cada cuenta de activo
-en el período que elija: este mes, el mes pasado, este trimestre, los
-últimos 90 días, este año, el año pasado o un rango de fechas propio. \\
+Inicio ofrece un resumen de saldos. En la sección ``Saldos'' ve el saldo
+actual de cada cuenta de activo y de pasivo, con su tipo y su moneda, y
+el total por moneda. Debajo, un gráfico muestra cómo cambió día a día el
+saldo de cada cuenta de activo en el período que elija: este mes, el mes
+pasado, este trimestre, los últimos 90 días, este año, el año pasado o
+un rango de fechas propio. \\
 Actores primarios & Usuario \\
 Actores secundarios & Ninguno \\
 Evento disparador & El usuario quiere consultar sus saldos o su
@@ -22145,6 +22145,7 @@ Búsqueda & CU-002-005 & Ninguno & Resultados \\
 Gastos recurrentes & CU-005-001; CU-005-002; CU-005-003; CU-005-004 &
 Ninguno & Listado; formulario; ocurrencia pendiente; confirmación;
 omisión; confirmación automática \\
+Inicio de la aplicación & CU-007-001 & Ninguno & Resumen de saldos \\
 Saldos & CU-007-001 & Ninguno & Saldos actuales y evolución \\
 Informes & CU-007-002 & API de indicadores & Reporte; gráficos \\
 Calculadora de inflación y tipo de cambio & CU-006-001 & API de
@@ -22220,14 +22221,19 @@ Las cuentas no estaban organizadas por categoría & Comentario de los
 participantes & El listado de cuentas se agrupa por categoría, en grupos
 que se pueden contraer & Implementado (15/12/2026) \\
 El saldo debería mostrarse en la pantalla principal & Comentario de los
-participantes & Se registra como mejora para una versión posterior; el
-saldo se consulta en la pantalla Saldos & Pendiente \\
+participantes & La pantalla Inicio muestra un resumen de saldos; la
+evolución se consulta en Saldos & Implementado (confirmado por el autor,
+16/12/2026) \\
 \end{longtable}
 }
 
 Las capturas de este punto y de las fichas de casos de uso corresponden
 a la versión posterior a la revisión, que ya incorpora las dos primeras
 decisiones.
+
+El resumen de saldos en Inicio está implementado, según confirmación del
+autor del 16/12/2026; las capturas del 15/12/2026 no se actualizaron
+para esta entrega.
 
 \subcapitulo{10.6 Diseño preliminar (hito PDR)}
 
@@ -24605,7 +24611,7 @@ RF-12 & CU-004-008 & Registro de auditoría \\
 RF-13 & CU-005-001/002/003 & Gastos recurrentes; notificaciones \\
 RF-14 & CU-005-004 & Movimiento; carga rápida; ocurrencias \\
 RF-15 & CU-006-001 & Inflación; tipo de cambio \\
-RF-16 & CU-007-001 & Saldos \\
+RF-16 & CU-007-001 & Inicio (resumen de saldos); Saldos \\
 RF-17 & CU-007-002 & Informes; descarga PDF \\
 RF-18 & CU-007-003 & Configuración del espacio; notificaciones;
 correo \\
