@@ -253,7 +253,7 @@ pandoc "$DOC/00 - Preliminares/Carátula.md" -f markdown -t latex \
 # Un solo paso de pandoc para todo el contenido: así las citas se resuelven en conjunto
 # (desambiguación 2026a/2026b) y la bibliografía sale completa en 11.3 (::: {#refs}).
 pandoc "$BUILD/contenido.md" -f markdown -t latex \
-  --citeproc --csl="$FILTROS/apa.csl" --lua-filter="$FILTROS/figuras.lua" \
+  --citeproc --csl="$FILTROS/apa6.csl" --lua-filter="$FILTROS/figuras.lua" \
   --metadata-file="$BUILD/referencias.yaml" -M lang=es-AR -M link-citations=true \
   -o "$GEN/contenido.tex" 2> "$BUILD/pandoc.log" || { cat "$BUILD/pandoc.log" >&2; exit 1; }
 if grep -q 'Citeproc: citation .* not found' "$BUILD/pandoc.log"; then

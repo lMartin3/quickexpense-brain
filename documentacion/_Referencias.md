@@ -1,6 +1,6 @@
 ---
 tipo: referencias
-# Referencias bibliográficas en formato CSL (lo lee pandoc al compilar; salen en APA 7).
+# Referencias bibliográficas en formato CSL (lo lee pandoc al compilar; salen en APA 6).
 # Para citar en una sección Respuesta: [@clave] → (Autor, año); @clave → Autor (año).
 # Varias: [@clave1; @clave2]. Con página: [@clave, p. 12].
 references:
@@ -42,6 +42,17 @@ references:
   author: [{family: Saporosi, given: Gerardo}]
   issued: {date-parts: [[2013]]}
   title: Clínica empresaria
+  publisher: Macchi
+  publisher-place: Buenos Aires
+
+- id: apa2010
+  type: book
+  author: [{literal: American Psychological Association}]
+  issued: {date-parts: [[2010]]}
+  title: Publication manual of the American Psychological Association
+  edition: 6
+  publisher: American Psychological Association
+  publisher-place: Washington, DC
 
 - id: iso25010
   type: standard
@@ -149,17 +160,19 @@ references:
 
 # --- Marco político y regulatorio ---------------------------------------------------
 - id: ley25326
-  type: legislation
-  title: "Ley 25.326 de Protección de los Datos Personales"
-  issued: {date-parts: [[2000, 11, 2]]}
-  container-title: Boletín Oficial de la República Argentina
+  type: document
+  author: [{literal: "Ley 25.326"}]
+  title: Protección de los datos personales
+  issued: {date-parts: [[2000]]}
+  publisher: Boletín Oficial de la República Argentina
   URL: https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64790/texact.htm
 
 - id: decreto353
-  type: legislation
-  title: "Decreto 353/2025"
-  issued: {date-parts: [[2025, 5, 23]]}
-  container-title: Boletín Oficial de la República Argentina
+  type: document
+  author: [{literal: "Decreto 353/2025"}]
+  title: Sistema de Finanzas Abiertas
+  issued: {date-parts: [[2025]]}
+  publisher: Boletín Oficial de la República Argentina
   URL: https://www.boletinoficial.gob.ar/detalleAviso/primera/325767/20250523
 
 - id: szlak2025
@@ -466,10 +479,11 @@ references:
   URL: https://www.iprofesional.com/impuestos/446833-recategorizacion-monotributo-nuevos-honorarios-contadores
 
 - id: inpi2026res75
-  type: legislation
-  author: [{literal: Instituto Nacional de la Propiedad Industrial}]
-  issued: {date-parts: [[2026, 3, 20]]}
-  title: Resolución 75/2026
+  type: document
+  author: [{literal: "Resolución 75/2026"}]
+  issued: {date-parts: [[2026]]}
+  title: "Instituto Nacional de la Propiedad Industrial. Aranceles: actualización"
+  publisher: Boletín Oficial de la República Argentina
   URL: https://www.argentina.gob.ar/normativa/nacional/norma-424092/texto
 
 - id: beccar2026umapi
@@ -504,44 +518,49 @@ references:
   URL: https://www.noticiasnqn.com.ar/noticias/2026/10/19/357254-el-riesgo-pais-subio-a-675-puntos-y-alcanzo-su-nivel-mas-alto-de-2026
 
 - id: ley24977
-  type: legislation
-  author: [{literal: Congreso de la Nación Argentina}]
+  type: document
+  author: [{literal: "Ley 24.977"}]
   issued: {date-parts: [[1998]]}
-  title: "Ley 24.977. Régimen Simplificado para Pequeños Contribuyentes (Anexo, texto según Ley 26.565)"
+  title: "Régimen simplificado para pequeños contribuyentes (anexo, texto según Ley 26.565)"
+  publisher: Boletín Oficial de la República Argentina
   URL: https://biblioteca.afip.gob.ar/pdfp/LEY25865_ANEXO.pdf
 
 - id: ley22362
-  type: legislation
-  author: [{literal: Congreso de la Nación Argentina}]
+  type: document
+  author: [{literal: "Ley 22.362"}]
   issued: {date-parts: [[1980]]}
-  title: "Ley 22.362. Marcas y designaciones"
+  title: Marcas y designaciones
+  publisher: Boletín Oficial de la República Argentina
   URL: https://www.argentina.gob.ar/normativa/nacional/18803/texto
 
 - id: ley11723
-  type: legislation
-  author: [{literal: Congreso de la Nación Argentina}]
+  type: document
+  author: [{literal: "Ley 11.723"}]
   issued: {date-parts: [[1933]]}
-  title: "Ley 11.723. Régimen legal de la propiedad intelectual (modificada por la Ley 25.036, que incluye los programas de computación)"
+  title: "Régimen legal de la propiedad intelectual (modificada por la Ley 25.036, que incluye los programas de computación)"
+  publisher: Boletín Oficial de la República Argentina
   URL: https://www.argentina.gob.ar/normativa/nacional/ley-11723-42755
 
 - id: ley24240
-  type: legislation
-  author: [{literal: Congreso de la Nación Argentina}]
+  type: document
+  author: [{literal: "Ley 24.240"}]
   issued: {date-parts: [[1993]]}
-  title: "Ley 24.240. Defensa del consumidor"
+  title: Defensa del consumidor
+  publisher: Boletín Oficial de la República Argentina
   URL: https://www.argentina.gob.ar/normativa/nacional/ley-24240-638
 
 - id: res316-2018
-  type: legislation
-  author: [{literal: Secretaría de Comercio}]
+  type: document
+  author: [{literal: "Resolución 316/2018"}]
   issued: {date-parts: [[2018]]}
-  title: "Resolución 316/2018. Botón de baja de servicios en los sitios web de los proveedores"
+  title: "Secretaría de Comercio. Botón de baja de servicios en los sitios web de los proveedores"
+  publisher: Boletín Oficial de la República Argentina
   URL: https://www.argentina.gob.ar/node/86755
 ---
 
 # Referencias
 
-Este archivo guarda **todas las fuentes citadas** en las secciones Respuesta, en formato CSL (en el frontmatter). Al compilar, pandoc las formatea en **APA 7** y arma la lista de [[11.3 Bibliografía consultada]] con las que efectivamente se citan.
+Este archivo guarda **todas las fuentes citadas** en las secciones Respuesta, en formato CSL (en el frontmatter). Al compilar, pandoc las formatea en **APA 6** (6.ª edición, estilo `herramientas/latex/apa6.csl`) y arma la lista de [[11.3 Bibliografía consultada]] con las que efectivamente se citan.
 
 ## Cómo citar
 
@@ -552,6 +571,6 @@ Este archivo guarda **todas las fuentes citadas** en las secciones Respuesta, en
 | `[@porter1980; @kotler2016]` | (Kotler y Keller, 2016; Porter, 1980) |
 | `[@bcracaf2018, p. 12]` | (Banco Central…, 2018, p. 12) |
 
-Para agregar una fuente, sumar una entrada en el frontmatter con un `id` nuevo. Tipos más usados: `article-newspaper` (nota de diario), `webpage`, `report` (informe), `book`, `legislation` (normas), `dataset`. Si la página no tiene fecha, se omite `issued` y se agrega `accessed` (fecha de consulta).
+Para agregar una fuente, sumar una entrada en el frontmatter con un `id` nuevo. Tipos más usados: `article-newspaper` (nota de diario), `webpage`, `report` (informe), `book`, `document` (normas: el número de la norma como autor `literal`, el nombre como título y el Boletín Oficial como `publisher`), `dataset`. Si la página no tiene fecha, se omite `issued` y se agrega `accessed` (fecha de consulta).
 
 Todos los datos fueron verificados contra la fuente indicada el 05 y 06/10/2026. Notas de verificación en [[_Investigación de contexto]].
