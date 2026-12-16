@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="540" viewBox="0 0 620 540" font-family="Arial, Liberation Sans, sans-serif" font-size="14">
+  <!-- Grilla visión / acción (Saporosi, 2013). Visión: capacidad de percibir y buscar oportunidades de negocio.
+       Acción: iniciativa de hacer, aprovechamiento de las oportunidades percibidas. -->
+  <rect width="620" height="540" fill="#ffffff"/>
+
+  <!-- Cuadrante superior derecho resaltado -->
+  <rect x="340" y="40" width="220" height="200" fill="#dce8f4"/>
+
+  <!-- Grilla -->
+  <g stroke="#333333" fill="none">
+    <rect x="120" y="40" width="440" height="400" stroke-width="2"/>
+    <line x1="340" y1="40" x2="340" y2="440" stroke-width="1.5"/>
+    <line x1="120" y1="240" x2="560" y2="240" stroke-width="1.5"/>
+  </g>
+
+  <!-- Eje horizontal: visión -->
+  <g fill="#444444" text-anchor="middle">
+    <text x="230" y="462">Baja</text>
+    <text x="450" y="462">Alta</text>
+  </g>
+  <text x="340" y="492" text-anchor="middle" font-weight="bold" font-size="15">Visión</text>
+  <text x="340" y="512" text-anchor="middle" fill="#444444" font-size="12">(percibir y buscar oportunidades de negocio)</text>
+
+  <!-- Eje vertical: acción -->
+  <g fill="#444444" text-anchor="end">
+    <text x="110" y="145">Alta</text>
+    <text x="110" y="345">Baja</text>
+  </g>
+  <text transform="translate(52 240) rotate(-90)" text-anchor="middle" font-weight="bold" font-size="15">Acción</text>
+  <text transform="translate(72 240) rotate(-90)" text-anchor="middle" fill="#444444" font-size="12">(aprovechar las oportunidades percibidas)</text>
+
+  <!-- Ubicación del emprendimiento -->
+  <circle cx="450" cy="125" r="9" fill="#1f4e79"/>
+  <text x="450" y="160" text-anchor="middle" font-weight="bold" fill="#1f4e79" font-size="15">Quickexpense</text>
+  <text x="450" y="180" text-anchor="middle" fill="#1f4e79" font-size="12">oportunidad identificada (1.6)</text>
+  <text x="450" y="196" text-anchor="middle" fill="#1f4e79" font-size="12">y producto en desarrollo (1.2)</text>
+</svg>

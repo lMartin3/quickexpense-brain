@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="520" viewBox="0 0 940 520" font-family="Arial, Liberation Sans, sans-serif" font-size="14">
+  <!-- Matriz de posicionamiento relativo (Saporosi, 2013): importancia del atributo para el consumidor
+       frente a la posición de Quickexpense respecto de los competidores locales directos (Gasti y Piggy). -->
+  <rect width="940" height="520" fill="#ffffff"/>
+
+  <!-- Celda del diferencial resaltada -->
+  <rect x="660" y="200" width="240" height="120" fill="#dce8f4"/>
+
+  <!-- Grilla -->
+  <g stroke="#333333" fill="none">
+    <rect x="180" y="80" width="720" height="360" stroke-width="2"/>
+    <line x1="420" y1="80" x2="420" y2="440" stroke-width="1.5"/>
+    <line x1="660" y1="80" x2="660" y2="440" stroke-width="1.5"/>
+    <line x1="180" y1="200" x2="900" y2="200" stroke-width="1.5"/>
+    <line x1="180" y1="320" x2="900" y2="320" stroke-width="1.5"/>
+  </g>
+
+  <!-- Encabezados de columna -->
+  <text x="540" y="30" text-anchor="middle" font-weight="bold" font-size="15">Posición frente a Gasti y Piggy</text>
+  <g text-anchor="middle" font-weight="bold" fill="#444444">
+    <text x="300" y="66">Peor</text>
+    <text x="540" y="66">Igual</text>
+    <text x="780" y="66">Mejor</text>
+  </g>
+
+  <!-- Encabezados de fila -->
+  <text transform="translate(30 260) rotate(-90)" text-anchor="middle" font-weight="bold" font-size="15">Importancia para el consumidor</text>
+  <g text-anchor="end" font-weight="bold" fill="#444444">
+    <text x="168" y="136">Extrema</text>
+    <text x="168" y="256">Muy importante</text>
+    <text x="168" y="376">Importante</text>
+  </g>
+
+  <!-- Contenido -->
+  <g text-anchor="middle" fill="#222222">
+    <text x="540" y="116">Poco esfuerzo para registrar</text>
+    <text x="540" y="146">Saber cuánto se gasta y en qué</text>
+    <text x="540" y="176">Precisión al registrar montos</text>
+
+    <text x="300" y="252">Carga por WhatsApp</text>
+    <text x="300" y="272" font-size="12" fill="#444444">(solo en el plan premium)</text>
+    <text x="540" y="262">Precio (USD 6,99 por mes)</text>
+
+    <text x="300" y="376">Trayectoria e imagen de marca</text>
+    <text x="540" y="350">Pesos y dólares</text>
+    <text x="540" y="380">Cuotas y deudas</text>
+    <text x="540" y="410">Espacios compartidos</text>
+    <text x="780" y="252" font-weight="bold" fill="#1f4e79">Planificación con</text>
+    <text x="780" y="272" font-weight="bold" fill="#1f4e79">la inflación</text>
+  </g>
+
+  <text x="540" y="480" text-anchor="middle" fill="#444444" font-size="12">Elaboración propia a partir de la encuesta a jóvenes de Rosario, la inflación del INDEC y el análisis de la competencia (2.2.1).</text>
+</svg>

@@ -8,31 +8,15 @@
         "type": "tabs",
         "children": [
           {
-            "id": "44d356abad6c8558",
+            "id": "41d0e72257f6b9cf",
             "type": "leaf",
-            "pinned": true,
             "state": {
               "type": "pdf",
               "state": {
                 "file": "latex/build/main.pdf"
               },
-              "pinned": true,
               "icon": "lucide-file-text",
               "title": "main"
-            }
-          },
-          {
-            "id": "41d0e72257f6b9cf",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "documentacion/10 - Solución Tecnológica/10.5.4 Prototipo de la interfaz de usuario.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "10.5.4 Prototipo de la interfaz de usuario"
             }
           },
           {
@@ -77,8 +61,7 @@
               "title": "consigna"
             }
           }
-        ],
-        "currentTab": 4
+        ]
       }
     ],
     "direction": "vertical"
@@ -245,22 +228,27 @@
       "bases:Create new base": false
     }
   },
-  "active": "b271a453e54ba802",
+  "active": "41d0e72257f6b9cf",
   "lastOpenFiles": [
-    "latex/build/xelatex313353.fls",
-    "latex/build/xelatex313350.fls",
-    "latex/build/xelatex310149.fls",
-    "latex/build/xelatex309871.fls",
+    "latex/build/maindbg.pdf",
+    "latex/build/maindbg.log",
+    "latex/build/maindbg.toc",
+    "latex/build/maindbg.aux",
+    "latex/maindbg.tex",
+    "latex/build/maindbg.tex",
+    "latex/build/xelatex386964.fls",
+    "latex/build/xelatex386962.fls",
+    "documentacion/10 - Solución Tecnológica/10.5.4 Prototipo de la interfaz de usuario.md",
+    "latex/build/main.pdf",
+    "latex/build/xelatex383895.fls",
+    "latex/build/xelatex383792.fls",
+    "documentacion/imagenes/matriz-posicionamiento-relativo.svg",
+    "documentacion/imagenes/grilla-vision-accion.svg",
+    "documentacion/imagenes/coordenadas-producto-mercado.svg",
+    "fuentes/consigna.md",
     "fuentes/apuntes.md",
     "documentacion/10 - Solución Tecnológica/10.7.4 Revisión del diseño crítico (hito CDR).md",
-    "fuentes/bibliografia-cursada.md.tmp.305177.92caf8527e42",
     "fuentes/bibliografia-cursada.md",
-    "fuentes/bibliografia-cursada.md.tmp.305177.f577a3bb7161",
-    "latex/build/xelatex254230.fls",
-    "latex/build/xelatex254207.fls",
-    "herramientas/entregables/sed9U0L8B",
-    "latex/build/entregable-parcial.pdf",
-    "latex/build/xelatex235301.fls",
     "documentacion/imagenes/diagramas/clases-consolidado.svg",
     "documentacion/imagenes/diagramas/patron-adapter-clases.svg",
     "documentacion/imagenes/diagramas/patron-repository-clases.svg",
@@ -268,12 +256,8 @@
     "documentacion/imagenes/diagramas/patron-cadena-clases.svg",
     "documentacion/imagenes/diagramas/patron-command-clases.svg",
     "documentacion/imagenes/diagramas/patron-adapter.svg",
-    "documentacion/imagenes/diagramas/patron-repository.svg",
-    "documentacion/imagenes/diagramas/patron-observer.svg",
-    "documentacion/imagenes/diagramas/patron-cadena.svg",
     "documentacion/10 - Solución Tecnológica/10.7.3 Patrones de diseño.md",
     "documentacion/10 - Solución Tecnológica/10.7.1 Diagramas de secuencia.md",
-    "documentacion/10 - Solución Tecnológica/10.5.4 Prototipo de la interfaz de usuario.md",
     "documentacion/10 - Solución Tecnológica/10.8.2 Matriz de trazabilidad.md",
     "documentacion/05 - Plan de Acción/5.2 Programas específicos de acción.md",
     "documentacion/05 - Plan de Acción/5.1 Programas generales de acción.md",
@@ -291,7 +275,6 @@
     "documentacion/10 - Solución Tecnológica/10.4.4 Criterios de aceptación.md",
     "documentacion/10 - Solución Tecnológica/10.8.1 Especificación de casos de prueba y testing estructural.md",
     "documentacion/10 - Solución Tecnológica/10.6.1 Diagramas de robustez.md",
-    "documentacion/10 - Solución Tecnológica/10.6.2.3 Decisiones de arquitectura.md",
-    "documentacion/10 - Solución Tecnológica/10.1 Carátula.md"
+    "documentacion/10 - Solución Tecnológica/10.6.2.3 Decisiones de arquitectura.md"
   ]
 }

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="580" viewBox="0 0 960 580" font-family="Arial, Liberation Sans, sans-serif" font-size="16">
+  <!-- Coordenadas producto-mercado (Saporosi, 2013): funciones, tecnologías y grupos de consumidores.
+       Proyección oblicua: X = funciones (derecha), Y = grupos de consumidores (arriba), Z = tecnologías (diagonal). -->
+  <rect width="960" height="580" fill="#ffffff"/>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333333"/>
+    </marker>
+  </defs>
+
+  <!-- Ejes -->
+  <g stroke="#333333" stroke-width="2" fill="none">
+    <line x1="420" y1="380" x2="905" y2="380" marker-end="url(#flecha)"/>
+    <line x1="420" y1="380" x2="420" y2="70" marker-end="url(#flecha)"/>
+    <line x1="420" y1="380" x2="204" y2="542" marker-end="url(#flecha)"/>
+  </g>
+
+  <!-- Títulos de los ejes -->
+  <g font-weight="bold" font-size="15" fill="#1f1f1f">
+    <text x="905" y="368" text-anchor="end">Funciones</text>
+    <text x="432" y="66">Grupos de consumidores</text>
+    <text x="196" y="566" text-anchor="end">Tecnologías</text>
+  </g>
+
+  <!-- Marcas del eje de funciones -->
+  <g stroke="#333333" stroke-width="2">
+    <line x1="560" y1="374" x2="560" y2="386"/>
+    <line x1="700" y1="374" x2="700" y2="386"/>
+    <line x1="840" y1="374" x2="840" y2="386"/>
+  </g>
+  <g text-anchor="middle" fill="#444444">
+    <text x="560" y="404">Registro</text>
+    <text x="560" y="421">de gastos</text>
+    <text x="700" y="404">Presupuesto,</text>
+    <text x="700" y="421">metas y deudas</text>
+  </g>
+  <g text-anchor="middle" fill="#1f4e79" font-weight="bold">
+    <text x="840" y="404">Planificación</text>
+    <text x="840" y="421">con la inflación</text>
+  </g>
+
+  <!-- Marcas del eje de grupos de consumidores -->
+  <g stroke="#333333" stroke-width="2">
+    <line x1="414" y1="290" x2="426" y2="290"/>
+    <line x1="414" y1="200" x2="426" y2="200"/>
+    <line x1="414" y1="110" x2="426" y2="110"/>
+  </g>
+  <g text-anchor="end" fill="#444444">
+    <text x="406" y="295">Público general (global)</text>
+    <text x="406" y="205">Usuarios de una billetera</text>
+  </g>
+  <g text-anchor="end" fill="#1f4e79" font-weight="bold">
+    <text x="406" y="107">Jóvenes de 18 a 35 años</text>
+    <text x="406" y="124">de Rosario</text>
+  </g>
+
+  <!-- Marcas del eje de tecnologías -->
+  <g stroke="#333333" stroke-width="2">
+    <line x1="360" y1="417" x2="368" y2="427"/>
+    <line x1="304" y1="459" x2="312" y2="469"/>
+    <line x1="248" y1="501" x2="256" y2="511"/>
+  </g>
+  <g text-anchor="end" fill="#444444">
+    <text x="350" y="427">Planilla o cuaderno</text>
+    <text x="294" y="469">Aplicación con carga manual</text>
+  </g>
+  <g text-anchor="end" fill="#1f4e79" font-weight="bold">
+    <text x="230" y="499">Asistente conversacional</text>
+    <text x="230" y="516">con IA y aplicación web</text>
+  </g>
+
+  <!-- Ubicación de Quickexpense: una función, una tecnología y un grupo de consumidores -->
+  <g stroke="#1f4e79" stroke-width="1.5" stroke-dasharray="6 5" fill="none">
+    <line x1="672" y1="236" x2="840" y2="380"/>
+    <line x1="672" y1="236" x2="420" y2="110"/>
+    <line x1="672" y1="236" x2="252" y2="506"/>
+  </g>
+  <circle cx="672" cy="236" r="9" fill="#1f4e79"/>
+  <rect x="690" y="216" width="130" height="30" rx="4" fill="#ffffff" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="755" y="236" text-anchor="middle" font-weight="bold" fill="#1f4e79" font-size="15">Quickexpense</text>
+</svg>

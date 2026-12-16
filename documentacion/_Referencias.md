@@ -28,6 +28,21 @@ references:
   edition: "15"
   publisher: Pearson
 
+- id: kotler2008
+  type: book
+  author: [{family: Kotler, given: Philip}, {family: Armstrong, given: Gary}]
+  issued: {date-parts: [[2008]]}
+  title: Fundamentos de marketing
+  edition: "8"
+  publisher: Pearson Educación
+  publisher-place: México
+
+- id: saporosi2013
+  type: book
+  author: [{family: Saporosi, given: Gerardo}]
+  issued: {date-parts: [[2013]]}
+  title: Clínica empresaria
+
 - id: iso25010
   type: standard
   author: [{literal: International Organization for Standardization}]
@@ -52,6 +67,22 @@ references:
   title: "Índice de precios al consumidor (IPC). Septiembre de 2026"
   collection-title: Informes técnicos
   URL: https://www.indec.gob.ar/uploads/informesdeprensa/ipc_10_268C45A9444C.pdf
+
+- id: gimenez2025inflacion
+  type: article-newspaper
+  author: [{family: Giménez, given: José}]
+  issued: {date-parts: [[2025, 1, 14]]}
+  title: "La inflación de 2024 fue del 117,8%, casi la mitad que en 2023"
+  container-title: Chequeado
+  URL: https://chequeado.com/el-explicador/la-inflacion-de-2024-fue-del-1178-casi-la-mitad-que-en-2023/
+
+- id: gimenez2026inflacion
+  type: article-newspaper
+  author: [{family: Giménez, given: José}]
+  issued: {date-parts: [[2026, 1, 13]]}
+  title: "La inflación se aceleró en diciembre, pero 2025 cerró con el valor más bajo en 8 años"
+  container-title: Chequeado
+  URL: https://chequeado.com/nota/la-inflacion-se-acelero-en-diciembre-pero-2025-cerro-con-el-valor-mas-bajo-en-8-anos
 
 - id: indec2026pib
   type: report
@@ -231,6 +262,22 @@ references:
   title: "Cuántos somos, cómo estamos: deudas de los 40 años de democracia en el departamento Rosario"
   container-title: El Ciudadano
   URL: https://elciudadanoweb.com/cuantos-somos-como-estamos-deudas-de-los-40-anos-de-democracia-en-el-departamento-rosario/
+
+- id: iproup2025estafas
+  type: article-newspaper
+  author: [{literal: iProUP}]
+  issued: {date-parts: [[2025, 5, 4]]}
+  title: "Boom de estafas en celulares: el triste récord con billeteras virtuales que marcó la Argentina"
+  container-title: iProUP
+  URL: https://www.iproup.com/coffee-break/55822-estafas-en-celulares-el-triste-record-que-marco-la-argentina
+
+- id: dergarabedian2026pagos
+  type: article-newspaper
+  author: [{family: Dergarabedian, given: César}]
+  issued: {date-parts: [[2026, 11, 25]]}
+  title: "Los argentinos aprueban las billeteras digitales pero frenan a la inteligencia artificial"
+  container-title: iProfesional
+  URL: https://www.iprofesional.com/tecnologia/469969-pagos-digitales-en-argentina-confianza-y-limites-a-la-ia
 
 # --- Competencia ------------------------------------------------------------------------
 - id: gasti2026
