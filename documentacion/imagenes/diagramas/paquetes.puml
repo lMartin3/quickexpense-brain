@@ -3,7 +3,7 @@
 top to bottom direction
 skinparam nodesep 60
 skinparam ranksep 80
-title Paquetes del backend — release/0.0.5
+title Paquetes del backend
 package "quickexpense: módulo web" as WEB {
  package "application.controller" as CONT
  package "application.service\nchat, ai, document,\nreport, recurring,\nreconciliation, notification" as SERVICES

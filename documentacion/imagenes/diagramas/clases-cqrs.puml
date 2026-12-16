@@ -5,7 +5,7 @@ skinparam ranksep 50
 left to right direction
 hide empty attributes
 skinparam classAttributeIconSize 0
-title Despacho de comandos, consultas y eventos (release/0.0.5)
+title Despacho de comandos, consultas y eventos
 interface Command {
  +requiredAccess: RequiredAccess
  +auditTarget: AuditTarget?

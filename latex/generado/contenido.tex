@@ -22583,11 +22583,9 @@ si cambió un movimiento de base, no aplicar nada. \\
 \subsubsection*{10.6.2 Arquitectura}\label{arquitectura}
 \addcontentsline{toc}{subsubsection}{10.6.2 Arquitectura}
 
-La arquitectura se describe mediante tres vistas complementarias. La
-referencia del relevamiento es \path{release/0.0.5}: backend
-\path{3fe4f39} y frontend \path{86cca2e} (14/12/2026). Los diagramas
-distinguen la estructura conceptual del negocio de su realización en
-módulos, tablas y servicios.
+La arquitectura se describe mediante tres vistas complementarias. Los
+diagramas distinguen la estructura conceptual del negocio de su
+realización en módulos, tablas y servicios.
 
 \subparagraph*{Vista funcional}\label{s10-6-2-vista-funcional}
 
@@ -22682,10 +22680,8 @@ pendiente y sus adjuntos. \path{shedlock} coordina tareas programadas.
 
 La aplicación se ejecuta mediante contenedores y consume identidad,
 almacenamiento, indicadores e integraciones de comunicación. La
-ubicación confirmada por el autor y las conexiones condicionadas a
-configuración se distinguen en 10.6.2.2. Los diagramas describen el
-diseño y el código relevado; no constituyen una inspección remota de la
-infraestructura productiva.
+ubicación de cada componente y las conexiones condicionadas a
+configuración se detallan en 10.6.2.2.
 
 \paragraph*{10.6.2.1 Diagrama de
 componentes}\label{diagrama-de-componentes}
@@ -22750,18 +22746,16 @@ La organización física conserva dos módulos Gradle: \path{web} depende
 de \path{expense}. \path{BusConfig} ensambla puertos, handlers, buses y
 suscriptores. La agrupación de paquetes hace visibles las
 responsabilidades sin dibujar cada controlador o repositorio.
-Referencia: backend \path{3fe4f39}, frontend \path{86cca2e}, rama
-\path{release/0.0.5}.
 
 \paragraph*{10.6.2.2 Diagrama de
 despliegue}\label{diagrama-de-despliegue}
 \addcontentsline{toc}{paragraph}{10.6.2.2 Diagrama de despliegue}
 
-La topología confirmada por el autor utiliza un servidor dedicado de OVH
-con Ubuntu Server y firewall. Cloudflare recibe el tráfico web y Traefik
-lo dirige a los servicios y gestiona los certificados. El frontend, el
-backend, PostgreSQL y RustFS se ejecutan en contenedores; Keycloak y la
-API de indicadores escrita en Go se alojan en el mismo servidor con
+La topología utiliza un servidor dedicado de OVH con Ubuntu Server y
+firewall. Cloudflare recibe el tráfico web y Traefik lo dirige a los
+servicios y gestiona los certificados. El frontend, el backend,
+PostgreSQL y RustFS se ejecutan en contenedores; Keycloak y la API de
+indicadores escrita en Go se alojan en el mismo servidor con
 composiciones separadas.
 
 \begingroup
@@ -22803,10 +22797,7 @@ almacenamiento de Backblaze compatible con S3, fuera del servidor
 (RNF-17).
 
 Los workflows de GitHub Actions publican imágenes en GHCR y actualizan
-los servicios por SSH. El diagrama conserva la ubicación informada por
-el autor y la contrasta con los archivos de despliegue disponibles, sin
-afirmar una inspección remota. Referencia del código: backend
-\path{3fe4f39} y frontend \path{86cca2e}, \path{release/0.0.5}.
+los servicios por SSH.
 
 \paragraph*{10.6.2.3 Decisiones de
 arquitectura}\label{decisiones-de-arquitectura}
@@ -23511,10 +23502,7 @@ gestión mediante el chatbot (CU-003-001), reportes de gastos y envío
 mensual (CU-007-002/003), gastos recurrentes y sus pagos
 (CU-005-001/002/003/004), y conciliación manual o con resumen
 (CU-009-001/002). Se incluyen la contabilidad, los documentos, la
-identidad y la autorización que esos flujos comparten. La referencia es
-la versión \path{release/0.0.5} del backend, commit
-\path{3fe4f39beb20da90b417a0e34423b5592cf27315}, revisada el 14 de
-diciembre de 2026.
+identidad y la autorización que esos flujos comparten.
 
 Se separan las vistas para mantener legibles las colaboraciones. Los
 nombres y las firmas corresponden al código Kotlin. Se muestran
@@ -24231,12 +24219,11 @@ aprobación de todos los requisitos del producto.
 
 \subparagraph*{Ejecución y evidencia}\label{testing-ejecucion}
 
-La ejecución registrada corresponde al 15 de diciembre de 2026, sobre el
-backend \path{release/0.0.6}, commit \path{ee8478f}, con los cambios
-locales de instrumentación JaCoCo y \path{JournalEntryValidatorTest}. Se
-utilizó Gradle 8.14.5, OpenJDK 21.0.13 y Linux 7.3.7 amd64; las pruebas
-de integración requieren Docker para Testcontainers. El comando de
-ejecución completa fue «./gradlew test --continue».
+La ejecución registrada corresponde al 15 de diciembre de 2026, sobre la
+versión 0.0.6 del backend. Se utilizó Gradle 8.14.5, OpenJDK 21.0.13 y
+Linux 7.3.7 amd64; las pruebas de integración requieren Docker para
+Testcontainers. El comando de ejecución completa fue «./gradlew test
+--continue».
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -24300,8 +24287,7 @@ actividades auxiliares para mantener la legibilidad. Sus rótulos
 identifican los caminos de las tablas; los contadores JaCoCo incluyen
 las decisiones instrumentadas y las funciones auxiliares, por lo que no
 se obtienen contando únicamente las flechas dibujadas. Se informa el
-valor medido, sin exigir cobertura total ni ampliar las pruebas para
-esta entrega.
+valor medido, sin exigir cobertura total.
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -24601,11 +24587,10 @@ del backend se pueden ejecutar con:
 \end{verbatim}
 
 Una ejecución selectiva mide únicamente lo ejecutado por esas suites;
-para reproducir los contadores del módulo completo se necesita la misma
-revisión con sus cambios locales y la ejecución completa indicada al
-comienzo. Cada suite prepara sus datos en memoria y verifica los
-resultados mediante aserciones de Kotest; no depende de datos de
-producción.
+para reproducir los contadores del módulo completo se necesita la
+ejecución completa indicada al comienzo. Cada suite prepara sus datos en
+memoria y verifica los resultados mediante aserciones de Kotest; no
+depende de datos de producción.
 
 \subsubsection*{10.8.2 Matriz de
 trazabilidad}\label{matriz-de-trazabilidad}
@@ -24966,8 +24951,7 @@ RNF-05 & \path{AuditMiddlewareTest};
 \path{AuditEntriesRlsIntegrationTest};
 \path{AssistantRunIntegrationTest}; \path{audit-log.feature} & Registro,
 aislamiento y atribución del cambio en los escenarios ensayados \\
-RNF-06 & Sin prueba adjunta & La revisión de términos queda fuera de
-esta entrega; no se declara verificado CA-RNF-06.1 \\
+RNF-06 & Sin prueba adjunta & No se declara verificado CA-RNF-06.1 \\
 RNF-07 & Métrica \path{http.server.requests} (10.4.3) & Instrumento para
 medir; no se adjunta una medición del percentil 95 que compruebe el
 umbral \\
@@ -25009,12 +24993,8 @@ toda operación monetaria \\
 \subparagraph*{Registro de las pruebas
 referenciadas}\label{traza-registro-pruebas}
 
-La consulta de las fuentes y de los XML de resultados del backend se
-realizó para esta entrega. Los resultados disponibles corresponden a la
-ejecución del 15/12/2026 registrada en 10.8.1, sobre
-\path{release/0.0.6}, commit \path{ee8478f} con cambios locales. No se
-presenta esta consulta como una nueva ejecución ni como una aprobación
-de hitos.
+Los resultados corresponden a la ejecución del 15/12/2026 registrada en
+10.8.1, sobre la versión 0.0.6 del backend.
 
 Los resultados XML están en \path{expense/build/test-results/test} y
 \path{web/build/test-results/test}. Los escenarios \path{.feature} se

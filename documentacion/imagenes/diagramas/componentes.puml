@@ -4,7 +4,7 @@ skinparam componentStyle uml2
 skinparam nodesep 60
 skinparam ranksep 60
 top to bottom direction
-title Componentes: entradas y núcleo — release/0.0.5
+title Componentes: entradas y núcleo
 actor Usuario as U
 package "Cliente web (Next.js)" {
  [Interfaz web y\nNextAuth/proxy de API] as UI
