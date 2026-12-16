@@ -247,6 +247,10 @@
   },
   "active": "b271a453e54ba802",
   "lastOpenFiles": [
+    "latex/build/xelatex313353.fls",
+    "latex/build/xelatex313350.fls",
+    "latex/build/xelatex310149.fls",
+    "latex/build/xelatex309871.fls",
     "fuentes/apuntes.md",
     "documentacion/10 - Solución Tecnológica/10.7.4 Revisión del diseño crítico (hito CDR).md",
     "fuentes/bibliografia-cursada.md.tmp.305177.92caf8527e42",
@@ -257,9 +261,6 @@
     "herramientas/entregables/sed9U0L8B",
     "latex/build/entregable-parcial.pdf",
     "latex/build/xelatex235301.fls",
-    "latex/build/xelatex235298.fls",
-    "latex/build/entregable-parcial.toc",
-    "latex/build/entregable-parcial.xdv",
     "documentacion/imagenes/diagramas/clases-consolidado.svg",
     "documentacion/imagenes/diagramas/patron-adapter-clases.svg",
     "documentacion/imagenes/diagramas/patron-repository-clases.svg",
@@ -291,7 +292,6 @@
     "documentacion/10 - Solución Tecnológica/10.8.1 Especificación de casos de prueba y testing estructural.md",
     "documentacion/10 - Solución Tecnológica/10.6.1 Diagramas de robustez.md",
     "documentacion/10 - Solución Tecnológica/10.6.2.3 Decisiones de arquitectura.md",
-    "documentacion/10 - Solución Tecnológica/10.1 Carátula.md",
-    "documentacion/10 - Solución Tecnológica/10.2 Índice.md"
+    "documentacion/10 - Solución Tecnológica/10.1 Carátula.md"
   ]
 }
