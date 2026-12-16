@@ -65,7 +65,9 @@ def costo_ia_usuario(plan: str) -> float:
 @dataclass(frozen=True)
 class Supuestos:
     nombre: str = "Base"
-    precio: float = 6.99
+    # USD 9,99, el precio del plan Premium de Gasti (decisión del autor, 16/12/2026: el
+    # plan de contingencia anterior pasa a ser el caso base; antes, USD 6,99).
+    precio: float = 9.99
     factor_precio_usd: float = 1.0  # <1 si el precio en pesos se atrasa frente al dólar
     comision_mp: float = 0.0642 * 1.21  # Mercado Pago, Santa Fe, acreditación al instante, + IVA
     descuento_temprano: float = 0.30  # Alpha y Beta, durante el primer año
@@ -78,7 +80,9 @@ class Supuestos:
     factor_ia: float = 1.0
     ia_premium: float = costo_ia_usuario("premium") * IVA_EXTERIOR
     ia_gratuito: float = costo_ia_usuario("gratuito") * IVA_EXTERIOR
-    ia_desarrollo: float = 50.0 * IVA_EXTERIOR  # consumo de IA del desarrollo y las pruebas
+    # Un plan de IA por suscripción (USD 20 por mes) para el desarrollo y las pruebas
+    # (decisión del autor, 16/12/2026; antes, USD 50 de consumo).
+    ia_desarrollo: float = 20.0 * IVA_EXTERIOR
     # Prueba obligatoria de un mes del plan premium, sin tarjeta, para cada usuario
     # nuevo desde el lanzamiento (los de Alpha y Beta ya lo conocen). Usa la IA y WhatsApp
     # como un suscriptor.
@@ -87,12 +91,20 @@ class Supuestos:
     whatsapp_msj: float = 0.026 * IVA_EXTERIOR  # servicio y utilidad, Argentina, desde 01/10/2026
     whatsapp_gratis: float = 1000  # mensajes de servicio sin cargo por mes y por número
     whatsapp_plantillas: float = 52 / 12  # aviso semanal por suscriptor
-    whatsapp_mensajes: float = USO["premium"][0]  # respuestas por WhatsApp por suscriptor y mes
+    # Tope de 60 respuestas por WhatsApp por mes por suscriptor o usuario en prueba; el resto
+    # del uso premium sigue por Telegram y la web (decisión del autor, 16/12/2026).
+    whatsapp_mensajes: float = 60
+    prueba_whatsapp: bool = True  # los usuarios en prueba usan WhatsApp
+    # Meses que tarda en cobrarse una venta (0: acreditación al instante en Mercado Pago).
+    cobro_diferido: int = 0
     servidor: float = 30.0 * IVA_EXTERIOR
     # Copias de seguridad en Backblaze B2: USD 7 por TB y por mes, con menos de 1 TB.
     # El servidor de monitoreo es propio del autor y no tiene costo para el proyecto.
     copias: float = 7.0 * IVA_EXTERIOR
     contador: float = 45.0
+    # Solo durante los primeros meses de operación: después no se prevén consultas
+    # (decisión del autor, 16/12/2026).
+    meses_contador: int = 2
     monotributo: float = ars(49_527.18)  # categoría A, ago. 2026
     iibb: float = ars(12_269)  # Santa Fe, régimen simplificado, categoría I
     drei: float = ars(34 * 526)  # Rosario, régimen simplificado, categoría I
@@ -112,6 +124,11 @@ def costo_whatsapp(s: Supuestos, usuarios: float) -> float:
 def prueba_mensual(s: Supuestos) -> float:
     """Usuarios en prueba activos por mes, en régimen (años 2 y 3)."""
     return s.altas_anuales / 12 * s.prop_activos if s.prueba else 0.0
+
+
+def prueba_whatsapp_mensual(s: Supuestos) -> float:
+    """Usuarios en prueba activos que usan WhatsApp."""
+    return prueba_mensual(s) if s.prueba_whatsapp else 0.0
 
 
 def fundador_mes(s: Supuestos) -> float:
@@ -149,11 +166,11 @@ def meses(s: Supuestos):
             ingreso_bruto=bruto, comision=comision,
             ia_variable=ia_var,
             ia_prueba=en_prueba * s.ia_premium * s.factor_ia,
-            whatsapp=costo_whatsapp(s, pagos + en_prueba),
+            whatsapp=costo_whatsapp(s, pagos + (en_prueba if s.prueba_whatsapp else 0.0)),
             ia_desarrollo=s.ia_desarrollo * s.factor_ia,
             servidor=s.servidor,
             copias=s.copias,
-            contador=s.contador,
+            contador=s.contador if m <= s.meses_contador else 0.0,
             monotributo=s.monotributo, iibb=s.iibb, drei=s.drei,
             fundador=fundador_mes(s),
         ))
@@ -199,7 +216,14 @@ def flujo(s: Supuestos, incluir_fundador=True):
                    + d["servidor"] + d["copias"] + d["contador"] + d["monotributo"] + d["iibb"] + d["drei"])
         if incluir_fundador:
             egresos += d["fundador"]
-        neto = d["ingreso_bruto"] - egresos
+        # Cobranzas netas de la comisión, con el desfase de cobro (las ventas de los últimos
+        # meses del año 3 se cobran al cierre, como el recupero del capital de trabajo).
+        netos = [f["ingreso_bruto"] - f["comision"] for f in filas]
+        lag = s.cobro_diferido
+        cobrado = sum(netos[m - lag] for m in range((a - 1) * 12, a * 12) if m - lag >= 0)
+        if a == 3 and lag:
+            cobrado += sum(netos[-lag:])
+        neto = cobrado - (egresos - d["comision"])
         if a == 3:
             neto += ct
         flujos.append(neto)
@@ -251,7 +275,7 @@ def precio_equilibrio(s: Supuestos, pagos: float, con_fundador: bool):
     """Precio en USD que cubre los costos con una cantidad dada de suscriptores."""
     fijos = fijos_caja(s) + (fundador_mes(s) if con_fundador else 0)
     fijos += prueba_mensual(s) * s.ia_premium * s.factor_ia
-    wa = costo_whatsapp(s, pagos + prueba_mensual(s))
+    wa = costo_whatsapp(s, pagos + prueba_whatsapp_mensual(s))
     gratis = pagos * (s.prop_activos - s.conversion) / s.conversion
     var = pagos * s.ia_premium * s.factor_ia + gratis * s.ia_gratuito * s.factor_ia + wa
     return (fijos + var) / (pagos * (1 - s.comision_mp))
@@ -266,14 +290,16 @@ def equilibrio(s: Supuestos, con_fundador: bool, hasta: int = 5000):
         gratis = n * (s.prop_activos - s.conversion) / s.conversion
         costo = (fijos_caja(s) + (fundador_mes(s) if con_fundador else 0)
                  + (n + prueba) * s.ia_premium * s.factor_ia + gratis * s.ia_gratuito * s.factor_ia
-                 + costo_whatsapp(s, n + prueba))
+                 + costo_whatsapp(s, n + prueba_whatsapp_mensual(s)))
         if ingreso >= costo:
             return n
     return None
 
 
 def fijos_caja(s: Supuestos):
-    return (s.ia_desarrollo * s.factor_ia + s.servidor + s.copias + s.contador
+    """Costos fijos de caja de un mes en régimen (sin el contador, que solo se paga
+    en los primeros meses)."""
+    return (s.ia_desarrollo * s.factor_ia + s.servidor + s.copias
             + s.monotributo + s.iibb + s.drei)
 
 
@@ -318,10 +344,30 @@ def escenarios():
     return [opt, base, pes_dem, pes_cos]
 
 
-def contingencia(s: Supuestos):
-    """Precio del Premium de Gasti y tope de 60 respuestas mensuales por WhatsApp
-    (el resto del uso premium sigue por Telegram y la web)."""
-    return replace(s, nombre=f"Contingencia sobre {s.nombre.lower()}", precio=9.99, whatsapp_mensajes=60)
+# Costo de IA del suscriptor premium si la conciliación se hace con Haiku 5.5 en lugar de
+# Sonnet 5.5 (mismas llamadas y tokens).
+COSTO_OPERACION_HAIKU = 4 * costo_llamada(40_000, 0.5, 1_500, HAIKU_IN, HAIKU_CACHE, HAIKU_OUT)
+IA_PREMIUM_HAIKU = (USO["premium"][0] * COSTO_MENSAJE + USO["premium"][1] * COSTO_OPERACION_HAIKU
+                    + USO["premium"][2] * COSTO_AUDIO) * IVA_EXTERIOR
+
+# Medidas cuantificadas del plan de contingencia (decisión del autor, 16/12/2026).
+MEDIDAS = {
+    # Acreditación a 35 días en Mercado Pago: 1,52% más IVA, cobro al mes siguiente.
+    "cobro": dict(comision_mp=0.0152 * 1.21, cobro_diferido=1),
+    # Tope del asistente gratuito de 15 a 7 mensajes por día: se supone que el uso cae a la mitad.
+    "gratuito": dict(ia_gratuito=costo_ia_usuario("gratuito") * IVA_EXTERIOR / 2),
+    # Prueba gratuita sin WhatsApp (solo Telegram y la web).
+    "prueba": dict(prueba_whatsapp=False),
+    # Conciliación con Haiku 5.5, si la calidad alcanza.
+    "haiku": dict(ia_premium=IA_PREMIUM_HAIKU),
+}
+
+
+def contingencia(s: Supuestos, medidas=tuple(MEDIDAS)):
+    cambios = {}
+    for m in medidas:
+        cambios.update(MEDIDAS[m])
+    return replace(s, nombre=f"Contingencia sobre {s.nombre.lower()}", **cambios)
 
 
 def main():

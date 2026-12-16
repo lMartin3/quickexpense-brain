@@ -393,6 +393,14 @@ references:
   URL: https://platform.claude.com/docs/en/about-claude/pricing
   accessed: {date-parts: [[2026, 10, 25]]}
 
+- id: anthropic2026pro
+  type: webpage
+  author: [{literal: Anthropic}]
+  title: How much does Claude Pro cost?
+  container-title: Claude Help Center
+  URL: https://support.anthropic.com/en/articles/8325610-how-much-does-claude-pro-cost
+  accessed: {date-parts: [[2026, 12, 16]]}
+
 - id: openai-whisper
   type: webpage
   author: [{literal: OpenAI}]

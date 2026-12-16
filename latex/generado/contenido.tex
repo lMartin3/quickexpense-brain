@@ -50,28 +50,34 @@ como monotributista. La aplicación corre en un servidor dedicado
 alquilado, y los modelos de inteligencia artificial, la mensajería y el
 cobro son servicios de terceros. El plan gratuito incluye la aplicación
 web, las funciones basadas en la inflación y un asistente en Telegram de
-15 mensajes diarios. El premium cuesta USD 6,99 por mes, cobrados en
+15 mensajes diarios. El premium cuesta USD 9,99 por mes, cobrados en
 pesos por débito automático con Mercado Pago, y suma el asistente
-completo, WhatsApp y los espacios de trabajo compartidos; todo usuario
-nuevo lo prueba durante un mes sin cargar una tarjeta.
+completo, WhatsApp, con hasta 60 respuestas por mes, y los espacios de
+trabajo compartidos; todo usuario nuevo lo prueba durante un mes sin
+cargar una tarjeta.
 
-Con los supuestos actuales el proyecto no es rentable en el horizonte de
-tres años, de junio de 2027 a mayo de 2030: con una tasa de corte de
-19,04\%, el VAN es de USD −21.224 si se valoriza el tiempo del fundador
-y la inversión no se recupera. La causa es que cada suscriptor deja un
-margen de contribución de USD −2,40 por mes, por el cobro de Meta por
-cada mensaje de WhatsApp y el costo del asistente de los usuarios
-gratuitos. El plan de contingencia sube el precio a USD 9,99 y limita
-las respuestas por WhatsApp a 60 por mes, con lo que el margen pasa a
-USD 3,20 y el equilibrio de caja se alcanza con 58 suscriptores, unos
-1.160 usuarios registrados. Si esa escala no resulta alcanzable, el plan
-de salida prevé vender el producto, reorientarlo hacia pequeños
-emprendedores o liberarlo como código abierto. No se prevén socios ni
-inversores: el proyecto se financia con capital propio. Requiere una
-inversión inicial de USD 4.541, de los que USD 3.467 corresponden al
-tiempo de desarrollo del fundador, y aportes de caja de unos USD 8.900
-en tres años y ocho meses, alrededor de USD 200 por mes, para cubrir los
-déficits operativos.
+Con los supuestos del caso base el proyecto no es rentable en el
+horizonte de tres años, de junio de 2027 a mayo de 2030: con una tasa de
+corte de 19,04\%, el VAN es de USD −17.290 y la inversión no se
+recupera. El 84\% de ese resultado corresponde al tiempo del fundador,
+valorizado a su costo de oportunidad; sin él, el VAN es de USD −2.703 y
+el déficit de caja se reduce año a año. Cada suscriptor deja un margen
+de contribución de USD 3,20 por mes, por lo que el crecimiento mejora el
+resultado: el equilibrio de caja se alcanza con 33 suscriptores, unos
+660 usuarios registrados, una escala que el crecimiento previsto
+alcanzaría durante el quinto año. El riesgo principal son los costos por
+usuario: un aumento del costo de la inteligencia artificial o una
+conversión baja vuelven negativo ese margen. Para ese caso, el plan de
+contingencia prevé cobrar a 35 días, acotar el asistente gratuito,
+quitar WhatsApp de la prueba y usar modelos más económicos, con lo que
+el margen vuelve a ser positivo en todos los escenarios. Si la escala no
+resulta alcanzable, el plan de salida prevé vender el producto,
+reorientarlo hacia pequeños emprendedores o liberarlo como código
+abierto. No se prevén socios ni inversores: el proyecto se financia con
+capital propio. Requiere una inversión inicial de USD 4.215, de los que
+USD 3.467 corresponden al tiempo de desarrollo del fundador, y aportes
+de caja de unos USD 3.300 en tres años y ocho meses, alrededor de USD 75
+por mes, para cubrir los déficits operativos.
 
 \capitulo{1 Descripción General}
 
@@ -214,9 +220,9 @@ por mensaje o audio de WhatsApp es igual o más útil que anotarlos a mano
 (\citeproc{ref-luraschi2026encuesta}{Luraschi, 2026}), pero Quickexpense
 ofrece WhatsApp solo en el plan premium, y en el plan gratuito el
 asistente funciona en Telegram con un límite de mensajes (ver 6.4.1). En
-el precio queda igual: el plan premium cuesta USD 6,99 por mes, lo mismo
-que el plan Pro de Gasti (\citeproc{ref-gasti2026}{Gasti, s.~f.}), y el
-52\% de los encuestados declaró que pagaría una suscripción
+el precio queda igual: el plan premium cuesta USD 9,99 por mes, lo mismo
+que el plan Premium de Gasti (\citeproc{ref-gasti2026}{Gasti, s.~f.}), y
+el 52\% de los encuestados declaró que pagaría una suscripción
 (\citeproc{ref-luraschi2026encuesta}{Luraschi, 2026}). La planificación
 con la inflación, su diferencial (ver 6.3), es el único atributo en el
 que Quickexpense queda mejor que la competencia. En el grupo encuestado,
@@ -1530,8 +1536,8 @@ de forma gradual a lo largo de las etapas Alpha, Beta y lanzamiento.
 El proyecto se financia íntegramente con capital propio. La inversión
 es, principalmente, el tiempo de desarrollo del emprendedor; los costos
 monetarios estimados para la etapa inicial son de alrededor de USD 30
-mensuales por el servidor dedicado y USD 50 mensuales en consumo de
-modelos de inteligencia artificial.
+mensuales por el servidor dedicado y USD 20 mensuales por un plan de
+inteligencia artificial para el desarrollo, más impuestos (ver 8.3).
 
 \subsection*{5.2 Programas específicos de
 acción}\label{programas-especuxedficos-de-acciuxf3n}
@@ -1656,9 +1662,11 @@ personalizadas. \\
 \end{longtable}
 }
 
-Con los supuestos actuales, el punto de equilibrio operativo no se
-alcanza dentro del horizonte del plan financiero (ver 8.9); las medidas
-para alcanzarlo se describen en el plan de contingencia (8.11).
+Con los supuestos actuales, el punto de equilibrio de caja, de unos 33
+suscriptores, no se alcanza dentro del horizonte del plan financiero:
+con el crecimiento previsto llegaría durante el quinto año de operación
+(ver 8.9). El plan de contingencia (8.11) define las medidas para un
+escenario adverso.
 
 \capitulo{6 Plan de Marketing}
 
@@ -1986,7 +1994,8 @@ Aplicación web e instalación como PWA & Sí & Sí \\
 Asistente en Telegram & Hasta 15 mensajes por día, de texto o audio,
 solo para cargar gastos y consultar el saldo & Sin límite de mensajes;
 texto, audios, fotos y PDF; todas las funciones \\
-Asistente en WhatsApp & No & Sí \\
+Asistente en WhatsApp & No & Hasta 60 respuestas por mes; el resto del
+uso sigue por Telegram, sin tope \\
 Cuentas, movimientos y categorías; cuentas en distintas monedas & Sí &
 Sí \\
 Espacios de trabajo & Uno personal; puede participar como miembro en los
@@ -2152,10 +2161,10 @@ en cada uno son distintas.
   útil que anotarlos a mano
   (\citeproc{ref-luraschi2026encuesta}{Luraschi, 2026}). En el plan
   premium, el asistente funciona en la aplicación que el usuario ya usa
-  a diario, sin tope de mensajes, con fotos y PDF y para todas las
-  consultas, no solo la carga y el saldo. Como todo usuario nuevo lo usa
-  durante la prueba, la decisión de pagar se toma después de haberlo
-  probado.
+  a diario, con hasta 60 respuestas por mes en WhatsApp y sin tope en
+  Telegram, con fotos y PDF y para todas las consultas, no solo la carga
+  y el saldo. Como todo usuario nuevo lo usa durante la prueba, la
+  decisión de pagar se toma después de haberlo probado.
 \item
   \textbf{Espacios compartidos.} Para administrar las finanzas del hogar
   o de la pareja con otras personas, hay que ser dueño de un espacio
@@ -2323,11 +2332,11 @@ La estrategia de precio es \textbf{freemium}: un plan gratuito con un
 asistente acotado, que funciona como puerta de entrada, y un plan
 premium que suma el asistente completo, WhatsApp y los espacios
 compartidos. El precio del plan premium se fija en dólares, al nivel del
-plan Pro del competidor local más cercano, y se cobra en pesos. En la
-clasificación de Kotler \& Armstrong (\citeproc{ref-kotler2008}{2008}),
-se trata de una fijación de precios basada en la competencia: el precio
-se define a partir de lo que cobran los competidores y no solo de los
-costos o del valor percibido.
+plan Premium del competidor local más cercano, y se cobra en pesos. En
+la clasificación de Kotler \& Armstrong
+(\citeproc{ref-kotler2008}{2008}), se trata de una fijación de precios
+basada en la competencia: el precio se define a partir de lo que cobran
+los competidores y no solo de los costos o del valor percibido.
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -2351,11 +2360,12 @@ y las funciones de registro, categorización automática, seguimiento de
 la inflación, reportes, recurrentes, metas y deudas; asistente en
 Telegram con hasta 15 mensajes por día para cargar gastos y consultar el
 saldo (ver 6.4.1) \\
-Premium mensual & USD 6,99 por mes, cobrado en pesos & Lo mismo que el
-gratuito, más el asistente completo y sin tope en Telegram y WhatsApp,
-espacios de trabajo propios y compartidos, y la conciliación con
-resúmenes de tarjeta o de banco, con modelos de IA más potentes \\
-Premium anual & USD 69,90 por año (10 meses), cobrado en pesos & Lo
+Premium mensual & USD 9,99 por mes, cobrado en pesos & Lo mismo que el
+gratuito, más el asistente completo, sin tope en Telegram y con hasta 60
+respuestas por mes en WhatsApp, espacios de trabajo propios y
+compartidos, y la conciliación con resúmenes de tarjeta o de banco, con
+modelos de IA más potentes \\
+Premium anual & USD 99,90 por año (10 meses), cobrado en pesos & Lo
 mismo que el premium mensual, con dos meses sin cargo (≈17\% de
 descuento) \\
 \end{longtable}
@@ -2365,7 +2375,7 @@ El importe en pesos se calcula con el tipo de cambio oficial del Banco
 de la Nación Argentina y se actualiza todos los meses. Al tipo de cambio
 de octubre de 2026, de \$1.540 por dólar
 (\citeproc{ref-eleconomista2026dolar}{El Economista, 2026}), el plan
-mensual equivale a unos \$10.765.
+mensual equivale a unos \$15.385.
 
 \textbf{Descuentos y bonificaciones.}
 
@@ -2381,7 +2391,7 @@ mensual equivale a unos \$10.765.
   \textbf{Plan anual:} dos meses sin cargo frente al pago mensual.
 \item
   \textbf{Usuarios de las etapas Alpha y Beta:} 30\% de descuento
-  durante el primer año desde el lanzamiento (USD 4,89 por mes), como
+  durante el primer año desde el lanzamiento (USD 6,99 por mes), como
   reconocimiento a su participación en el desarrollo del producto.
 \end{itemize}
 
@@ -2407,7 +2417,7 @@ Observaciones
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Quickexpense Premium & USD 6,99, cobrado en pesos & Plan gratuito con
+Quickexpense Premium & USD 9,99, cobrado en pesos & Plan gratuito con
 asistente acotado en Telegram y prueba de un mes del premium \\
 Gasti & USD 6,99 (Pro) o USD 9,99 (Premium) & Plan gratuito disponible
 (\citeproc{ref-gasti2026}{Gasti, s.~f.}) \\
@@ -2419,13 +2429,20 @@ limitada a la propia billetera \\
 \end{longtable}
 }
 
-El precio se ubica en el nivel del competidor local directo y por debajo
-de las aplicaciones globales, cuyo costo final para un usuario argentino
-es más del doble. La estrategia no busca competir por precio sino por
-diferenciación: las funciones basadas en la inflación están disponibles
-desde el plan gratuito, como gancho de adopción, y el plan premium, a
-igual precio que la alternativa local, cobra por el asistente completo,
-WhatsApp y los espacios compartidos.
+El precio se ubica en el nivel del plan más completo del competidor
+local directo y por debajo de las aplicaciones globales, cuyo costo
+final para un usuario argentino es más del doble. La estrategia no busca
+competir por precio sino por diferenciación: las funciones basadas en la
+inflación están disponibles desde el plan gratuito, como gancho de
+adopción, y el plan premium, a igual precio que el plan Premium de la
+alternativa local, cobra por el asistente completo, WhatsApp y los
+espacios compartidos. Se eligió ese nivel y no el del plan Pro, de USD
+6,99, porque con el precio más bajo cada suscriptor dejaría un margen de
+contribución de apenas USD 0,43 por mes, y el equilibrio de caja
+exigiría unos 242 suscriptores, contra 33 con USD 9,99 (ver 8.9). El
+tope de 60 respuestas por WhatsApp responde al mismo motivo: Meta cobra
+cada mensaje de servicio (ver 8.2), y el resto del uso del asistente
+sigue disponible sin tope por Telegram y la web.
 
 \subcapitulo{6.6 Comunicaciones integradas de marketing}
 
@@ -2563,7 +2580,7 @@ Características generales & Prueba gratuita de un mes, plan anual con
 dos meses sin cargo y descuento para los usuarios Alpha y Beta (ver
 6.5.2) \\
 Costo estimado & USD 0 de forma directa; la prueba gratuita cuesta unos
-USD 6,76 de IA y WhatsApp por cada usuario en prueba activo (ver 8.2) \\
+USD 3,93 de IA y WhatsApp por cada usuario en prueba activo (ver 8.2) \\
 \end{longtable}
 }
 
@@ -3195,7 +3212,7 @@ Fundamento
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Precio del plan premium & USD 6,99 por mes & Estrategia de precio
+Precio del plan premium & USD 9,99 por mes & Estrategia de precio
 (6.5.2) \\
 Descuento a usuarios Alpha y Beta & 30\% durante el primer año, aplicado
 a la mitad de los suscriptores del año 1 & Estrategia de precio (6.5.2);
@@ -3244,22 +3261,23 @@ Ingreso neto
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Año 1, T1 & 60 & 2 & 24 & 2 & 22 \\
-Año 1, T2 & 90 & 4 & 59 & 5 & 55 \\
-Año 1, T3 & 120 & 6 & 95 & 7 & 88 \\
-Año 1, T4 & 150 & 8 & 131 & 10 & 121 \\
-Año 2, T1 & 188 & 9 & 182 & 14 & 168 \\
-Año 2, T2 & 225 & 11 & 224 & 17 & 206 \\
-Año 2, T3 & 262 & 13 & 266 & 21 & 245 \\
-Año 2, T4 & 300 & 15 & 301 & 23 & 277 \\
-Año 3, T1 & 338 & 17 & 343 & 27 & 316 \\
-Año 3, T2 & 375 & 19 & 384 & 30 & 355 \\
-Año 3, T3 & 412 & 21 & 419 & 33 & 387 \\
-Año 3, T4 & 450 & 23 & 461 & 36 & 426 \\
-\textbf{Total año 1} & & & \textbf{309} & \textbf{24} & \textbf{285} \\
-\textbf{Total año 2} & & & \textbf{972} & \textbf{75} & \textbf{896} \\
-\textbf{Total año 3} & & & \textbf{1.608} & \textbf{125} &
-\textbf{1.483} \\
+Año 1, T1 & 60 & 2 & 34 & 3 & 31 \\
+Año 1, T2 & 90 & 4 & 85 & 7 & 78 \\
+Año 1, T3 & 120 & 6 & 136 & 11 & 125 \\
+Año 1, T4 & 150 & 8 & 187 & 15 & 172 \\
+Año 2, T1 & 188 & 9 & 260 & 20 & 240 \\
+Año 2, T2 & 225 & 11 & 320 & 25 & 295 \\
+Año 2, T3 & 262 & 13 & 380 & 29 & 350 \\
+Año 2, T4 & 300 & 15 & 430 & 33 & 396 \\
+Año 3, T1 & 338 & 17 & 490 & 38 & 451 \\
+Año 3, T2 & 375 & 19 & 549 & 43 & 507 \\
+Año 3, T3 & 412 & 21 & 599 & 47 & 553 \\
+Año 3, T4 & 450 & 23 & 659 & 51 & 608 \\
+\textbf{Total año 1} & & & \textbf{442} & \textbf{34} & \textbf{407} \\
+\textbf{Total año 2} & & & \textbf{1.389} & \textbf{108} &
+\textbf{1.281} \\
+\textbf{Total año 3} & & & \textbf{2.298} & \textbf{178} &
+\textbf{2.119} \\
 \end{longtable}
 }
 
@@ -3273,8 +3291,8 @@ cobra en el mismo mes. No hay ventas a plazo ni cuentas por cobrar. Se
 eligió la acreditación al instante, que tiene la comisión más alta, para
 no inmovilizar fondos; con acreditación a 35 días la comisión baja a
 1,52\% más IVA (\citeproc{ref-mercadopago2026costos}{Mercado Pago,
-s.~f.}), una alternativa a considerar cuando el capital de trabajo lo
-permita.
+s.~f.}), una alternativa que el plan de contingencia prevé para un
+escenario adverso (ver 8.11).
 
 \subsection*{8.2 Modelo de Egresos}\label{modelo-de-egresos}
 \addcontentsline{toc}{subsection}{8.2 Modelo de Egresos}
@@ -3313,11 +3331,11 @@ Costo (USD)
 Mensaje simple & Claude Haiku 5.5: tres llamadas por mensaje, de 12.000
 tokens de entrada (la mitad en caché) y 400 de salida, a USD 0,10, 0,01
 y 0,50 por millón de tokens
-(\citeproc{ref-anthropic2026precios}{Anthropic, s.~f.}) & 0,0026 \\
+(\citeproc{ref-anthropic2026precios}{Anthropic, s.~f.-b}) & 0,0026 \\
 Operación compleja (conciliación con un resumen) & Claude Sonnet 5.5:
 cuatro llamadas de 40.000 tokens de entrada (la mitad en caché) y 1.500
 de salida, a USD 2, 0,10 y 10 por millón de tokens
-(\citeproc{ref-anthropic2026precios}{Anthropic, s.~f.}) & 0,2280 \\
+(\citeproc{ref-anthropic2026precios}{Anthropic, s.~f.-b}) & 0,2280 \\
 Audio de 30 segundos & Whisper, a USD 0,006 por minuto
 (\citeproc{ref-openai-whisper}{OpenAI, s.~f.}) & 0,0030 \\
 \textbf{Suscriptor premium por mes} & 150 mensajes, 5 operaciones
@@ -3331,23 +3349,26 @@ saldo: 120 mensajes y 12 audios, con IVA & \textbf{0,42} \\
 Cada usuario nuevo pasa obligatoriamente por un mes de prueba del plan
 premium (ver 6.5.2), por lo que, durante ese mes, consume IA y WhatsApp
 como un suscriptor. Con 150 altas por año y un 30\% de usuarios activos,
-hay unos 3,75 usuarios en prueba activos por mes, que cuestan USD 6,76
-cada uno (1,90 de IA y 4,86 de WhatsApp). Es, en la práctica, el costo
+hay unos 3,75 usuarios en prueba activos por mes, que cuestan USD 3,93
+cada uno (1,90 de IA y 2,02 de WhatsApp). Es, en la práctica, el costo
 de adquisición de los usuarios. Los usuarios de las etapas Alpha y Beta
 no la reciben, porque ya usaron el plan premium durante las pruebas.
 
-A esto se suma un consumo fijo de USD 50 por mes (USD 60,50 con IVA)
-para el desarrollo y las pruebas del producto.
+Para el desarrollo y las pruebas del producto se presupuesta una
+suscripción al plan Claude Pro, de USD 20 por mes
+(\citeproc{ref-anthropic2026pro}{Anthropic, s.~f.-a}) (USD 24,20 con
+IVA).
 
 \textbf{Costo de WhatsApp.} Desde el 1 de octubre de 2026, Meta cobra
 cada respuesta enviada por WhatsApp después de los primeros 1.000
 mensajes del mes (\citeproc{ref-meta2026whatsapp}{Meta, s.~f.}), a USD
 0,026 por mensaje en Argentina
-(\citeproc{ref-zernio2026whatsapp}{Zernio, s.~f.}). Como el canal se
-ofrece solo a los suscriptores premium y a los usuarios en prueba, se
-estimaron 150 respuestas y un aviso semanal por suscriptor y por mes:
-alrededor de USD 4,86 por suscriptor con IVA, una vez agotados los
-mensajes sin cargo.
+(\citeproc{ref-zernio2026whatsapp}{Zernio, s.~f.}). El canal se ofrece
+solo a los suscriptores premium y a los usuarios en prueba, con un tope
+de 60 respuestas por mes para cada uno; el resto del uso del asistente
+sigue por Telegram y la web, sin tope (ver 6.4.1). Se estimaron las 60
+respuestas y un aviso semanal por suscriptor y por mes: alrededor de USD
+2,02 por suscriptor con IVA, una vez agotados los mensajes sin cargo.
 
 \textbf{Otros supuestos.} El servidor dedicado cuesta USD 30 por mes
 (USD 36,30 con IVA). Las copias de seguridad se guardan en Backblaze,
@@ -3356,9 +3377,10 @@ que cobra USD 6,95 por TB por mes
 menos de 1 TB, se presupuestan USD 7 por mes (USD 8,47 con IVA). El
 servidor de monitoreo es propio del fundador y no genera costos para el
 proyecto (ver 9.1). El asesoramiento contable se presupuesta en USD 45
-por mes (unos \$69.300); como referencia, los honorarios sugeridos en
-Santa Fe para la recategorización del monotributo iban de \$64.825 a
-\$193.090 en enero de 2026
+por mes (unos \$69.300) solo durante los dos primeros meses de
+operación; después no se prevén consultas. Como referencia, los
+honorarios sugeridos en Santa Fe para la recategorización del
+monotributo iban de \$64.825 a \$193.090 en enero de 2026
 (\citeproc{ref-olveira2026honorarios}{Olveira, 2026}). No hay inversión
 en publicidad (ver 6.6.1). Los impuestos se detallan en 8.5 y 8.6, y el
 tiempo del fundador en 8.7.
@@ -3393,35 +3415,37 @@ Año 3
 \endlastfoot
 Producción & Servidor dedicado & Fijo & 436 & 436 & 436 \\
 Producción & Copias de seguridad & Fijo & 102 & 102 & 102 \\
-Producción & IA para desarrollo y pruebas & Fijo & 726 & 726 & 726 \\
+Producción & Plan de IA para desarrollo y pruebas & Fijo & 290 & 290 &
+290 \\
 Producción & IA por uso de suscriptores y gratuitos & Variable & 206 &
 536 & 896 \\
-Comercialización & IA y WhatsApp de la prueba gratuita & Variable & 135
-& 305 & 305 \\
-Producción & WhatsApp de los suscriptores & Variable & 17 & 297 & 739 \\
-Comercialización & Comisión de Mercado Pago & Variable & 24 & 75 &
-125 \\
+Comercialización & IA de la prueba gratuita & Variable & 63 & 86 & 86 \\
+Producción & WhatsApp de suscriptores y usuarios en prueba & Variable &
+12 & 33 & 179 \\
+Comercialización & Comisión de Mercado Pago & Variable & 34 & 108 &
+178 \\
 Comercialización & Publicidad & Fijo & 0 & 0 & 0 \\
-Administración & Asesoramiento contable & Fijo & 540 & 540 & 540 \\
+Administración & Asesoramiento contable & Fijo & 90 & 0 & 0 \\
 Administración & Monotributo (8.5) & Fijo & 386 & 386 & 386 \\
 Administración & Ingresos brutos y DReI (8.6) & Fijo & 235 & 235 &
 235 \\
 Administración & Tiempo del fundador, imputado (8.7) & Fijo & 5.200 &
 5.200 & 5.200 \\
-& \textbf{Total} & & \textbf{8.006} & \textbf{8.837} & \textbf{9.689} \\
-& \textbf{Total sin el tiempo del fundador} & & \textbf{2.806} &
-\textbf{3.637} & \textbf{4.489} \\
+& \textbf{Total} & & \textbf{7.054} & \textbf{7.411} & \textbf{7.988} \\
+& \textbf{Total sin el tiempo del fundador} & & \textbf{1.854} &
+\textbf{2.211} & \textbf{2.788} \\
 \end{longtable}
 }
 
 No hay costos financieros, porque el proyecto no toma deuda.
 
-El costo de WhatsApp es el principal costo variable: en el año 3,
-sumados suscriptores y usuarios en prueba, es de USD 958, similar al de
-inteligencia artificial por uso (USD 896), y equivale al 60\% de los
-ingresos. Dentro de la IA por uso, los usuarios gratuitos activos ya
-cuestan más que los suscriptores (USD 459 contra 437 en el año 3), por
-el asistente gratuito de Telegram. Su peso se analiza en el punto 8.9.
+El principal costo variable es la inteligencia artificial por uso: en el
+año 3 es de USD 896, el 39\% de los ingresos. Dentro de ella, los
+usuarios gratuitos activos ya cuestan más que los suscriptores (USD 459
+contra 437 en el año 3), por el asistente gratuito de Telegram. Con el
+tope de 60 respuestas, WhatsApp cuesta USD 179 en el año 3, el 8\% de
+los ingresos, porque la mayor parte de los mensajes entra en los 1.000
+sin cargo del mes. Su peso se analiza en el punto 8.9.
 
 \subsection*{8.3 Modelo de Inversión}\label{modelo-de-inversiuxf3n}
 \addcontentsline{toc}{subsection}{8.3 Modelo de Inversión}
@@ -3454,21 +3478,22 @@ USD
 \endlastfoot
 \textbf{Activos fijos} & No se adquieren: se utiliza el equipo
 informático del fundador y la infraestructura se alquila & 0 \\
-\textbf{Activos diferidos (intangibles)} & & \textbf{4.332} \\
+\textbf{Activos diferidos (intangibles)} & & \textbf{4.042} \\
 Desarrollo del software & 8 meses de dedicación del fundador, valorizada
 como en 8.7 & 3.467 \\
 Servidor durante el desarrollo y las pruebas & 8 meses, con IVA & 290 \\
 Copias de seguridad durante el desarrollo y las pruebas & 8 meses, con
 IVA & 68 \\
-Inteligencia artificial durante el desarrollo y las pruebas & 8 meses,
-con IVA & 484 \\
+Inteligencia artificial durante el desarrollo y las pruebas & Plan
+Claude Pro (\citeproc{ref-anthropic2026pro}{Anthropic, s.~f.-a}), 8
+meses, con IVA & 194 \\
 Registro de la marca & Solicitud ante el INPI en una clase: 100 UMAPI
 (\citeproc{ref-inpi2026res75}{Resolución 75/2026, 2026}), a un valor
 inicial de \$360 por UMAPI (\citeproc{ref-beccar2026umapi}{Beccar
 Varela, 2026}) & 23 \\
 \textbf{Capital de trabajo} & Un mes de egresos de caja del inicio de la
-operación & \textbf{209} \\
-\textbf{Total} & & \textbf{4.541} \\
+operación & \textbf{173} \\
+\textbf{Total} & & \textbf{4.215} \\
 \end{longtable}
 }
 
@@ -3521,13 +3546,15 @@ Valor residual
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Desarrollo del software, infraestructura e IA preoperativos & 4.309 & 3
-años & 1.436 & 1.436 & 1.436 & 0 \\
+Desarrollo del software, infraestructura e IA preoperativos & 4.019 & 3
+años & 1.340 & 1.340 & 1.340 & 0 \\
 Registro de la marca & 23 & 3 años & 8 & 8 & 8 & 0 \\
-\textbf{Total} & \textbf{4.332} & & \textbf{1.444} & \textbf{1.444} &
-\textbf{1.444} & \textbf{0} \\
+\textbf{Total} & \textbf{4.042} & & \textbf{1.347} & \textbf{1.347} &
+\textbf{1.347} & \textbf{0} \\
 \end{longtable}
 }
+
+Los importes pueden no sumar exactamente por redondeo.
 
 La amortización no es un egreso de dinero, y como el emprendimiento
 tributa en el monotributo, con una cuota fija que no depende del
@@ -3550,8 +3577,8 @@ con los aportes previsionales y de obra social en una cuota mensual
 declaración jurada ni se ingresan anticipos.
 
 La categoría se determina por los ingresos brutos de los últimos doce
-meses. Los ingresos máximos del horizonte, de alrededor de USD 1.608 en
-el año 3 (unos \$2,5 millones), quedan muy por debajo del tope de la
+meses. Los ingresos máximos del horizonte, de alrededor de USD 2.298 en
+el año 3 (unos \$3,5 millones), quedan muy por debajo del tope de la
 categoría A, de \$12.009.410,45 anuales
 (\citeproc{ref-calcularsueldo2026monotributo}{Calcular Sueldo, 2026}),
 por lo que el emprendimiento permanece en esa categoría durante todo el
@@ -3637,7 +3664,7 @@ y hasta \$9.616.758 en el del DReI
 montos se suponen constantes en dólares.
 
 Por tratarse de montos fijos, su peso sobre las ventas disminuye a
-medida que crecen: equivalen al 76\% de los ingresos del año 1 y al 15\%
+medida que crecen: equivalen al 53\% de los ingresos del año 1 y al 10\%
 de los del año 3.
 
 \subsection*{8.7 Remuneraciones y cargas
@@ -3714,25 +3741,25 @@ Año 3
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Ingresos por suscripciones & 0 & 309 & 972 & 1.608 \\
-Comisión de Mercado Pago & & −24 & −75 & −125 \\
+Ingresos por suscripciones & 0 & 442 & 1.389 & 2.298 \\
+Comisión de Mercado Pago & & −34 & −108 & −178 \\
 IA por uso de suscriptores y gratuitos & & −206 & −536 & −896 \\
-IA y WhatsApp de la prueba gratuita & & −135 & −305 & −305 \\
-WhatsApp de los suscriptores & & −17 & −297 & −739 \\
+IA de la prueba gratuita & & −63 & −86 & −86 \\
+WhatsApp de suscriptores y usuarios en prueba & & −12 & −33 & −179 \\
 Servidor dedicado & & −436 & −436 & −436 \\
 Copias de seguridad & & −102 & −102 & −102 \\
-IA para desarrollo y pruebas & & −726 & −726 & −726 \\
-Asesoramiento contable & & −540 & −540 & −540 \\
+Plan de IA para desarrollo y pruebas & & −290 & −290 & −290 \\
+Asesoramiento contable & & −90 & & \\
 Monotributo & & −386 & −386 & −386 \\
 Ingresos brutos y DReI & & −235 & −235 & −235 \\
 Tiempo del fundador (imputado) & & −5.200 & −5.200 & −5.200 \\
-Inversión en activos diferidos & −4.332 & & & \\
-Capital de trabajo & −209 & & & 209 \\
-\textbf{Flujo neto} & \textbf{−4.541} & \textbf{−7.697} &
-\textbf{−7.865} & \textbf{−7.872} \\
-Flujo acumulado & −4.541 & −12.238 & −20.103 & −27.975 \\
+Inversión en activos diferidos & −4.042 & & & \\
+Capital de trabajo & −173 & & & 173 \\
+\textbf{Flujo neto} & \textbf{−4.215} & \textbf{−6.612} &
+\textbf{−6.022} & \textbf{−5.517} \\
+Flujo acumulado & −4.215 & −10.827 & −16.849 & −22.367 \\
 Factor de actualización (19,04\%) & 1,000 & 0,840 & 0,706 & 0,593 \\
-Valor actual & −4.541 & −6.466 & −5.550 & −4.667 \\
+Valor actual & −4.215 & −5.554 & −4.250 & −3.271 \\
 \end{longtable}
 }
 
@@ -3796,18 +3823,22 @@ Sin el tiempo del fundador
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Valor actual neto (VAN) al 19,04\% & USD −21.224 & USD −6.637 \\
+Valor actual neto (VAN) al 19,04\% & USD −17.290 & USD −2.703 \\
 Tasa interna de retorno (TIR) & No existe: todos los flujos son
-negativos & No existe \\
+negativos & No existe: todos los flujos son negativos \\
 Período de repago & No se recupera la inversión en el horizonte & No se
 recupera \\
 \end{longtable}
 }
 
-Sin el tiempo del fundador, los flujos netos son de USD −1.075 en el año
-0 y de −2.497, −2.665 y −2.672 en los años 1 a 3. En total, el fundador
-debe aportar unos USD 8.900 en efectivo a lo largo de los tres años y
-ocho meses, unos USD 200 por mes.
+La diferencia entre los dos VAN, de USD 14.587, es el tiempo del
+fundador valorizado a su costo de oportunidad (ver 8.7): no es un
+desembolso de dinero, sino lo que el fundador deja de ganar por
+dedicarle 10 horas por semana al proyecto, y explica el 84\% del VAN
+negativo. Sin ese costo, los flujos netos son de USD −748 en el año 0 y
+de −1.412, −822 y −317 en los años 1 a 3: el déficit se reduce año a
+año. En total, el fundador debe aportar unos USD 3.300 en efectivo a lo
+largo de los tres años y ocho meses, unos USD 75 por mes.
 
 \textbf{Punto de equilibrio.} El análisis se hace por suscriptor, porque
 cada suscriptor viene acompañado de unos cinco usuarios gratuitos
@@ -3816,8 +3847,8 @@ activos: con un 30\% de usuarios activos y un 5\% de suscriptores, hay
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.8421}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.1579}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.8533}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.1467}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Concepto por suscriptor y por mes
@@ -3828,30 +3859,34 @@ USD
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Precio neto de la comisión de Mercado Pago & 6,45 \\
+Precio neto de la comisión de Mercado Pago & 9,21 \\
 IA del suscriptor & −1,90 \\
 IA de los cinco usuarios gratuitos activos que lo acompañan (asistente
 de Telegram con tope diario) & −2,09 \\
-WhatsApp (150 respuestas y 4 avisos, después de los mensajes sin cargo)
-& −4,86 \\
-\textbf{Margen de contribución} & \textbf{−2,40} \\
+WhatsApp (hasta 60 respuestas y 4 avisos, después de los mensajes sin
+cargo) & −2,02 \\
+\textbf{Margen de contribución} & \textbf{3,20} \\
 \end{longtable}
 }
 
 Mientras el total de respuestas por WhatsApp no supera los 1.000
-mensajes sin cargo del mes, el margen es de USD 2,32. Pero los usuarios
-en prueba consumen más de la mitad de ese cupo, por lo que se agota con
-unos tres suscriptores. A partir de ahí, \textbf{cada nuevo suscriptor
-reduce el resultado}. Por eso, con un precio de USD 6,99 y WhatsApp sin
-límite de mensajes, el punto de equilibrio no se alcanza con ninguna
-cantidad de suscriptores. Los costos que habría que cubrir son los
-fijos, de USD 202 por mes (USD 635 si se incluye el tiempo del
-fundador), más unos USD 25 por mes de la prueba gratuita de los usuarios
-nuevos.
+mensajes sin cargo del mes, el margen es de USD 5,08. Los usuarios en
+prueba usan unas 225 respuestas de ese cupo, por lo que se agota con
+unos 13 suscriptores; a partir de ahí, el margen es de USD 3,20. Como el
+margen es positivo, cada nuevo suscriptor mejora el resultado. Los
+costos que hay que cubrir son los fijos, de USD 121 por mes (USD 554 si
+se incluye el tiempo del fundador), más unos USD 15 por mes de la prueba
+gratuita de los usuarios nuevos.
 
-Para dimensionar la brecha, la siguiente tabla muestra el precio mensual
-que haría falta para cubrir todos los costos con distintas cantidades de
-suscriptores:
+El \textbf{punto de equilibrio de caja se alcanza con 33 suscriptores},
+unos 660 usuarios registrados con la conversión del 5\%, y el que
+incluye el tiempo del fundador, con 169 suscriptores (unos 3.380
+registrados). Con el crecimiento previsto de 150 registrados por año, el
+equilibrio de caja llegaría durante el quinto año de operación, después
+del horizonte del plan.
+
+La siguiente tabla muestra el precio mensual que haría falta para cubrir
+todos los costos con distintas cantidades de suscriptores:
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -3870,39 +3905,38 @@ Precio de equilibrio con el tiempo del fundador
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-8 (cierre del año 1) & USD 36,14 & USD 94,87 \\
-23 (cierre del año 3) & USD 18,83 & USD 39,26 \\
-50 & USD 13,84 & USD 23,24 \\
-100 & USD 11,72 & USD 16,42 \\
+8 (cierre del año 1) & USD 21,87 & USD 80,60 \\
+23 (cierre del año 3) & USD 11,43 & USD 31,85 \\
+50 & USD 8,78 & USD 18,17 \\
+100 & USD 7,65 & USD 12,35 \\
 \end{longtable}
 }
 
-\textbf{Interpretación.} Con los supuestos actuales, el proyecto
+\textbf{Interpretación.} Con los supuestos del caso base, el proyecto
 \textbf{no es rentable} en el horizonte de tres años: el VAN es negativo
-incluso sin valorizar el tiempo del fundador, y la inversión no se
-recupera. Hay dos causas:
+con y sin el tiempo del fundador, y la inversión no se recupera. El
+resultado tiene dos componentes de distinta naturaleza:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \textbf{La escala.} Con 23 suscriptores al cierre del año 3, los
-  ingresos no cubren los costos fijos, aunque estos son bajos (unos USD
-  2.400 por año sin el tiempo del fundador).
+  \textbf{El tiempo del fundador}, que explica el 84\% del VAN negativo.
+  Es un costo de oportunidad, no una salida de dinero.
 \item
-  \textbf{Los costos variables por suscriptor.} Desde que Meta cobra
-  cada mensaje de servicio, ofrecer el asistente por WhatsApp sin límite
-  se lleva tres cuartas partes de lo que deja el suscriptor, y a eso se
-  suma el asistente gratuito de Telegram de los cinco usuarios gratuitos
-  activos que lo acompañan. El resultado es que el crecimiento empeora
-  el resultado en lugar de mejorarlo.
+  \textbf{La escala}, que explica el resto. El margen por suscriptor es
+  positivo, por lo que el crecimiento mejora el resultado; pero con 23
+  suscriptores al cierre del año 3 los ingresos todavía no cubren los
+  costos fijos de caja, de unos USD 1.450 por año.
 \end{enumerate}
 
 El resultado es coherente con la etapa del producto: los tres años del
 horizonte son una etapa de validación con un grupo reducido de usuarios
-(ver 6.2). El plan de contingencia (8.11) define las medidas para
-corregir el margen por suscriptor, condición necesaria para que el
-crecimiento lleve al equilibrio.
+(ver 6.2). En efectivo, validar la propuesta cuesta unos USD 75 por mes,
+con una pérdida máxima acotada (ver 8.12), y el negocio llega al
+equilibrio de caja si alcanza los 33 suscriptores. El análisis de
+escenarios (8.10) y el plan de contingencia (8.11) evalúan qué pasa si
+la demanda o los costos se apartan de lo previsto.
 
 \subsection*{8.10 Escenarios de Riesgo}\label{escenarios-de-riesgo}
 \addcontentsline{toc}{subsection}{8.10 Escenarios de Riesgo}
@@ -3955,39 +3989,46 @@ Margen por suscriptor
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Optimista & 800 / 56 & 6.449 & −22.047 & −7.460 & −1,68 \\
-Base & 450 / 23 & 2.888 & −21.224 & −6.637 & −2,40 \\
-Pesimista 1: baja demanda & 300 / 6 & 821 & −20.954 & −6.366 & −5,87 \\
-Pesimista 2: costos y precio & 450 / 23 & 2.311 & −27.227 & −12.640 &
-−11,68 \\
+Optimista & 800 / 56 & 9.217 & −16.043 & −1.456 & 3,91 \\
+Base & 450 / 23 & 4.128 & −17.290 & −2.703 & 3,20 \\
+Pesimista 1: baja demanda & 300 / 6 & 1.173 & −18.383 & −3.796 &
+−0,27 \\
+Pesimista 2: costos y precio & 450 / 23 & 3.302 & −21.551 & −6.964 &
+−6,63 \\
 \end{longtable}
 }
 
 Los importes están en dólares.
 
-En ningún escenario existe la TIR ni se recupera la inversión.
+Con el tiempo del fundador, en ningún escenario existe la TIR ni se
+recupera la inversión. Sin él, solo el optimista tiene una TIR, de
+−32,7\%, porque el flujo del año 3 ya es positivo (USD 975).
 
-El escenario \textbf{optimista tiene un VAN levemente peor que el base}.
-Como el margen por suscriptor es negativo, más suscriptores implican más
-pérdida, aunque los ingresos crezcan. Por la misma razón, el
-\textbf{pesimista 1} incluso mejora levemente el resultado: hay menos
-ingresos, pero también menos costo de WhatsApp, de pruebas gratuitas y
-de usuarios gratuitos activos. Su margen por suscriptor es el más bajo
-de los tres primeros escenarios, porque con una conversión del 2,1\%
-cada suscriptor viene acompañado de unos trece usuarios gratuitos
-activos. El \textbf{pesimista 2} es el de mayor impacto, porque reduce
-el margen de cada suscriptor.
+Como el margen por suscriptor del caso base es positivo, el orden de los
+escenarios es el esperado: el \textbf{optimista} mejora el resultado y
+los pesimistas lo empeoran. En el \textbf{pesimista 1}, el margen por
+suscriptor se vuelve negativo: con una conversión del 2,1\%, cada
+suscriptor viene acompañado de unos trece usuarios gratuitos activos,
+cuyo asistente de Telegram cuesta más de lo que deja el suscriptor. Aun
+así, su VAN es solo USD 1.093 peor que el del caso base, porque con
+menos usuarios también hay menos costos variables. El \textbf{pesimista
+2} es el de mayor impacto: con la IA al triple y el precio un 20\% más
+bajo en dólares, cada suscriptor pierde USD 6,63 por mes.
 
-La conclusión es que \textbf{el riesgo principal del proyecto no es la
-demanda sino el margen por suscriptor}: mientras sea negativo, ningún
-nivel de crecimiento lleva al equilibrio.
+La conclusión es que \textbf{el proyecto es más sensible a los costos
+por usuario que a la demanda}: un aumento del costo de la IA o una
+conversión baja, con muchos usuarios gratuitos por cada suscriptor,
+vuelven negativo el margen, y con él cualquier crecimiento empeora el
+resultado. Por eso el plan de contingencia (8.11) se concentra en esos
+costos.
 
 \subsection*{8.11 Plan de Contingencia}\label{plan-de-contingencia}
 \addcontentsline{toc}{subsection}{8.11 Plan de Contingencia}
 
-El plan de contingencia apunta a corregir el margen por suscriptor, que
-el análisis de escenarios identifica como el riesgo principal (ver
-8.10).
+El plan de contingencia apunta a sostener un margen por suscriptor
+positivo frente a los escenarios adversos: el análisis de escenarios
+(8.10) muestra que el proyecto es más sensible a los costos por usuario
+que a la demanda.
 
 \textbf{Indicadores de alerta.} Se revisan al cierre de cada trimestre:
 
@@ -4011,40 +4052,79 @@ el análisis de escenarios identifica como el riesgo principal (ver
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \textbf{Subir el precio del plan premium a USD 9,99}, el mismo que el
-  plan Premium del competidor local más cercano
-  (\citeproc{ref-gasti2026}{Gasti, s.~f.}).
+  \textbf{Cobrar con acreditación a 35 días en Mercado Pago.} La
+  comisión baja de 6,42\% a 1,52\%, más IVA
+  (\citeproc{ref-mercadopago2026costos}{Mercado Pago, s.~f.}), a cambio
+  de cobrar cada venta al mes siguiente.
 \item
-  \textbf{Limitar las respuestas por WhatsApp a 60 por mes por
-  suscriptor o usuario en prueba}, sin limitar el uso premium por
-  Telegram ni por la web. Es una política de uso razonable que mantiene
-  el beneficio del canal y acota su costo.
+  \textbf{Bajar el tope del asistente gratuito de Telegram de 15 a 7
+  mensajes por día.} Se supone que el uso de los usuarios gratuitos
+  activos cae a la mitad, de USD 0,42 a 0,21 por mes. Es la medida para
+  una conversión baja, en la que cada suscriptor viene acompañado de
+  muchos usuarios gratuitos.
 \item
-  \textbf{Reducir los costos fijos}, en particular el consumo de IA para
-  desarrollo y pruebas (USD 726 por año), y reemplazar el servidor por
-  uno de menor costo si la carga lo permite.
+  \textbf{Quitar WhatsApp de la prueba gratuita}, que queda con Telegram
+  y la web. Si la conversión que genera la prueba no justifica su costo,
+  se reduce a 14 días.
 \item
-  \textbf{Cambiar de modelo o de proveedor} para las operaciones que
-  concentran el consumo de IA, si aparecen alternativas más económicas
-  con una calidad suficiente. No se prevé ejecutar modelos en el
-  servidor propio: los modelos livianos, como Jev, ya tienen un costo
+  \textbf{Hacer la conciliación con Claude Haiku 5.5 en lugar de Sonnet
+  5.5}, si las pruebas muestran una calidad suficiente: el costo de IA
+  del suscriptor bajaría de USD 1,90 a 0,59 por mes. En general, se
+  cambia de modelo o de proveedor para las operaciones que concentran el
+  consumo de IA cuando aparecen alternativas más económicas con una
+  calidad suficiente. No se prevé ejecutar modelos en el servidor
+  propio: los modelos livianos, como Jev, ya tienen un costo
   despreciable, y los de mayor tamaño, que representan el grueso del
   consumo, no pueden ejecutarse en esa infraestructura.
 \item
   \textbf{Fijar topes técnicos de gasto:} un tope mensual de gasto en IA
   y un tope diario de mensajes por usuario, controlados por el propio
   sistema, para que una suba de precios o un uso anormal no pueda
-  superar un monto conocido. Si el costo de los usuarios gratuitos
-  activos crece más que la conversión, se reduce el tope de 15 mensajes
-  diarios del asistente gratuito.
+  superar un monto conocido.
 \item
-  \textbf{Recortar la prueba gratuita}, quitándole WhatsApp o
-  reduciéndola a 14 días, si su costo crece más que la conversión que
-  genera.
+  \textbf{Reducir los costos fijos}, por ejemplo reemplazando el
+  servidor por uno de menor costo si la carga lo permite.
 \end{enumerate}
 
-\textbf{Impacto de las medidas 1 y 2.} Si se aplicaran desde el
-lanzamiento, el margen por suscriptor pasaría de USD −2,40 a USD 3,20:
+\textbf{Impacto de las medidas.} Se cuantificaron las medidas 1 a 4. Su
+efecto sobre el margen por suscriptor, aplicadas de a una, es el
+siguiente:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.6071}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0833}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1429}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Medida
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Base
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Pesimista 1: baja demanda
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Pesimista 2: costos y precio
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Sin medidas & 3,20 & −0,27 & −6,63 \\
+1. Cobro a 35 días & 3,79 & 0,32 & −6,16 \\
+2. Tope del asistente gratuito & 4,24 & 2,51 & −3,50 \\
+3. Prueba sin WhatsApp & 3,20 & −0,27 & −6,63 \\
+4. Conciliación con Haiku & 4,51 & 1,04 & −2,71 \\
+\end{longtable}
+}
+
+Los importes están en dólares por mes. La medida 3 no cambia el margen
+de cada suscriptor, porque reduce el costo de adquisición: con el tope
+de respuestas, la mayor parte de los mensajes de la prueba ya entra en
+el cupo sin cargo de WhatsApp, por lo que su efecto sobre el VAN es
+menor, de unos USD 70 en el caso base.
+
+Con las cuatro medidas aplicadas desde el lanzamiento:
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -4069,26 +4149,29 @@ VAN sin el tiempo del fundador (USD)
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Optimista & 3,91 & 9.217 & −18.359 & −3.772 \\
-Base & 3,20 & 4.128 & −19.606 & −5.019 \\
-Pesimista 1: baja demanda & −0,27 & 1.173 & −20.699 & −6.112 \\
-Pesimista 2: costos y precio & −6,63 & 3.302 & −25.759 & −11.172 \\
+Optimista & 6,50 & 9.217 & −14.097 & 490 \\
+Base & 6,14 & 4.128 & −16.333 & −1.746 \\
+Pesimista 1: baja demanda & 4,41 & 1.173 & −17.949 & −3.362 \\
+Pesimista 2: costos y precio & 0,90 & 3.302 & −19.111 & −4.524 \\
 \end{longtable}
 }
 
-Con el margen corregido, el crecimiento pasa a mejorar el resultado,
-salvo con una conversión tan baja como la del pesimista 1, en la que el
-costo de los usuarios gratuitos activos mantiene el margen negativo y
-haría falta aplicar también la medida 5. El punto de equilibrio de caja
-se alcanza con 58 suscriptores (unos 1.160 usuarios registrados), y el
-que incluye el tiempo del fundador, con 194 suscriptores (unos 3.880
-registrados). En el escenario optimista con contingencia, el flujo de
-caja sin el tiempo del fundador se vuelve positivo en el año 3 (USD 35).
+Las medidas vuelven positivo el margen por suscriptor en los dos
+escenarios pesimistas, por lo que en todos los escenarios el crecimiento
+vuelve a mejorar el resultado. En el caso base, el punto de equilibrio
+de caja baja de 33 a 16 suscriptores (unos 320 usuarios registrados), y
+el que incluye el tiempo del fundador, de 169 a 86 suscriptores (unos
+1.720 registrados). En el escenario optimista con contingencia, el VAN
+sin el tiempo del fundador es positivo, con flujos de caja positivos
+desde el año 2.
 
-Las medidas no alcanzan para que el VAN sea positivo en el horizonte de
-tres años, pero hacen que el negocio pueda alcanzar el equilibrio si
-crece. Si al cabo del horizonte la escala no permite acercarse a ese
-equilibrio, se activa el plan de salida (8.12).
+Las medidas 2 y 4 son las de mayor efecto, pero afectan la experiencia
+del usuario, y la medida 1 inmoviliza fondos durante un mes; por eso se
+aplican cuando se activa alguno de los indicadores y no desde el
+lanzamiento. No alcanzan para que el VAN con el tiempo del fundador sea
+positivo en el horizonte de tres años. Si al cabo del horizonte la
+escala no permite acercarse al equilibrio, se activa el plan de salida
+(8.12).
 
 \subsection*{8.12 Plan de Salida}\label{plan-de-salida}
 \addcontentsline{toc}{subsection}{8.12 Plan de Salida}
@@ -4362,7 +4445,7 @@ Detalle
 Producto & Asistente conversacional de finanzas personales con la
 inflación como variable de planificación; plan gratuito y plan premium &
 6.4 \\
-Precio & Freemium; premium a USD 6,99 por mes cobrado en pesos, con
+Precio & Freemium; premium a USD 9,99 por mes cobrado en pesos, con
 prueba gratuita, plan anual y descuento para los usuarios de las etapas
 de prueba & 6.5 \\
 Promoción & Contenido orgánico en redes sociales, contenido mensual
@@ -4378,8 +4461,9 @@ respaldada por la investigación (ver 6.4.4), y el producto tiene un
 diferencial frente a la competencia directa. La factibilidad comercial
 depende de dos condiciones todavía no validadas: que el segmento valore
 las funciones basadas en la inflación, objetivo de las etapas Alpha y
-Beta, y que el precio cubra el costo por suscriptor, que con WhatsApp
-sin límite no lo hace (ver 8.9 y 8.11).
+Beta, y que la base de suscriptores crezca hasta el equilibrio de caja,
+de unos 33 suscriptores, ya que el precio cubre el costo variable de
+cada uno (ver 8.9).
 
 \subsection*{9.3 Administrativa}\label{administrativa}
 \addcontentsline{toc}{subsection}{9.3 Administrativa}
@@ -25440,9 +25524,14 @@ American Psychological Association. (2010). \emph{Publication manual of
 the American Psychological Association} (6.ª ed.). Washington, DC:
 American Psychological Association.
 
+\bibitem[\citeproctext]{ref-anthropic2026pro}
+Anthropic. (s.~f.-a). How much does Claude Pro cost? Recuperado 16 de
+diciembre de 2026, de Claude Help Center website:
+\url{https://support.anthropic.com/en/articles/8325610-how-much-does-claude-pro-cost}
+
 \bibitem[\citeproctext]{ref-anthropic2026precios}
-Anthropic. (s.~f.). Pricing. Recuperado 25 de octubre de 2026, de Claude
-Developer Platform website:
+Anthropic. (s.~f.-b). Pricing. Recuperado 25 de octubre de 2026, de
+Claude Developer Platform website:
 \url{https://platform.claude.com/docs/en/about-claude/pricing}
 
 \bibitem[\citeproctext]{ref-backblaze2026precios}
