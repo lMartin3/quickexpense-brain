@@ -69,12 +69,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "documentacion/10 - Solución Tecnológica/10.7.4 Revisión del diseño crítico (hito CDR).md",
+                "file": "fuentes/consigna.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "10.7.4 Revisión del diseño crítico (hito CDR)"
+              "title": "consigna"
             }
           }
         ],
@@ -247,6 +247,11 @@
   },
   "active": "b271a453e54ba802",
   "lastOpenFiles": [
+    "fuentes/apuntes.md",
+    "documentacion/10 - Solución Tecnológica/10.7.4 Revisión del diseño crítico (hito CDR).md",
+    "fuentes/bibliografia-cursada.md.tmp.305177.92caf8527e42",
+    "fuentes/bibliografia-cursada.md",
+    "fuentes/bibliografia-cursada.md.tmp.305177.f577a3bb7161",
     "latex/build/xelatex254230.fls",
     "latex/build/xelatex254207.fls",
     "herramientas/entregables/sed9U0L8B",
@@ -255,9 +260,6 @@
     "latex/build/xelatex235298.fls",
     "latex/build/entregable-parcial.toc",
     "latex/build/entregable-parcial.xdv",
-    "latex/build/entregable-parcial.log",
-    "latex/build/entregable-parcial.fls",
-    "latex/build/xelatex235297.fls",
     "documentacion/imagenes/diagramas/clases-consolidado.svg",
     "documentacion/imagenes/diagramas/patron-adapter-clases.svg",
     "documentacion/imagenes/diagramas/patron-repository-clases.svg",
@@ -284,14 +286,12 @@
     "documentacion/10 - Solución Tecnológica/10.5.5 Revisión de requerimientos (hito RRR).md",
     "documentacion/10 - Solución Tecnológica/10.5.2 Especificaciones de casos de uso.md",
     "documentacion/10 - Solución Tecnológica/10.5.1 Diagrama general de casos de uso.md",
-    "fuentes/apuntes.md",
     "documentacion/10 - Solución Tecnológica/10.4.5 Alcance del desarrollo y actores.md",
     "documentacion/10 - Solución Tecnológica/10.4.4 Criterios de aceptación.md",
     "documentacion/10 - Solución Tecnológica/10.8.1 Especificación de casos de prueba y testing estructural.md",
     "documentacion/10 - Solución Tecnológica/10.6.1 Diagramas de robustez.md",
     "documentacion/10 - Solución Tecnológica/10.6.2.3 Decisiones de arquitectura.md",
     "documentacion/10 - Solución Tecnológica/10.1 Carátula.md",
-    "documentacion/10 - Solución Tecnológica/10.2 Índice.md",
-    "documentacion/10 - Solución Tecnológica/10.3 Historial de revisión.md"
+    "documentacion/10 - Solución Tecnológica/10.2 Índice.md"
   ]
 }
