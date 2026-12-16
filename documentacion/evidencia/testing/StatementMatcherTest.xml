@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="dev.martinl.quickexpense.expense.application.reconciliation.StatementMatcherTest" tests="23" skipped="0" failures="0" errors="0" timestamp="2026-12-15T18:32:15.882Z" time="0.092">
+  <testcase name="needs nothing for a movement with the same amount on the same day" classname="dev.martinl.quickexpense.expense.application.reconciliation.StatementMatcherTest" time="0.001" />
+  <testcase name="moves a movement with the same amount to the statement's day, keeping its time" classname="dev.martinl.quickexpense.expense.application.reconciliation.StatementMatcherTest" time="0.002" />
+  <testcase name="prefers the closest day when several movements have the same amount" classname="dev.martinl.quickexpense.expense.application.reconciliation.StatementMatcherTest" time="0.002" />
+  <testcase name="matches each line and movement once, so repeated purchases pair up" classname="dev.martinl.quickexpense.expense.application.reconciliation.StatementMatcherTest" time="0.001" />
+  <testcase name="changes the amount of a similar movement on both sides" classname="dev.martinl.quickexpense.expense.application.reconciliation.StatementMatcherTest" time="0.002" />
+  <testcase name="leaves the other side of a cross-currency movement alone" classname="dev.martinl.quickexpense.expense.application.reconciliation.StatementMatcherTest" time="0.002" />
+  <testcase name="proposes a split movement rejected and unchanged, for the user to fix" classname="dev.martinl.quickexpense.expense.application.reconciliation.StatementMatcherTest" time="0.001" />
+  <testcase name="doesn't match a movement in the other direction, too far apart, or too different" classname="dev.martinl.quickexpense.expense.application.reconciliation.StatementMatcherTest" time="0.002" />
+  <testcase name="compares the statement's readable name too" classname="dev.martinl.quickexpense.expense.application.reconciliation.StatementMatcherTest" time="0.001" />
+  <testcase name="compares the texts of earlier statements a movement was reconciled with" classname="dev.martinl.quickexpense.expense.application.reconciliation.StatementMatcherTest" time="0.001" />
+  <testcase name="ignores lines in another currency than the account's" classname="dev.martinl.quickexpense.expense.application.reconciliation.StatementMatcherTest" time="0.001" />
+  <testcase name="takes the counter account and category of the most similar past movement on the same side" classname="dev.martinl.quickexpense.expense.application.reconciliation.StatementMatcherTest" time="0.002" />
+  <testcase name="names them with the extraction's readable name, or else the statement's text" classname="dev.martinl.quickexpense.expense.application.reconciliation.StatementMatcherTest" time="0.001" />
+  <testcase name="reuses the name the user gave to the same text of an earlier statement" classname="dev.martinl.quickexpense.expense.application.reconciliation.StatementMatcherTest" time="0.001" />
+  <testcase name="doesn't reuse a past name that is the statement's own text" classname="dev.martinl.quickexpense.expense.application.reconciliation.StatementMatcherTest" time="0.001" />
+  <testcase name="uses the extraction's suggestion when no past movement is similar" classname="dev.martinl.quickexpense.expense.application.reconciliation.StatementMatcherTest" time="0.002" />
+  <testcase name="ignores suggestions that can't balance the movement, and flags the missing counter account" classname="dev.martinl.quickexpense.expense.application.reconciliation.StatementMatcherTest" time="0.002" />
+  <testcase name="proposes deleting those of the period, rejected so the user opts in" classname="dev.martinl.quickexpense.expense.application.reconciliation.StatementMatcherTest" time="0.001" />
+  <testcase name="proposes nothing without lines to compare with" classname="dev.martinl.quickexpense.expense.application.reconciliation.StatementMatcherTest" time="0.001" />
+  <testcase name="leaves alone those outside the period, even if close enough to match" classname="dev.martinl.quickexpense.expense.application.reconciliation.StatementMatcherTest" time="0.001" />
+  <testcase name="orders the items by day" classname="dev.martinl.quickexpense.expense.application.reconciliation.StatementMatcherTest" time="0.001" />
+  <testcase name="finds the user's short description inside the bank's" classname="dev.martinl.quickexpense.expense.application.reconciliation.StatementMatcherTest" time="0.001" />
+  <testcase name="tells unrelated descriptions apart" classname="dev.martinl.quickexpense.expense.application.reconciliation.StatementMatcherTest" time="0.004" />
+</testsuite>

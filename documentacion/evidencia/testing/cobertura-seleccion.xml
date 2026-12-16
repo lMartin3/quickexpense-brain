@@ -1,0 +1,373 @@
+<?xml version='1.0' encoding='utf-8'?>
+<coverage-extract source="expense/build/reports/jacoco/test/jacocoTestReport.xml" execution-date="2026-12-15">
+  <class name="dev/martinl/quickexpense/expense/domain/recurrence/RecurrenceSchedule" sourcefilename="RecurrenceSchedule.kt">
+    <method name="&lt;init&gt;" desc="(Ldev/martinl/quickexpense/expense/domain/recurrence/RecurrenceRule;Ljava/time/LocalDate;Ldev/martinl/quickexpense/expense/domain/recurrence/RecurrenceEnd;)V" line="13">
+      <counter type="INSTRUCTION" missed="0" covered="12" />
+      <counter type="LINE" missed="0" covered="1" />
+      <counter type="COMPLEXITY" missed="0" covered="1" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="getRule" desc="()Ldev/martinl/quickexpense/expense/domain/recurrence/RecurrenceRule;" line="13">
+      <counter type="INSTRUCTION" missed="3" covered="0" />
+      <counter type="LINE" missed="1" covered="0" />
+      <counter type="COMPLEXITY" missed="1" covered="0" />
+      <counter type="METHOD" missed="1" covered="0" />
+    </method>
+    <method name="getStartDate" desc="()Ljava/time/LocalDate;" line="13">
+      <counter type="INSTRUCTION" missed="3" covered="0" />
+      <counter type="LINE" missed="1" covered="0" />
+      <counter type="COMPLEXITY" missed="1" covered="0" />
+      <counter type="METHOD" missed="1" covered="0" />
+    </method>
+    <method name="getEnd" desc="()Ldev/martinl/quickexpense/expense/domain/recurrence/RecurrenceEnd;" line="13">
+      <counter type="INSTRUCTION" missed="3" covered="0" />
+      <counter type="LINE" missed="1" covered="0" />
+      <counter type="COMPLEXITY" missed="1" covered="0" />
+      <counter type="METHOD" missed="1" covered="0" />
+    </method>
+    <method name="occurrences" desc="(Ljava/time/LocalDate;Ljava/time/LocalDate;)Ljava/util/List;" line="17">
+      <counter type="INSTRUCTION" missed="0" covered="80" />
+      <counter type="BRANCH" missed="1" covered="11" />
+      <counter type="LINE" missed="0" covered="8" />
+      <counter type="COMPLEXITY" missed="1" covered="6" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="isOccurrence" desc="(Ljava/time/LocalDate;)Z" line="33">
+      <counter type="INSTRUCTION" missed="0" covered="11" />
+      <counter type="BRANCH" missed="0" covered="2" />
+      <counter type="LINE" missed="0" covered="1" />
+      <counter type="COMPLEXITY" missed="0" covered="2" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="allOccurrences" desc="(J)Lkotlin/sequences/Sequence;" line="37">
+      <counter type="INSTRUCTION" missed="0" covered="12" />
+      <counter type="LINE" missed="0" covered="4" />
+      <counter type="COMPLEXITY" missed="0" covered="1" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="datesAt" desc="(J)Ljava/util/List;" line="43">
+      <counter type="INSTRUCTION" missed="3" covered="122" />
+      <counter type="BRANCH" missed="0" covered="10" />
+      <counter type="LINE" missed="1" covered="12" />
+      <counter type="COMPLEXITY" missed="0" covered="6" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="firstIndexFor" desc="(Ljava/time/LocalDate;)J" line="63">
+      <counter type="INSTRUCTION" missed="0" covered="64" />
+      <counter type="BRANCH" missed="0" covered="6" />
+      <counter type="LINE" missed="0" covered="8" />
+      <counter type="COMPLEXITY" missed="0" covered="4" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="occurrences$lambda$0" desc="(Ljava/time/LocalDate;Ljava/time/LocalDate;)Z" line="24">
+      <counter type="INSTRUCTION" missed="1" covered="8" />
+      <counter type="BRANCH" missed="1" covered="1" />
+      <counter type="LINE" missed="0" covered="1" />
+      <counter type="COMPLEXITY" missed="1" covered="1" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="occurrences$lambda$1" desc="(Ljava/time/LocalDate;Ljava/time/LocalDate;)Z" line="24">
+      <counter type="INSTRUCTION" missed="0" covered="9" />
+      <counter type="BRANCH" missed="0" covered="2" />
+      <counter type="LINE" missed="0" covered="1" />
+      <counter type="COMPLEXITY" missed="0" covered="2" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="occurrences$lambda$2" desc="(Ljava/time/LocalDate;Ljava/time/LocalDate;)Z" line="28">
+      <counter type="INSTRUCTION" missed="0" covered="9" />
+      <counter type="BRANCH" missed="0" covered="2" />
+      <counter type="LINE" missed="0" covered="1" />
+      <counter type="COMPLEXITY" missed="0" covered="2" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="occurrences$lambda$3" desc="(Ljava/time/LocalDate;Ljava/time/LocalDate;)Z" line="28">
+      <counter type="INSTRUCTION" missed="0" covered="9" />
+      <counter type="BRANCH" missed="0" covered="2" />
+      <counter type="LINE" missed="0" covered="1" />
+      <counter type="COMPLEXITY" missed="0" covered="2" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="allOccurrences$lambda$0" desc="(J)Ljava/lang/Long;" line="37">
+      <counter type="INSTRUCTION" missed="0" covered="5" />
+      <counter type="LINE" missed="0" covered="1" />
+      <counter type="COMPLEXITY" missed="0" covered="1" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="allOccurrences$lambda$1" desc="(Ldev/martinl/quickexpense/expense/domain/recurrence/RecurrenceSchedule;J)Ljava/util/List;" line="38">
+      <counter type="INSTRUCTION" missed="0" covered="4" />
+      <counter type="LINE" missed="0" covered="1" />
+      <counter type="COMPLEXITY" missed="0" covered="1" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="allOccurrences$lambda$2" desc="(Ljava/util/List;)Z" line="39">
+      <counter type="INSTRUCTION" missed="1" covered="5" />
+      <counter type="BRANCH" missed="1" covered="1" />
+      <counter type="LINE" missed="0" covered="1" />
+      <counter type="COMPLEXITY" missed="1" covered="1" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="allOccurrences$lambda$3" desc="(Ljava/util/List;)Lkotlin/sequences/Sequence;" line="40">
+      <counter type="INSTRUCTION" missed="0" covered="6" />
+      <counter type="LINE" missed="0" covered="1" />
+      <counter type="COMPLEXITY" missed="0" covered="1" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <counter type="INSTRUCTION" missed="14" covered="356" />
+    <counter type="BRANCH" missed="3" covered="37" />
+    <counter type="LINE" missed="1" covered="34" />
+    <counter type="COMPLEXITY" missed="6" covered="31" />
+    <counter type="METHOD" missed="3" covered="14" />
+    <counter type="CLASS" missed="0" covered="1" />
+  </class>
+  <class name="dev/martinl/quickexpense/expense/application/journal/JournalEntryValidator" sourcefilename="JournalEntryValidator.kt">
+    <method name="&lt;init&gt;" desc="(Ldev/martinl/quickexpense/expense/domain/repository/AccountRepository;)V" line="17">
+      <counter type="INSTRUCTION" missed="0" covered="6" />
+      <counter type="LINE" missed="0" covered="1" />
+      <counter type="COMPLEXITY" missed="0" covered="1" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="verify" desc="(Ldev/martinl/quickexpense/expense/domain/entity/JournalEntry;)V" line="20">
+      <counter type="INSTRUCTION" missed="0" covered="147" />
+      <counter type="BRANCH" missed="0" covered="22" />
+      <counter type="LINE" missed="0" covered="19" />
+      <counter type="COMPLEXITY" missed="0" covered="12" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="verifyPostings" desc="(Ljava/util/List;Ljava/util/List;)V" line="50">
+      <counter type="INSTRUCTION" missed="7" covered="62" />
+      <counter type="BRANCH" missed="2" covered="13" />
+      <counter type="LINE" missed="0" covered="7" />
+      <counter type="COMPLEXITY" missed="2" covered="7" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <counter type="INSTRUCTION" missed="7" covered="215" />
+    <counter type="BRANCH" missed="2" covered="35" />
+    <counter type="LINE" missed="0" covered="27" />
+    <counter type="COMPLEXITY" missed="2" covered="20" />
+    <counter type="METHOD" missed="0" covered="3" />
+    <counter type="CLASS" missed="0" covered="1" />
+  </class>
+  <class name="dev/martinl/quickexpense/expense/application/reconciliation/StatementMatcher$Matching" sourcefilename="StatementMatcher.kt">
+    <method name="&lt;init&gt;" desc="(Ldev/martinl/quickexpense/expense/application/reconciliation/StatementMatcher;Ldev/martinl/quickexpense/expense/application/reconciliation/StatementMatcher$Input;)V" line="91">
+      <counter type="INSTRUCTION" missed="3" covered="214" />
+      <counter type="BRANCH" missed="4" covered="12" />
+      <counter type="LINE" missed="0" covered="18" />
+      <counter type="COMPLEXITY" missed="4" covered="5" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="items" desc="()Ljava/util/List;" line="118">
+      <counter type="INSTRUCTION" missed="0" covered="256" />
+      <counter type="BRANCH" missed="0" covered="18" />
+      <counter type="LINE" missed="0" covered="15" />
+      <counter type="COMPLEXITY" missed="0" covered="10" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="pairs" desc="()Ljava/util/List;" line="144">
+      <counter type="INSTRUCTION" missed="0" covered="82" />
+      <counter type="BRANCH" missed="0" covered="4" />
+      <counter type="LINE" missed="0" covered="9" />
+      <counter type="COMPLEXITY" missed="0" covered="3" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="matchedItem" desc="(Ldev/martinl/quickexpense/expense/application/reconciliation/StatementMatcher$MatchPair;)Ldev/martinl/quickexpense/expense/domain/entity/reconciliation/ReconciliationItem;" line="155">
+      <counter type="INSTRUCTION" missed="0" covered="104" />
+      <counter type="BRANCH" missed="0" covered="10" />
+      <counter type="LINE" missed="0" covered="12" />
+      <counter type="COMPLEXITY" missed="0" covered="6" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="adjustedPostings" desc="(Ldev/martinl/quickexpense/expense/domain/entity/reconciliation/EntryContent;Ldev/martinl/quickexpense/expense/domain/entity/reconciliation/StatementLine;)Lkotlin/Pair;" line="181">
+      <counter type="INSTRUCTION" missed="5" covered="87" />
+      <counter type="BRANCH" missed="2" covered="12" />
+      <counter type="LINE" missed="0" covered="6" />
+      <counter type="COMPLEXITY" missed="2" covered="6" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="newItem" desc="(Ldev/martinl/quickexpense/expense/domain/entity/reconciliation/StatementLine;)Ldev/martinl/quickexpense/expense/domain/entity/reconciliation/ReconciliationItem;" line="191">
+      <counter type="INSTRUCTION" missed="0" covered="108" />
+      <counter type="BRANCH" missed="1" covered="15" />
+      <counter type="LINE" missed="0" covered="19" />
+      <counter type="COMPLEXITY" missed="1" covered="8" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="nameFromHistory" desc="(Ldev/martinl/quickexpense/expense/domain/entity/reconciliation/StatementLine;)Ljava/lang/String;" line="220">
+      <counter type="INSTRUCTION" missed="0" covered="54" />
+      <counter type="BRANCH" missed="0" covered="6" />
+      <counter type="LINE" missed="0" covered="8" />
+      <counter type="COMPLEXITY" missed="0" covered="4" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="counterFromHistory" desc="(Ldev/martinl/quickexpense/expense/domain/entity/reconciliation/StatementLine;)Ldev/martinl/quickexpense/expense/application/reconciliation/StatementMatcher$CounterAccount;" line="232">
+      <counter type="INSTRUCTION" missed="7" covered="114" />
+      <counter type="BRANCH" missed="4" covered="8" />
+      <counter type="LINE" missed="0" covered="12" />
+      <counter type="COMPLEXITY" missed="4" covered="3" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="suggestedCounter" desc="(Ldev/martinl/quickexpense/expense/domain/entity/reconciliation/StatementLine;)Ldev/martinl/quickexpense/expense/application/reconciliation/StatementMatcher$CounterAccount;" line="253">
+      <counter type="INSTRUCTION" missed="29" covered="63" />
+      <counter type="BRANCH" missed="7" covered="11" />
+      <counter type="LINE" missed="0" covered="5" />
+      <counter type="COMPLEXITY" missed="5" covered="5" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="isValidCounter-inrMO_Q" desc="(Ljava/lang/String;Z)Z" line="263">
+      <counter type="INSTRUCTION" missed="7" covered="40" />
+      <counter type="BRANCH" missed="4" covered="7" />
+      <counter type="LINE" missed="0" covered="6" />
+      <counter type="COMPLEXITY" missed="4" covered="3" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="deleteItem" desc="(Ldev/martinl/quickexpense/expense/application/reconciliation/StatementMatcher$Candidate;)Ldev/martinl/quickexpense/expense/domain/entity/reconciliation/ReconciliationItem;" line="272">
+      <counter type="INSTRUCTION" missed="2" covered="30" />
+      <counter type="BRANCH" missed="1" covered="1" />
+      <counter type="LINE" missed="0" covered="13" />
+      <counter type="COMPLEXITY" missed="1" covered="1" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="item" desc="(Ldev/martinl/quickexpense/expense/domain/entity/reconciliation/ReconciliationAction;Ldev/martinl/quickexpense/expense/domain/entity/reconciliation/ReconciliationReason;Ldev/martinl/quickexpense/expense/application/reconciliation/StatementMatcher$MatchPair;Ldev/martinl/quickexpense/expense/domain/entity/reconciliation/EntryContent;Ldev/martinl/quickexpense/expense/domain/entity/reconciliation/ReconciliationWarning;Ldev/martinl/quickexpense/expense/domain/entity/reconciliation/ReconciliationDecision;)Ldev/martinl/quickexpense/expense/domain/entity/reconciliation/ReconciliationItem;" line="293">
+      <counter type="INSTRUCTION" missed="0" covered="37" />
+      <counter type="BRANCH" missed="0" covered="2" />
+      <counter type="LINE" missed="0" covered="13" />
+      <counter type="COMPLEXITY" missed="0" covered="2" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="item$default" desc="(Ldev/martinl/quickexpense/expense/application/reconciliation/StatementMatcher$Matching;Ldev/martinl/quickexpense/expense/domain/entity/reconciliation/ReconciliationAction;Ldev/martinl/quickexpense/expense/domain/entity/reconciliation/ReconciliationReason;Ldev/martinl/quickexpense/expense/application/reconciliation/StatementMatcher$MatchPair;Ldev/martinl/quickexpense/expense/domain/entity/reconciliation/EntryContent;Ldev/martinl/quickexpense/expense/domain/entity/reconciliation/ReconciliationWarning;Ldev/martinl/quickexpense/expense/domain/entity/reconciliation/ReconciliationDecision;ILjava/lang/Object;)Ldev/martinl/quickexpense/expense/domain/entity/reconciliation/ReconciliationItem;" line="286">
+      <counter type="INSTRUCTION" missed="0" covered="19" />
+      <counter type="LINE" missed="0" covered="3" />
+      <counter type="COMPLEXITY" missed="0" covered="1" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="items$take" desc="(Ljava/util/Set;Ljava/util/Set;Ljava/util/List;Ljava/util/List;)V" line="122">
+      <counter type="INSTRUCTION" missed="0" covered="34" />
+      <counter type="BRANCH" missed="0" covered="4" />
+      <counter type="LINE" missed="0" covered="6" />
+      <counter type="COMPLEXITY" missed="0" covered="3" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="items$lambda$2" desc="(Ldev/martinl/quickexpense/expense/application/reconciliation/StatementMatcher$MatchPair;)Ljava/lang/Comparable;" line="130">
+      <counter type="INSTRUCTION" missed="0" covered="5" />
+      <counter type="LINE" missed="0" covered="1" />
+      <counter type="COMPLEXITY" missed="0" covered="1" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="items$lambda$3" desc="(Ldev/martinl/quickexpense/expense/application/reconciliation/StatementMatcher$MatchPair;)Ljava/lang/Comparable;" line="130">
+      <counter type="INSTRUCTION" missed="0" covered="6" />
+      <counter type="LINE" missed="0" covered="1" />
+      <counter type="COMPLEXITY" missed="0" covered="1" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="items$lambda$4" desc="(Ldev/martinl/quickexpense/expense/application/reconciliation/StatementMatcher$MatchPair;)Ljava/lang/Comparable;" line="130">
+      <counter type="INSTRUCTION" missed="0" covered="6" />
+      <counter type="LINE" missed="0" covered="1" />
+      <counter type="COMPLEXITY" missed="0" covered="1" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="items$lambda$5" desc="(Ldev/martinl/quickexpense/expense/application/reconciliation/StatementMatcher$MatchPair;)Ljava/lang/Comparable;" line="130">
+      <counter type="INSTRUCTION" missed="0" covered="6" />
+      <counter type="LINE" missed="0" covered="1" />
+      <counter type="COMPLEXITY" missed="0" covered="1" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="items$lambda$7" desc="(Ldev/martinl/quickexpense/expense/application/reconciliation/StatementMatcher$MatchPair;)Ljava/lang/Comparable;" line="132">
+      <counter type="INSTRUCTION" missed="6" covered="0" />
+      <counter type="LINE" missed="1" covered="0" />
+      <counter type="COMPLEXITY" missed="1" covered="0" />
+      <counter type="METHOD" missed="1" covered="0" />
+    </method>
+    <method name="items$lambda$8" desc="(Ldev/martinl/quickexpense/expense/application/reconciliation/StatementMatcher$MatchPair;)Ljava/lang/Comparable;" line="132">
+      <counter type="INSTRUCTION" missed="4" covered="0" />
+      <counter type="LINE" missed="1" covered="0" />
+      <counter type="COMPLEXITY" missed="1" covered="0" />
+      <counter type="METHOD" missed="1" covered="0" />
+    </method>
+    <method name="items$lambda$9" desc="(Ldev/martinl/quickexpense/expense/application/reconciliation/StatementMatcher$MatchPair;)Ljava/lang/Comparable;" line="132">
+      <counter type="INSTRUCTION" missed="5" covered="0" />
+      <counter type="LINE" missed="1" covered="0" />
+      <counter type="COMPLEXITY" missed="1" covered="0" />
+      <counter type="METHOD" missed="1" covered="0" />
+    </method>
+    <method name="items$lambda$10" desc="(Ldev/martinl/quickexpense/expense/application/reconciliation/StatementMatcher$MatchPair;)Ljava/lang/Comparable;" line="132">
+      <counter type="INSTRUCTION" missed="6" covered="0" />
+      <counter type="LINE" missed="1" covered="0" />
+      <counter type="COMPLEXITY" missed="1" covered="0" />
+      <counter type="METHOD" missed="1" covered="0" />
+    </method>
+    <method name="items$lambda$16" desc="(Lkotlin/Pair;)Ljava/lang/Comparable;" line="140">
+      <counter type="INSTRUCTION" missed="0" covered="4" />
+      <counter type="LINE" missed="0" covered="1" />
+      <counter type="COMPLEXITY" missed="0" covered="1" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="items$lambda$17" desc="(Lkotlin/Pair;)Ljava/lang/Comparable;" line="140">
+      <counter type="INSTRUCTION" missed="0" covered="8" />
+      <counter type="LINE" missed="0" covered="1" />
+      <counter type="COMPLEXITY" missed="0" covered="1" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="nameFromHistory$lambda$0" desc="(Ldev/martinl/quickexpense/expense/domain/entity/reconciliation/StatementLine;Ldev/martinl/quickexpense/expense/application/reconciliation/StatementMatcher$Candidate;)Z" line="222">
+      <counter type="INSTRUCTION" missed="0" covered="20" />
+      <counter type="BRANCH" missed="1" covered="5" />
+      <counter type="LINE" missed="0" covered="1" />
+      <counter type="COMPLEXITY" missed="1" covered="3" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="nameFromHistory$lambda$1" desc="(Ljava/util/Set;Ldev/martinl/quickexpense/expense/application/reconciliation/StatementMatcher$Candidate;)Lkotlin/Pair;" line="223">
+      <counter type="INSTRUCTION" missed="0" covered="10" />
+      <counter type="LINE" missed="0" covered="1" />
+      <counter type="COMPLEXITY" missed="0" covered="1" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="nameFromHistory$lambda$2" desc="(Ldev/martinl/quickexpense/expense/application/reconciliation/StatementMatcher;Lkotlin/Pair;)Z" line="224">
+      <counter type="INSTRUCTION" missed="0" covered="12" />
+      <counter type="BRANCH" missed="0" covered="2" />
+      <counter type="LINE" missed="0" covered="1" />
+      <counter type="COMPLEXITY" missed="0" covered="2" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="nameFromHistory$lambda$3" desc="(Lkotlin/Pair;)Ljava/lang/Comparable;" line="225">
+      <counter type="INSTRUCTION" missed="8" covered="0" />
+      <counter type="LINE" missed="1" covered="0" />
+      <counter type="COMPLEXITY" missed="1" covered="0" />
+      <counter type="METHOD" missed="1" covered="0" />
+    </method>
+    <method name="nameFromHistory$lambda$4" desc="(Lkotlin/Pair;)Ljava/lang/Comparable;" line="225">
+      <counter type="INSTRUCTION" missed="10" covered="0" />
+      <counter type="LINE" missed="1" covered="0" />
+      <counter type="COMPLEXITY" missed="1" covered="0" />
+      <counter type="METHOD" missed="1" covered="0" />
+    </method>
+    <method name="counterFromHistory$lambda$0" desc="(Ldev/martinl/quickexpense/expense/domain/entity/reconciliation/StatementLine;Ldev/martinl/quickexpense/expense/application/reconciliation/StatementMatcher$Candidate;)Z" line="234">
+      <counter type="INSTRUCTION" missed="0" covered="17" />
+      <counter type="BRANCH" missed="1" covered="3" />
+      <counter type="LINE" missed="0" covered="1" />
+      <counter type="COMPLEXITY" missed="1" covered="2" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="counterFromHistory$lambda$1" desc="(Ldev/martinl/quickexpense/expense/application/reconciliation/StatementMatcher$Matching;Ldev/martinl/quickexpense/expense/domain/entity/reconciliation/StatementLine;Ljava/util/List;Ldev/martinl/quickexpense/expense/application/reconciliation/StatementMatcher;Ldev/martinl/quickexpense/expense/application/reconciliation/StatementMatcher$Candidate;)Lkotlin/Triple;" line="236">
+      <counter type="INSTRUCTION" missed="3" covered="50" />
+      <counter type="BRANCH" missed="2" covered="6" />
+      <counter type="LINE" missed="0" covered="4" />
+      <counter type="COMPLEXITY" missed="2" covered="3" />
+      <counter type="METHOD" missed="0" covered="1" />
+    </method>
+    <method name="counterFromHistory$lambda$2" desc="(Lkotlin/Triple;)Ljava/lang/Comparable;" line="241">
+      <counter type="INSTRUCTION" missed="8" covered="0" />
+      <counter type="LINE" missed="1" covered="0" />
+      <counter type="COMPLEXITY" missed="1" covered="0" />
+      <counter type="METHOD" missed="1" covered="0" />
+    </method>
+    <method name="counterFromHistory$lambda$3" desc="(Lkotlin/Triple;)Ljava/lang/Comparable;" line="241">
+      <counter type="INSTRUCTION" missed="10" covered="0" />
+      <counter type="LINE" missed="1" covered="0" />
+      <counter type="COMPLEXITY" missed="1" covered="0" />
+      <counter type="METHOD" missed="1" covered="0" />
+    </method>
+    <counter type="INSTRUCTION" missed="113" covered="1386" />
+    <counter type="BRANCH" missed="27" covered="126" />
+    <counter type="LINE" missed="0" covered="149" />
+    <counter type="COMPLEXITY" missed="33" covered="77" />
+    <counter type="METHOD" missed="8" covered="25" />
+    <counter type="CLASS" missed="0" covered="1" />
+  </class>
+</coverage-extract>

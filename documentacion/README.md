@@ -243,19 +243,19 @@ Datos económicos actualizados el 26/10/2026 (IPC de septiembre y EMAE de agosto
 | [[10 - Solución Tecnológica/10.5.2 Especificaciones de casos de uso\|10.5.2 Especificaciones de casos de uso]] | pendiente |
 | [[10 - Solución Tecnológica/10.5.3 Modelo de dominio\|10.5.3 Modelo de dominio]] | borrador |
 | [[10 - Solución Tecnológica/10.5.4 Prototipo de la interfaz de usuario\|10.5.4 Prototipo de la interfaz de usuario]] | pendiente |
-| [[10 - Solución Tecnológica/10.5.5 Revisión de requerimientos (hito RRR)\|10.5.5 Revisión de requerimientos (hito RRR)]] | pendiente |
+| [[10 - Solución Tecnológica/10.5.5 Revisión de requerimientos (hito RRR)\|10.5.5 Revisión de requerimientos (hito RRR)]] | omitido |
 | [[10 - Solución Tecnológica/10.6.1 Diagramas de robustez\|10.6.1 Diagramas de robustez]] | borrador |
 | [[10 - Solución Tecnológica/10.6.2 Arquitectura\|10.6.2 Arquitectura]] | borrador |
 | [[10 - Solución Tecnológica/10.6.2.1 Diagrama de componentes\|10.6.2.1 Diagrama de componentes]] | borrador |
 | [[10 - Solución Tecnológica/10.6.2.2 Diagrama de despliegue\|10.6.2.2 Diagrama de despliegue]] | borrador |
 | [[10 - Solución Tecnológica/10.6.2.3 Decisiones de arquitectura\|10.6.2.3 Decisiones de arquitectura]] | pendiente |
-| [[10 - Solución Tecnológica/10.6.3 Revisión del diseño preliminar (hito PDR)\|10.6.3 Revisión del diseño preliminar (hito PDR)]] | pendiente |
+| [[10 - Solución Tecnológica/10.6.3 Revisión del diseño preliminar (hito PDR)\|10.6.3 Revisión del diseño preliminar (hito PDR)]] | omitido |
 | [[10 - Solución Tecnológica/10.7.1 Diagramas de secuencia\|10.7.1 Diagramas de secuencia]] | borrador |
 | [[10 - Solución Tecnológica/10.7.2 Diagrama de clases\|10.7.2 Diagrama de clases]] | borrador |
 | [[10 - Solución Tecnológica/10.7.3 Patrones de diseño\|10.7.3 Patrones de diseño]] | pendiente |
-| [[10 - Solución Tecnológica/10.7.4 Revisión del diseño crítico (hito CDR)\|10.7.4 Revisión del diseño crítico (hito CDR)]] | pendiente |
-| [[10 - Solución Tecnológica/10.8.1 Especificación de casos de prueba y testing estructural\|10.8.1 Especificación de casos de prueba y testing estructural]] | pendiente |
-| [[10 - Solución Tecnológica/10.8.2 Matriz de trazabilidad\|10.8.2 Matriz de trazabilidad]] | pendiente |
+| [[10 - Solución Tecnológica/10.7.4 Revisión del diseño crítico (hito CDR)\|10.7.4 Revisión del diseño crítico (hito CDR)]] | omitido |
+| [[10 - Solución Tecnológica/10.8.1 Especificación de casos de prueba y testing estructural\|10.8.1 Especificación de casos de prueba y testing estructural]] | borrador |
+| [[10 - Solución Tecnológica/10.8.2 Matriz de trazabilidad\|10.8.2 Matriz de trazabilidad]] | borrador |
 | Descartados (no se compilan): `_descartados/` conserva puntos de la consigna original; las vistas actualizadas de paquetes y datos se incorporan en 10.6.2 y 10.6.2.1 | omitido |
 
 ### 11 - Anexos

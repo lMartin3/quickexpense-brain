@@ -1,0 +1,36 @@
+@startuml
+!include _estilo.iuml
+skinparam defaultFontSize 11
+start
+:Tras resolver las cuentas y sus espacios;
+:Calcular monedas distintas y suma con signo;
+if (J4. ¿Varias monedas Y más de dos líneas?) then (sí)
+  :DomainException;
+  stop
+endif
+if (J5. ¿Una moneda Y suma distinta de cero?) then (sí)
+  :DomainException;
+  stop
+endif
+while (J6. ¿Quedan líneas por validar?) is (sí)
+  :Buscar la cuenta de la línea;
+  if (¿No se encuentra?) then (sí)
+    :DomainException;
+    stop
+  endif
+  if (¿Cuenta de ingreso?) then (sí)
+    if (¿Es débito?) then (sí)
+      :DomainException;
+      stop
+    endif
+  elseif (¿Cuenta de gasto?) then (sí)
+    if (¿Es crédito?) then (sí)
+      :DomainException;
+      stop
+    endif
+  else (activo, pasivo o patrimonio)
+  endif
+endwhile (no)
+:Finalizar sin excepción;
+stop
+@enduml

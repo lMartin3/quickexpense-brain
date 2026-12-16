@@ -1,0 +1,23 @@
+@startuml
+!include _estilo.iuml
+skinparam defaultFontSize 11
+start
+if (S3. ¿Cantidad de líneas distinta de dos?) then (sí)
+  :Devolver líneas originales
+y advertencia SPLIT_ENTRY;
+  stop
+endif
+:Buscar contrapartida;
+:S4. sameCurrency = moneda de la cuenta
+de contrapartida == moneda conciliada;
+:Por cada línea: ajustar monto si es
+la cuenta conciliada O sameCurrency,
+conservar las demás;
+if (¿sameCurrency?) then (sí)
+  :Devolver líneas sin advertencia;
+else (no)
+  :Devolver líneas con advertencia
+CROSS_CURRENCY_ENTRY;
+endif
+stop
+@enduml

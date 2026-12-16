@@ -294,9 +294,9 @@ oportunidad que las alternativas actuales no atienden (ver 1.6) y ya
 actuó sobre ella, con una base funcional de la aplicación en etapa de
 pruebas (ver 1.2).
 
-\begin{figure}
+\begin{figure}[H]
 \centering
-\includegraphics[width=0.7\linewidth,height=\textheight,keepaspectratio,alt={Grilla visión / acción. Adaptado de Saporosi (2013).}]{grilla-vision-accion.pdf}
+\includegraphics[width=0.6\linewidth,height=\textheight,keepaspectratio,alt={Grilla visión / acción. Adaptado de Saporosi (2013).}]{grilla-vision-accion.pdf}
 \caption{Grilla visión / acción. Adaptado de Saporosi
 (\citeproc{ref-saporosi2013}{2013}).}
 \end{figure}
@@ -1044,9 +1044,8 @@ base de usuarios establecida.
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
+\textbf{Fortalezas} (internas) & \textbf{Debilidades} (internas) \\
 \begin{minipage}[t]{\linewidth}\raggedright
-\textbf{Fortalezas} (internas)
-
 \begin{itemize}
 \tightlist
 \item
@@ -1055,48 +1054,78 @@ base de usuarios establecida.
   (alertas ante gastos que superan la inflación, proyección del
   presupuesto con inflación estimada, seguimiento de deudas y cuotas,
   seguimiento de la inflación y del tipo de cambio).
-\item
-  \textbf{Fricción mínima vía IA:} automatización del registro de gastos
-  a través de lenguaje natural (texto, audios, imágenes y documentos)
-  mediante un chatbot de mensajería.
-\item
-  \textbf{Conocimiento técnico cruzado:} dominio tanto del desarrollo de
-  software (integración de IA, arquitecturas escalables) como del
-  ecosistema financiero local, a partir de la experiencia del
-  emprendedor en tecnología para un agente de liquidación y compensación
-  y una billetera virtual.
-\item
-  \textbf{Base contable rigurosa:} registro por partida doble, diseñado
-  siguiendo buenas prácticas consultadas con profesionales de la
-  contabilidad.
-\item
-  \textbf{Costos fijos bajos:} la operación inicial requiere alrededor
-  de USD 80 mensuales.
 \end{itemize}
 \end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
-\textbf{Debilidades} (internas)
-
 \begin{itemize}
 \tightlist
 \item
   \textbf{Estructura de costos dolarizada:} los costos variables
   dependen del consumo de tokens de APIs de terceros (como OpenAI o
   Anthropic), lo cual presenta un riesgo frente a devaluaciones locales.
+\end{itemize}
+\end{minipage} \\
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Fricción mínima vía IA:} automatización del registro de gastos
+  a través de lenguaje natural (texto, audios, imágenes y documentos)
+  mediante un chatbot de mensajería.
+\end{itemize}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{itemize}
+\tightlist
 \item
   \textbf{Recursos limitados:} el desarrollo, el mantenimiento técnico y
   el soporte dependen de un equipo unipersonal, lo que limita la
   velocidad de escalabilidad técnica.
+\end{itemize}
+\end{minipage} \\
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Conocimiento técnico cruzado:} dominio tanto del desarrollo de
+  software (integración de IA, arquitecturas escalables) como del
+  ecosistema financiero local, a partir de la experiencia del
+  emprendedor en tecnología para un agente de liquidación y compensación
+  y una billetera virtual.
+\end{itemize}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{itemize}
+\tightlist
 \item
   \textbf{Ingreso tardío:} el producto todavía no fue lanzado, mientras
   que existen competidores locales con una base de usuarios establecida.
+\end{itemize}
+\end{minipage} \\
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Base contable rigurosa:} registro por partida doble, diseñado
+  siguiendo buenas prácticas consultadas con profesionales de la
+  contabilidad.
+\end{itemize}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{itemize}
+\tightlist
 \item
   \textbf{Canal principal en desarrollo:} la integración con WhatsApp
   todavía no está implementada.
 \end{itemize}
 \end{minipage} \\
 \begin{minipage}[t]{\linewidth}\raggedright
-\textbf{Oportunidades} (externas)
-
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Costos fijos bajos:} la operación inicial requiere alrededor
+  de USD 80 mensuales.
+\end{itemize}
+\end{minipage} & \\
+& \\
+\textbf{Oportunidades} (externas) & \textbf{Amenazas} (externas) \\
+\begin{minipage}[t]{\linewidth}\raggedright
 \begin{itemize}
 \tightlist
 \item
@@ -1104,27 +1133,8 @@ base de usuarios establecida.
   normalizando rápidamente el uso de asistentes conversacionales para
   resolver tareas cotidianas (63,9\% de uso en la Generación Z)
   (\citeproc{ref-utdt2025ia}{Universidad Torcuato Di Tella, 2025}).
-\item
-  \textbf{Necesidad de control financiero:} la inflación (33,4\%
-  interanual en septiembre de 2026)
-  (\citeproc{ref-indec2026ipc}{Instituto Nacional de Estadística y
-  Censos, 2026b}) obliga a los usuarios a llevar un control estricto de
-  su patrimonio para evitar la pérdida de poder adquisitivo.
-\item
-  \textbf{Predominio de WhatsApp:} la utiliza el 93,9\% de los usuarios
-  de internet del país (\citeproc{ref-statista2025redes}{Statista,
-  2025}).
-\item
-  \textbf{Recargo impositivo a las aplicaciones extranjeras:} entre 51\%
-  y 56\% al pagarlas en pesos
-  (\citeproc{ref-lepiscopo2026iva}{L'Episcopo, 2026}).
-\item
-  \textbf{Finanzas abiertas:} la futura implementación del sistema
-  permitiría importar movimientos automáticamente.
 \end{itemize}
 \end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
-\textbf{Amenazas} (externas)
-
 \begin{itemize}
 \tightlist
 \item
@@ -1132,17 +1142,70 @@ base de usuarios establecida.
   propuestas de valor similares en la integración de IA y WhatsApp (por
   ejemplo, Gasti, que declara más de 11.000 personas usuarias
   (\citeproc{ref-gasti2026}{Gasti, s.~f.}), o Piggy).
+\end{itemize}
+\end{minipage} \\
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Necesidad de control financiero:} la inflación (33,4\%
+  interanual en septiembre de 2026)
+  (\citeproc{ref-indec2026ipc}{Instituto Nacional de Estadística y
+  Censos, 2026b}) obliga a los usuarios a llevar un control estricto de
+  su patrimonio para evitar la pérdida de poder adquisitivo.
+\end{itemize}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{itemize}
+\tightlist
 \item
   \textbf{Evolución de las billeteras virtuales:} el riesgo de que
   actores masivos (como Naranja X con sus ``frascos'' o Mercado Pago)
   desarrollen e integren herramientas de presupuestación más complejas o
   asistentes nativos en sus plataformas.
+\end{itemize}
+\end{minipage} \\
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Predominio de WhatsApp:} la utiliza el 93,9\% de los usuarios
+  de internet del país (\citeproc{ref-statista2025redes}{Statista,
+  2025}).
+\end{itemize}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{itemize}
+\tightlist
 \item
   \textbf{Recesión:} la caída del consumo reduce la disposición a pagar
   suscripciones.
+\end{itemize}
+\end{minipage} \\
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Recargo impositivo a las aplicaciones extranjeras:} entre 51\%
+  y 56\% al pagarlas en pesos
+  (\citeproc{ref-lepiscopo2026iva}{L'Episcopo, 2026}).
+\end{itemize}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{itemize}
+\tightlist
 \item
   \textbf{Dependencia de plataformas de terceros:} cambios en las
   políticas o precios de WhatsApp Business o de los proveedores de IA.
+\end{itemize}
+\end{minipage} \\
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Finanzas abiertas:} la futura implementación del sistema
+  permitiría importar movimientos automáticamente.
+\end{itemize}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{itemize}
+\tightlist
 \item
   \textbf{Cambios regulatorios} en materia de datos personales e
   inteligencia artificial.
@@ -22166,60 +22229,6 @@ Las capturas de este punto y de las fichas de casos de uso corresponden
 a la versión posterior a la revisión, que ya incorpora las dos primeras
 decisiones.
 
-\subsubsection*{10.5.5 Revisión de requerimientos (hito
-RRR)}\label{revisiuxf3n-de-requerimientos-hito-rrr}
-\addcontentsline{toc}{subsubsection}{10.5.5 Revisión de requerimientos
-(hito RRR)}
-
-La revisión de requerimientos se hizo a principios de diciembre de 2026,
-en la misma sesión guiada en la que se revisó el prototipo (ver 10.5.4).
-Participaron tres testers de la etapa Alpha, María (23 años), Matías y
-Dolores (22 años), los tres estudiantes, que representan al segmento
-principal del producto (ver 4.2), y el autor.
-
-{\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0999}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1658}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1658}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2827}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2827}}@{}}
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Fecha
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Participantes
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Artefactos revisados
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Observaciones
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Decisiones
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-Principios de diciembre de 2026 & María, Matías y Dolores (testers de la
-Alpha) y el autor & Prototipo, versión 0.0.4, en una sesión guiada & En
-el celular, las tablas obligan a desplazarse horizontalmente & Listados
-como tarjetas en el celular; se mantiene como criterio de RNF-11
-(CA-RNF-11.1) \\
-& & & Las cuentas no están organizadas por categoría & El listado de
-cuentas se agrupa por categoría: se agregó al escenario principal de
-CU-001-001 y como criterio CA-01.5 de RF-01 \\
-& & & El saldo debería estar en la pantalla principal & Mejora para una
-versión posterior; no se agrega a los requerimientos de esta versión \\
-\end{longtable}
-}
-
-Las observaciones no cambiaron el alcance (ver 10.4.5) ni el modelo de
-dominio (ver 10.5.3): se refieren a cómo se presentan los datos, no a
-qué datos maneja el sistema. Las dos primeras se incorporaron a los
-requerimientos y al prototipo, cuyas capturas ya reflejan los cambios;
-la tercera queda registrada para después. Con esto, los casos de uso, el
-modelo de dominio y el prototipo capturan los requerimientos revisados.
-
 \subcapitulo{10.6 Diseño preliminar (hito PDR)}
 
 \subsubsection*{10.6.1 Diagramas de
@@ -24148,6 +24157,893 @@ archivo y después falla la transacción de los metadatos, puede quedar un
 archivo huérfano.
 
 \FloatBarrier
+
+\subcapitulo{10.8 Verificación y validación}
+
+\subsubsection*{10.8.1 Especificación de casos de prueba y testing
+estructural}\label{especificaciuxf3n-de-casos-de-prueba-y-testing-estructural}
+\addcontentsline{toc}{subsubsection}{10.8.1 Especificación de casos de
+prueba y testing estructural}
+
+La verificación combina las pruebas automatizadas de la aplicación con
+un estudio estructural de tres unidades del núcleo: la validación de
+movimientos, el calendario de gastos recurrentes y la comparación de
+movimientos con un resumen. Las pruebas unitarias comprueban reglas de
+negocio sin iniciar la interfaz ni llamar a proveedores de IA. Por
+tanto, sus resultados verifican esas reglas y no equivalen a una
+aprobación de todos los requisitos del producto.
+
+\subparagraph*{Ejecución y evidencia}\label{testing-ejecucion}
+
+La ejecución registrada corresponde al 15 de diciembre de 2026, sobre el
+backend \path{release/0.0.6}, commit \path{ee8478f}, con los cambios
+locales de instrumentación JaCoCo y \path{JournalEntryValidatorTest}. Se
+utilizó Gradle 8.14.5, OpenJDK 21.0.13 y Linux 7.3.7 amd64; las pruebas
+de integración requieren Docker para Testcontainers. El comando de
+ejecución completa fue «./gradlew test --continue».
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1420}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1420}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2850}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2140}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2140}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Módulo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Pruebas
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Resultado registrado
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Líneas cubiertas
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ramas cubiertas
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+expense & 721 & Sin fallas & 4220/4703 (89,7 \%) & 1772/2284 (77,6
+\%) \\
+web & 343 & Una falla & 4981/6316 (78,9 \%) & 1383/2267 (61,0 \%) \\
+\end{longtable}
+}
+
+La falla de \path{web} corresponde a \path{NotificationRendererTest}: el
+título esperado del recordatorio de conciliación difiere del texto de
+traducción. Se conserva como resultado fallido de esa ejecución. Las
+tres suites seleccionadas para el análisis estructural terminaron sin
+errores: 10 pruebas de \path{JournalEntryValidatorTest}, 27 de
+\path{RecurrenceScheduleTest} y 23 de \path{StatementMatcherTest}.
+
+Se adjuntan en \path{documentacion/evidencia/testing/} los XML de
+resultados de las tres suites y un extracto de los contadores JaCoCo de
+las clases estudiadas (\path{cobertura-seleccion.xml}). Los XML
+conservan los nombres de los casos, su fecha y su resultado; el extracto
+permite comprobar las fracciones de cobertura de las tablas. El archivo
+\path{README.md} de esa carpeta registra el origen y las instrucciones
+de reproducción. Esta evidencia pertenece a la ejecución indicada, no a
+una nueva ejecución realizada al redactar el documento.
+
+\subparagraph*{Criterio de selección y
+cobertura}\label{testing-criterio}
+
+Se adopta la cobertura de ramas como criterio de observación del flujo:
+se mide cuántas salidas de decisiones instrumentadas fueron ejecutadas.
+También se informa la cobertura de líneas. La cobertura de líneas indica
+ejecución de instrucciones fuente, pero no demuestra que se hayan
+recorrido todas las decisiones; la de ramas tampoco equivale a cobertura
+independiente de cada condición ni a recorrer todas las combinaciones de
+caminos y ciclos.
+
+Los grafos son representaciones simplificadas de las decisiones del
+código: agrupan los recorridos de colecciones y remiten a las
+actividades auxiliares para mantener la legibilidad. Sus rótulos
+identifican los caminos de las tablas; los contadores JaCoCo incluyen
+las decisiones instrumentadas y las funciones auxiliares, por lo que no
+se obtienen contando únicamente las flechas dibujadas. Se informa el
+valor medido, sin exigir cobertura total ni ampliar las pruebas para
+esta entrega.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3290}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1170}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1170}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4350}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Unidad medida
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Líneas
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ramas
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Alcance del contador
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+JournalEntryValidator & 27/27 & 35/37 & Clase completa; \path{verify}:
+22/22 ramas; \path{verifyPostings}: 13/15 \\
+RecurrenceSchedule & 34/35 & 37/40 & Clase completa; \path{occurrences}:
+11/12 ramas, sin sumar sus lambdas \\
+StatementMatcher.Matching & 149/149 & 126/153 & Clase interna completa;
+\path{matchedItem}: 10/10 ramas; \path{adjustedPostings}: 12/14 \\
+\end{longtable}
+}
+
+\subparagraph*{Validación de movimientos}\label{testing-journal}
+
+\textbf{Especificación.} \path{JournalEntryValidator.verify} recibe un
+movimiento ya construido y consulta las cuentas de sus líneas. Rechaza
+cuentas repetidas, inexistentes o pertenecientes a otro espacio;
+movimientos en varias monedas con más de dos líneas; desequilibrios en
+una misma moneda; débitos a cuentas de ingreso y créditos a cuentas de
+gasto. Si las reglas se cumplen, finaliza sin excepción. La construcción
+de las entidades y sus validaciones propias no forman parte de esta
+unidad.
+
+\textbf{Dominio de entrada y preparación.} El movimiento contiene fecha,
+descripción, espacio y líneas con cuenta, monto decimal positivo y
+sentido débito/crédito. El repositorio de cuentas se sustituye por un
+doble de prueba. Se usan cuentas de activo, ingreso, gasto y pasivo en
+ARS; un activo en USD; una cuenta de otro espacio y un identificador
+inexistente. Los identificadores se generan en la preparación de la
+suite. En la tabla, D significa débito y C, crédito.
+
+\textbf{Procedimiento común.} Preparar las cuentas y respuestas del
+repositorio, construir el movimiento con los datos indicados, invocar
+\path{verify} y comparar la excepción o la finalización con lo esperado.
+Los ID CP-JV-01 a CP-JV-10 corresponden respectivamente a CP-01 a CP-10
+de \path{JournalEntryValidatorTest}. En todos los casos el resultado
+obtenido coincidió con el esperado en el XML adjunto.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Validación de movimientos: cuentas y espacios}]{testing-journal.pdf}}
+\caption{Validación de movimientos: cuentas y espacios}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Validación de movimientos: importes y líneas}]{testing-journal-importes.pdf}}
+\caption{Validación de movimientos: importes y líneas}
+\end{figure}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0840}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3470}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2100}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3570}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Caso
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Entrada concreta
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Camino del grafo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Resultado esperado y obtenido
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+CP-JV-01 & Banco D 10 y Banco C 10 & J1: cuenta repetida &
+\path{DuplicateAccountException} \\
+CP-JV-02 & Banco D 10 y cuenta inexistente C 10 & J1 → J2: inexistente &
+\path{AccountNotFoundException} \\
+CP-JV-03 & Banco D 10 y cuenta de otro espacio C 10 & J1 → J2 → J3:
+ajena & \path{UnauthorizedOperationException} \\
+CP-JV-04 & USD D 10; Banco ARS C 6000; Tarjeta ARS C 6000 & J4: varias
+monedas y más de dos líneas & DomainException: más de dos líneas \\
+CP-JV-05 & Gasto D 100 y Banco C 90, en ARS & J4 → J5: desequilibrio &
+DomainException: no suma cero \\
+CP-JV-06 & Ingreso D 100 y Banco C 100, en ARS & J5 → J6: ingreso
+debitado & DomainException: débito a ingreso \\
+CP-JV-07 & Banco D 100 y Gasto C 100, en ARS & J5 → J6: gasto acreditado
+& DomainException: crédito a gasto \\
+CP-JV-08 & Banco D 100 e Ingreso C 100, en ARS & J1 a J6 → aceptación &
+Finaliza sin excepción \\
+CP-JV-09 & Gasto D 60; Banco C 40; Tarjeta C 20, en ARS & J1 a J6 →
+aceptación & Finaliza sin excepción \\
+CP-JV-10 & USD D 10 y Banco ARS C 14500 & J4: dos monedas; J5 no exige
+suma nominal cero & Finaliza sin excepción \\
+\end{longtable}
+}
+
+Estas pruebas sustentan la regla de partida doble de RNF-18 y parte de
+la validación de RF-03 y RF-04. La comprobación del espacio de cada
+cuenta aporta evidencia a RNF-01, limitada a este validador; no
+reemplaza las pruebas de aislamiento de la API o de la base.
+
+\subparagraph*{Calendario de gastos
+recurrentes}\label{testing-recurrencia}
+
+\textbf{Especificación.} «RecurrenceSchedule.occurrences(from, to)»
+devuelve fechas ordenadas dentro de un intervalo inclusivo, respetando
+la fecha de inicio, la frecuencia y la finalización. La recurrencia
+puede ser por días, semanas, meses o años; puede terminar en una fecha,
+después de una cantidad o no tener fin. Los días que exceden el mes se
+ajustan a su último día sin desplazar el anclaje de las siguientes
+ocurrencias.
+
+\textbf{Dominio de entrada y procedimiento.} Se construye un calendario
+válido con una regla, una fecha de inicio y una finalización; se llama a
+\path{occurrences} con dos fechas y se compara la lista completa con la
+esperada. No hay persistencia ni reloj del sistema. La tabla selecciona
+casos normales y límites de \path{RecurrenceScheduleTest}; los 27 casos
+de la suite constan en el XML adjunto. Los resultados de la selección
+coincidieron con las listas esperadas.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Flujo del cálculo de ocurrencias}]{testing-recurrencia.pdf}}
+\caption{Flujo del cálculo de ocurrencias}
+\end{figure}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0771}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4074}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2032}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3103}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Caso
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Calendario y consulta
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Camino
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Lista esperada y obtenida
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+CP-RC-01 & Diario desde 30/01/2025; consulta 01/01 a 02/02/2025 & R1
+válido → R4 sin límite de cantidad → R5 & 30/01, 31/01, 01/02 y 02/02 \\
+CP-RC-02 & Cada 2 semanas desde 06/01/2025; consulta hasta 28/02/2025 &
+R5: frecuencia semanal & 06/01, 20/01, 03/02 y 17/02 \\
+CP-RC-03 & Mensual, día 31, desde 31/01/2025; consulta todo 2025 & R5:
+ajuste al último día y anclaje mensual & 31/01, 28/02, 31/03, 30/04,
+31/05, 30/06, 31/07, 31/08, 30/09, 31/10, 30/11 y 31/12 \\
+CP-RC-04 & Mensual, días 30 y 31; inicio 01/02/2025; consulta febrero &
+R5: ajuste y eliminación de duplicados & Solo 28/02/2025 \\
+CP-RC-05 & Diario desde 01/01/2025 hasta 03/01/2025; consulta todo el
+año & R2 limita la fecha superior → R5 & 01/01, 02/01 y 03/01 \\
+CP-RC-06 & Diario desde 01/01/2025, máximo 5 ocurrencias; consulta 04/01
+a 31/01 & R4: enumerar desde inicio y consumir cantidad previa & 04/01 y
+05/01 \\
+CP-RC-07 & Diario desde 10/01/2025; consulta 20/01 a 15/01/2025 & R1:
+intervalo invertido & Lista vacía \\
+CP-RC-08 & Diario desde 01/01/2025 hasta 03/01/2025; consulta febrero &
+R2 → R3: límite anterior a la consulta & Lista vacía \\
+\end{longtable}
+}
+
+Los nombres de prueba que corresponden a CP-RC-01 a CP-RC-08, en el
+mismo orden, son: «should include the start date and every day after»,
+«should anchor on the start date weekday with intervals», «should not
+drift with day 31 across a whole year», «should not duplicate Fixed(30)
+and Fixed(31) in February», «should include the Until date», «should
+count occurrences before from even though they are not returned»,
+«should return empty when from is after to» y «should return nothing
+when Until is before the range».
+
+La selección comprueba parte del calendario de RF-13 y de CU-005-003. No
+demuestra por sí sola que la tarea programada guarde ocurrencias o
+entregue notificaciones.
+
+\subparagraph*{Comparación del resumen con
+movimientos}\label{testing-matcher}
+
+\textbf{Especificación.} Se estudian \path{matchedItem} y
+\path{adjustedPostings} a través de la entrada pública
+\path{StatementMatcher.match}. Una pareja con igual monto y fecha
+produce MATCH; con igual monto y otra fecha produce UPDATE conservando
+la hora; con monto diferente y descripción similar produce UPDATE de las
+líneas. En movimientos de dos líneas y una moneda se ajustan ambos
+importes; con dos monedas se conserva el importe de la contrapartida y
+se advierte al usuario. Si hay más de dos líneas, se conserva la
+distribución y la propuesta queda rechazada con una advertencia para
+revisión manual.
+
+\textbf{Dominio de entrada y preparación.} La suite usa una cuenta
+bancaria ARS, cuentas de gasto ARS y un activo USD, movimientos
+existentes y líneas del resumen de noviembre de 2026. El período es
+01/11 a 30/11 y la zona horaria \path{America/Argentina/Buenos_Aires};
+la hora de los movimientos es 13:30. Las cuentas y categorías son del
+espacio de prueba. Se llama al comparador con el resumen y los
+movimientos y se comprueban la acción, fecha, importes, advertencia y
+decisión de la propuesta, según cada aserción.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Decisión de la propuesta para una coincidencia}]{testing-matcher.pdf}}
+\caption{Decisión de la propuesta para una coincidencia}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Ajuste de las líneas de un movimiento}]{testing-matcher-ajuste.pdf}}
+\caption{Ajuste de las líneas de un movimiento}
+\end{figure}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0790}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3660}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2070}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3460}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Caso
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Entrada concreta
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Camino
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Resultado esperado y obtenido
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+CP-SM-01 & Movimiento Coffee por ARS 1500 del 03/11; resumen por ARS
+1500 del mismo día & S1: mismo monto y día & MATCH, aceptado, sin
+propuesta de cambio \\
+CP-SM-02 & Movimiento Coffee por ARS 1500 del 03/11; resumen por ARS
+1500 del 05/11 & S1 no → S2: mismo monto & UPDATE al 05/11 a las 13:30;
+líneas sin cambios \\
+CP-SM-03 & Café Martínez, ARS 10000 del 08/11; resumen COMPRA DEB. CAFE
+MARTINEZ 4411 por ARS 11500 del 09/11 & S2 no → S3 dos líneas → S4 misma
+moneda & UPDATE al 09/11; ambas líneas por ARS 11500, sin advertencia \\
+CP-SM-04 & Compra dolares: ARS 100000 contra USD 80 del 12/11; resumen
+por ARS 101000 del mismo día & S3 dos líneas → S4 distinta moneda &
+Banco ARS 101000, contrapartida USD 80; CROSS\_CURRENCY\_ENTRY \\
+CP-SM-05 & Supermercado Dia: Banco C 9000, Gasto D 6000 y otro Gasto D
+3000 del 14/11; resumen por ARS 9500 & S3: más de dos líneas & UPDATE
+con líneas originales, SPLIT\_ENTRY y decisión REJECTED \\
+\end{longtable}
+}
+
+Los cinco casos corresponden a las pruebas «needs nothing for a movement
+with the same amount on the same day», «moves a movement with the same
+amount to the statement's day, keeping its time», «changes the amount of
+a similar movement on both sides», «leaves the other side of a
+cross-currency movement alone» y «proposes a split movement rejected and
+unchanged, for the user to fix». Los resultados del XML adjunto fueron
+exitosos. La suite completa contiene además pruebas de propuestas de
+alta y baja, similitud e historial.
+
+Estas pruebas aportan evidencia a RF-20 y CU-009-002 sobre la
+comparación determinística y las propuestas. No prueban la extracción
+del archivo por IA ni la aplicación transaccional de la conciliación.
+
+\subparagraph*{Reproducción}\label{testing-reproduccion}
+
+Las suites se encuentran en
+\path{expense/src/test/kotlin/dev/martinl/quickexpense/expense/}, bajo
+\path{application/journal/JournalEntryValidatorTest.kt},
+\path{domain/recurrence/RecurrenceScheduleTest.kt} y
+\path{application/reconciliation/StatementMatcherTest.kt}. Desde la raíz
+del backend se pueden ejecutar con:
+
+\begin{verbatim}
+./gradlew :expense:test \
+  --tests '*JournalEntryValidatorTest' \
+  --tests '*RecurrenceScheduleTest' \
+  --tests '*StatementMatcherTest' \
+  :expense:jacocoTestReport
+\end{verbatim}
+
+Una ejecución selectiva mide únicamente lo ejecutado por esas suites;
+para reproducir los contadores del módulo completo se necesita la misma
+revisión con sus cambios locales y la ejecución completa indicada al
+comienzo. Cada suite prepara sus datos en memoria y verifica los
+resultados mediante aserciones de Kotest; no depende de datos de
+producción.
+
+\subsubsection*{10.8.2 Matriz de
+trazabilidad}\label{matriz-de-trazabilidad}
+\addcontentsline{toc}{subsubsection}{10.8.2 Matriz de trazabilidad}
+
+La matriz vincula los 21 requerimientos funcionales y los 18 no
+funcionales con los casos de uso, las interfaces, el diseño y las
+pruebas existentes. Se divide en tablas relacionadas por el
+identificador del requisito para conservar la legibilidad. La existencia
+de una prueba relacionada demuestra el comportamiento que esa prueba
+verifica; no implica que estén comprobados todos los criterios de
+aceptación del requisito.
+
+Las referencias a casos de uso corresponden a las fichas de 10.5.2; las
+interfaces, a 10.5.4. En las columnas ROB y SEC se indica el
+identificador del caso cuyo diagrama aparece en 10.6.1 y 10.7.1,
+respectivamente. Se omite el prefijo CU en esas dos columnas. La
+robustez se limita a los nueve casos core; las secuencias incluyen esos
+casos y el registro web como soporte.
+
+\subparagraph*{Requerimientos funcionales: casos e
+interfaces}\label{traza-rf-comportamiento}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1528}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4028}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4306}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+REQ
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+CU
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+UI
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+RF-01 & CU-001-001 & Cuentas \\
+RF-02 & CU-001-002/003 & Categorías de cuentas y movimientos \\
+RF-03 & CU-002-001/002 & Movimiento; carga rápida \\
+RF-04 & CU-002-003/004/005 & Libro diario; movimiento; búsqueda \\
+RF-05 & CU-003-001 & Conversación de Telegram \\
+RF-06 & CU-003-002 & Conversación de Telegram \\
+RF-07 & CU-003-003 & Configuración del usuario; Telegram \\
+RF-08 & CU-004-001 & Inicio de sesión; Keycloak \\
+RF-09 & CU-004-002/003 & Selector y configuración del espacio \\
+RF-10 & CU-004-004/005/006 & Gestión de miembros; invitación \\
+RF-11 & CU-004-007 & Configuración del usuario \\
+RF-12 & CU-004-008 & Registro de auditoría \\
+RF-13 & CU-005-001/002/003 & Gastos recurrentes; notificaciones \\
+RF-14 & CU-005-004 & Movimiento; carga rápida; ocurrencias \\
+RF-15 & CU-006-001 & Inflación; tipo de cambio \\
+RF-16 & CU-007-001 & Saldos \\
+RF-17 & CU-007-002 & Informes; descarga PDF \\
+RF-18 & CU-007-003 & Configuración del espacio; notificaciones;
+correo \\
+RF-19 & CU-008-001/002 & Bandeja y campana; preferencias \\
+RF-20 & CU-009-001/002 & Conciliaciones; conversación de Telegram \\
+RF-21 & CU-009-003 & Configuración de la cuenta; notificaciones \\
+\end{longtable}
+}
+
+\subparagraph*{Casos core: robustez, secuencias y
+clases}\label{traza-core-diseno}
+
+Las figuras se localizan por el identificador del caso en 10.6.1 (ROB) y
+10.7.1 (SEC). CLA indica la vista de 10.7.2 que reúne sus colaboradores.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2055}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1781}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1918}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3973}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+CU
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ROB
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+SEC
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+CLA
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+CU-003-001 & 003-001 & 003-001 y sus fragmentos & Chat, asistente,
+herramientas y aplicación contable \\
+CU-005-001 & 005-001 & 005-001 y sus fragmentos & Recurrentes,
+recurrencia y aplicación \\
+CU-005-002 & 005-002 & 005-002 y sus fragmentos & Recurrentes y
+aplicación \\
+CU-005-003 & 005-003 & 005-003 y sus fragmentos & Materialización de
+recurrentes \\
+CU-005-004 & 005-004 & 005-004 y candidatos & Reconocimiento de pagos \\
+CU-007-002 & 007-002 & 007-002, generación y PDF & Reportes \\
+CU-007-003 & 007-003 & 007-003, envío e inflación & Reportes y envío
+mensual \\
+CU-009-001 & 009-001 & 009-001 y sus fragmentos & Conciliación \\
+CU-009-002 & 009-002 & 009-002, extracción y comparación & Conciliación
+y documentos \\
+\end{longtable}
+}
+
+El registro web CU-002-001 tiene secuencias propias de solicitud y
+validación, utilizadas como soporte. Los demás casos auxiliares no
+tienen diagramas ROB/SEC propios en este conjunto.
+
+\subparagraph*{Requerimientos funcionales: clases y
+pruebas}\label{traza-rf-verificacion}
+
+CLA remite a las vistas de 10.7.2. Cuando una función auxiliar no cuenta
+con una clase detallada en esas vistas, se identifica su soporte
+compartido, sin atribuir al diagrama un inventario completo de la
+función. Los nombres de pruebas son localizadores en el código del
+backend: los archivos \path{.feature} están en
+\path{web/src/test/resources/features}; las clases terminadas en
+\path{Test} están en \path{expense/src/test/kotlin} o
+\path{web/src/test/kotlin}.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.7222}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1250}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+REQ
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+CLA: vista o colaboradores
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+TEST
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+RF-01 & Contabilidad: \path{Account}; aplicación contable y repositorios
+& T-01 \\
+RF-02 & Contabilidad: categorías y sus asociaciones & T-02 \\
+RF-03 & Aplicación contable: \path{CreateJournalEntryHandler},
+\path{JournalEntryValidator} & T-03 \\
+RF-04 & Contabilidad y despacho compartido; no se detalla cada consulta
+& T-04 \\
+RF-05 & Chat; asistente; herramientas; aplicación contable & T-05 \\
+RF-06 & Asistente: \path{ReadAiToolAdapter}, \path{QueryBus} & T-06 \\
+RF-07 & Adaptador Telegram; \path{UserSettings} & T-07 \\
+RF-08 & Identidad y autorización compartida & T-08 \\
+RF-09 & Contabilidad y contexto: \path{Workspace}; seguridad compartida
+& T-09 \\
+RF-10 & \path{Workspace}, membresías; autorización compartida & T-10 \\
+RF-11 & Contexto de usuario: \path{UserSettings} & T-11 \\
+RF-12 & Despacho: \path{AuditMiddleware}; seguridad compartida & T-12 \\
+RF-13 & Recurrencia; recurrentes y aplicación:
+\path{RecurringExpenseMaterializer} & T-13 \\
+RF-14 & Reconocimiento: \path{MatchRecurringExpenseHandler}, suscriptor
+de movimientos & T-14 \\
+RF-15 & Puerto \path{InflationDataProvider} en reportes; adaptación en
+arquitectura (10.6.2.1) & T-15 \\
+RF-16 & Aplicación contable; consultas de saldos como soporte & T-16 \\
+RF-17 & Reportes: \path{ExpenseReportGenerator},
+\path{GenerateExpenseReportHandler} & T-17 \\
+RF-18 & Envío de reportes: \path{MonthlyReportSender},
+\path{MonthlyReportPdfs} & T-18 \\
+RF-19 & Eventos y puertos de notificación; arquitectura (10.6.2.1) &
+T-19 \\
+RF-20 & Conciliación: \path{StatementMatcher}, \path{Reconciliation},
+\path{ReconciliationService} & T-20 \\
+RF-21 & Recordatorios en la colaboración de conciliación & T-21 \\
+\end{longtable}
+}
+
+\textbf{Catálogo de pruebas funcionales relacionadas}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.0972}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.8889}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+TEST
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fuentes de prueba
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+T-01 & \path{AccountHandlersTest}; \path{accounts.feature} \\
+T-02 & \path{JournalCategoryHandlersTest};
+\path{account-categories.feature} \\
+T-03 & CP-JV (10.8.1); \path{CreateJournalEntryHandlerTest};
+\path{journal-entries.feature} \\
+T-04 & \path{JournalEntryQueryHandlersTest};
+\path{UpdateJournalEntryHandlerTest};
+\path{DeleteJournalEntryHandlerTest}; \path{search.feature} \\
+T-05 & CP-JV para la validación contable;
+\path{ChatTurnIntegrationTest}; \path{AssistantRunIntegrationTest} \\
+T-06 & \path{JournalAiToolCallbackTest};
+\path{NewAiToolCallbacksTest} \\
+T-07 & \path{TelegramLinkHandlersTest};
+\path{TelegramLinkIntegrationTest} \\
+T-08 & \path{AuthenticationServiceTest};
+\path{AuthenticatedUserSyncFilterTest} \\
+T-09 & \path{WorkspaceHandlersTest};
+\path{WorkspaceAuthenticationFilterTest}; \path{workspaces.feature} \\
+T-10 & \path{MemberHandlersTest}; \path{InvitationHandlersTest};
+\path{invitations.feature}; \path{members.feature} \\
+T-11 & \path{SaveUserSettingsHandlerTest};
+\path{user-settings.feature} \\
+T-12 & \path{GetAuditLogHandlerTest}; \path{AuditMiddlewareTest};
+\path{audit-log.feature} \\
+T-13 & CP-RC (10.8.1); \path{RecurringExpenseHandlersTest};
+\path{RecurringExpenseInstanceHandlersTest};
+\path{RecurringExpenseMaterializerTest};
+\path{recurring-expenses.feature} \\
+T-14 & \path{MatchRecurringExpenseTest}; escenario de reconocimiento en
+\path{recurring-expenses.feature} \\
+T-15 & \path{CalculateInflationHandlerTest};
+\path{GetArsUsdExchangeRateHandlerTest};
+\path{CurrencyApiInflationDataProviderTest};
+\path{CurrencyApiExchangeRateProviderTest} \\
+T-16 & \path{BalanceHandlersTest}; \path{TotalBalanceReportTest} \\
+T-17 & \path{GenerateExpenseReportHandlerTest};
+\path{ExpenseReportPdfRendererTest}; \path{reports.feature} \\
+T-18 & \path{MonthlyReportsTest}; \path{MonthlyReportIntegrationTest} \\
+T-19 & \path{NotificationPreferencesTest};
+\path{NotificationIntegrationTest}; \path{notifications.feature} \\
+T-20 & CP-SM (10.8.1); \path{ReconciliationHandlersTest};
+\path{ReconciliationServiceTest}; \path{reconciliations.feature} \\
+T-21 & \path{ReconciliationRemindersTest};
+\path{ReconciliationReminderIntegrationTest}; escenario de recordatorios
+en \path{reconciliations.feature} \\
+\end{longtable}
+}
+
+Las pruebas de herramientas del asistente comprueban el mapeo a comandos
+y consultas, y las de turnos comprueban la transacción, los reintentos y
+la respuesta con servicios sustituidos. No prueban por sí solas la
+comprensión del lenguaje natural, la calidad de la categorización ni
+todos los límites comerciales del plan gratuito. Tampoco las pruebas de
+API verifican la disposición visual de las pantallas. Esos alcances no
+se deducen de la relación entre requisito y prueba.
+
+\subparagraph*{Requerimientos no funcionales:
+realización}\label{traza-rnf-realizacion}
+
+«Todos» significa los 32 casos de uso de 10.5.2 y las interfaces
+correspondientes de 10.5.4. En un requisito transversal, las robusteces
+y secuencias core muestran ejemplos de aplicación; no constituyen una
+verificación exhaustiva del atributo de calidad.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1084}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2651}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2530}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3494}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+REQ
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+CU / UI
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ROB / SEC
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+CLA y arquitectura
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+RNF-01 & Todos; interfaces del espacio activo & Core: autorización en
+chat, movimientos y conciliación & Seguridad; \path{Workspace}; RLS en
+vista de datos (10.6.2) \\
+RNF-02 & Todos; acciones según rol & Core: autorización de operaciones &
+\path{AuthorizationMiddleware}; \path{AssistantAccessResolver};
+seguridad \\
+RNF-03 & Todos; inicio de sesión y Telegram vinculado & Chat y registro
+web & Seguridad; \path{UserSettings}; Keycloak (10.6.2.2) \\
+RNF-04 & Todos; web y mensajería & Interfaces externas de los core &
+Despliegue: HTTPS y proxy (10.6.2.2) \\
+RNF-05 & Todos; registro de auditoría & Operaciones de escritura core &
+\path{AuditMiddleware}; herramientas; seguridad \\
+RNF-06 & CU-003-001/002 y CU-009-001/002; términos & Colaboraciones
+externas del chat y resumen & Asistente y documentos; proveedores
+externos (10.6.2.1) \\
+RNF-07 & Todos; solicitudes de la aplicación & Core interactivos &
+Arquitectura y monitoreo (10.6.2.2/3) \\
+RNF-08 & CU-003-001/002; Telegram & 003-001: recepción a respuesta &
+Cola, procesamiento y asistente; monitoreo \\
+RNF-09 & CU-003-001/002 y CU-009-001/002; chat y resumen & Chat y
+extracción del resumen & Asistente y documentos; decisión AD-05
+(10.6.2.3) \\
+RNF-10 & Todos; interfaz según idioma & Mensajes y resultados core &
+Preferencias; adaptación de interfaces y notificaciones \\
+RNF-11 & Todos los interactivos; web móvil & Fronteras de los core &
+Frontend en componentes (10.6.2.1); prototipo (10.5.4) \\
+RNF-12 & Todos los interactivos; Chrome escritorio y Android & Fronteras
+web & Frontend y despliegue (10.6.2.1/2) \\
+RNF-13 & CU-003-001/002/003; mensajería & 003-001: interfaz de Telegram
+& Adaptador Telegram; contratos de mensajes \\
+RNF-14 & Todos; acceso al servicio & Sin diagrama propio de
+disponibilidad & Despliegue y monitoreo (10.6.2.2) \\
+RNF-15 & CU-003-001/002; Telegram & 003-001: cola, turno y reintentos &
+\path{InboundMessageInbox}, dispatcher y processor \\
+RNF-16 & CU-005-003, CU-007-003, CU-009-003; resultados programados &
+005-003 y 007-003 & Materializador; envío mensual; bloqueo programado
+(AD-10) \\
+RNF-17 & Todos; recuperación del servicio & Sin diagrama propio de
+restauración & Despliegue: copias externas (10.6.2.2) \\
+RNF-18 & Todos los que usan montos; movimientos y reportes & Registro,
+recurrentes, reportes y conciliación & \path{JournalEntryValidator},
+\path{Posting}; recurrencia y conciliación \\
+\end{longtable}
+}
+
+\subparagraph*{Requerimientos no funcionales: evidencia y
+alcance}\label{traza-rnf-verificacion}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.0909}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5556}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3434}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+REQ
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+TEST o evidencia relacionada
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Alcance comprobable de la relación
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+RNF-01 & \path{RlsContextIntegrationTest};
+\path{workspace-roles.feature}; \path{WorkspaceAuthenticationFilterTest}
+& Aislamiento y rechazo de acceso ajeno en los escenarios definidos; no
+se extrapola a todas las conversaciones posibles \\
+RNF-02 & \path{AuthorizationMiddlewareTest};
+\path{WorkspacePermissionsTest}; \path{AssistantAccessResolverTest};
+\path{workspace-roles.feature} & Reglas de permisos, acceso del
+asistente y solicitudes por rol \\
+RNF-03 & \path{AuthenticationServiceTest};
+\path{AuthenticatedUserSyncFilterTest};
+\path{TelegramLinkIntegrationTest} & Identificación y vínculo; no
+acredita el vencimiento de 30 minutos en el proveedor de identidad \\
+RNF-04 & Vista de despliegue & Describe el cifrado previsto; no se
+adjunta un ensayo de certificados o redirección HTTP \\
+RNF-05 & \path{AuditMiddlewareTest};
+\path{AuditEntriesRlsIntegrationTest};
+\path{AssistantRunIntegrationTest}; \path{audit-log.feature} & Registro,
+aislamiento y atribución del cambio en los escenarios ensayados \\
+RNF-06 & Sin prueba adjunta & La revisión de términos queda fuera de
+esta entrega; no se declara verificado CA-RNF-06.1 \\
+RNF-07 & Métrica \path{http.server.requests} (10.4.3) & Instrumento para
+medir; no se adjunta una medición del percentil 95 que compruebe el
+umbral \\
+RNF-08 & Métrica \path{quickexpense.chat.messages.latency} (10.4.3) &
+Instrumento para medir; no se adjunta una medición del percentil 95 que
+compruebe el umbral \\
+RNF-09 & \path{AiMetricsTest} & Conteo de tokens de las rondas de una
+ejecución; no acredita el costo mensual por usuario \\
+RNF-10 & \path{LanguageCodeTest}; \path{NotificationRendererTest} &
+Idiomas y renderizado de notificaciones; hay una falla registrada de
+traducción/título (10.8.1); no verifica toda la interfaz bilingüe \\
+RNF-11 & Capturas móviles y observaciones de 10.5.4 & Evidencia visual
+de las pantallas representadas, sin una prueba automática exhaustiva \\
+RNF-12 & Entorno y capturas de 10.5.4 & No se adjunta una matriz de
+ejecución por navegador y dispositivo \\
+RNF-13 & \path{InboundTelegramChatMessageTest}; contratos de integración
+(10.7.2) & Adaptador actual y separación de contratos; no prueba otro
+canal de mensajería \\
+RNF-14 & Sondeo de Prometheus (10.6.2.2) & Mecanismo de monitoreo; no se
+adjunta el cálculo mensual del 95 \% \\
+RNF-15 & \path{ChatTurnIntegrationTest};
+\path{InboundMessageDispatcherIntegrationTest};
+\path{InboundMessageInboxSQLRepositoryIntegrationTest} & Persistencia,
+deduplicación, exclusión de trabajadores, orden y reintentos en sus
+escenarios \\
+RNF-16 & \path{RecurringExpenseMaterializationJobIntegrationTest};
+\path{MonthlyReportIntegrationTest};
+\path{ReconciliationReminderIntegrationTest} & Generación y entregas
+programadas en los escenarios ensayados; no prueba todas las
+combinaciones de interrupción \\
+RNF-17 & Restauración confirmada por el autor en 10.4.3 & No se adjunta
+un registro de restauración con tiempos o un ensayo automático \\
+RNF-18 & CP-JV; CP-SM; \path{PostingTest}; \path{BalanceHandlersTest} &
+Validaciones y cálculos concretos con decimales; no equivale a probar
+toda operación monetaria \\
+\end{longtable}
+}
+
+\subparagraph*{Registro de las pruebas
+referenciadas}\label{traza-registro-pruebas}
+
+La consulta de las fuentes y de los XML de resultados del backend se
+realizó para esta entrega. Los resultados disponibles corresponden a la
+ejecución del 15/12/2026 registrada en 10.8.1, sobre
+\path{release/0.0.6}, commit \path{ee8478f} con cambios locales. No se
+presenta esta consulta como una nueva ejecución ni como una aprobación
+de hitos.
+
+Los resultados XML están en \path{expense/build/test-results/test} y
+\path{web/build/test-results/test}. Los escenarios \path{.feature} se
+ejecutan mediante \path{KarateIntegrationTest}: su XML registra 52
+pruebas, sin fallas ni errores. Para la cadena del chatbot se
+localizaron también estos resultados:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Clase & Pruebas & Fallas / errores \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\path{ChatTurnIntegrationTest} & 7 & 0 / 0 \\
+\path{AssistantRunIntegrationTest} & 3 & 0 / 0 \\
+\path{JournalAiToolCallbackTest} & 10 & 0 / 0 \\
+\end{longtable}
+}
+
+Los casos estructurales CP-JV-01 a CP-JV-10, CP-RC-01 a CP-RC-08 y
+CP-SM-01 a CP-SM-05 se especifican con sus datos y resultados en 10.8.1.
+Sus resultados depurados y los contadores de cobertura se conservan en
+\path{documentacion/evidencia/testing/}. La matriz identifica además
+suites existentes para facilitar el seguimiento del requisito al código
+de prueba. No convierte la ejecución exitosa de una suite en una
+certificación de todos los criterios de aceptación.
+
+\subparagraph*{Recorrido de un caso central: registrar mediante el
+chatbot}\label{traza-cadena-chatbot}
+
+Se sigue la historia de un usuario autorizado que pide registrar un
+gasto por Telegram. La cadena permite localizar cada representación de
+la misma operación:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.1528}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.8333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Eslabón
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Artefacto y responsabilidad
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+REQ & RF-05: gestionar datos financieros conversando con el asistente.
+La operación de registrar reutiliza las reglas de RF-03 y los montos
+exactos de RNF-18 \\
+CU & CU-003-001: recepción del pedido, obtención de los datos
+necesarios, autorización, operación y respuesta; el registro contable se
+detalla en CU-002-001 \\
+UI & Conversación de Telegram de CU-003-001, incluida en 10.5.4 y en la
+ficha del caso \\
+ROB & Robustez de CU-003-001: conversación, interpretación y ejecución
+con entidades del dominio; el modelo no elude las validaciones \\
+SEC & Secuencias de CU-003-001: recepción persistente, turno y
+herramientas; secuencia de validación de CU-002-001 como colaboración
+contable \\
+CLA & \path{ChatService}, \path{AssistantService},
+\path{WriteAiToolAdapter}, \path{CommandBus},
+\path{CreateJournalEntryHandler}, \path{JournalEntryValidator} y
+\path{JournalEntryRepository}; vistas de chat, herramientas y aplicación
+contable \\
+TEST & CP-JV verifica los caminos de la validación del movimiento;
+\path{AssistantRunIntegrationTest} verifica los cambios y su atribución;
+\path{ChatTurnIntegrationTest} verifica confirmación transaccional,
+respuesta y reintentos \\
+\end{longtable}
+}
+
+La verificación de esta cadena está compuesta por pruebas de
+responsabilidades. CP-JV comprueba las reglas contables con entradas
+concretas. La prueba del turno sustituye \path{AssistantService} y el
+cliente de Telegram: verifica que el cambio se confirma antes de
+responder y que un turno fallido se revierte y se reintenta, pero no
+interpreta un mensaje con un modelo real. Por eso la cadena es trazable
+de extremo a extremo en los artefactos, mientras la evidencia
+automatizada se limita a las colaboraciones y reglas ensayadas. No se
+afirma una prueba única que recorra Telegram y el proveedor de IA reales
+hasta el movimiento persistido.
 
 \capitulo{11 Anexos}
 

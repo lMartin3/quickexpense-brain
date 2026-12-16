@@ -1,0 +1,25 @@
+@startuml
+!include _estilo.iuml
+skinparam defaultFontSize 11
+start
+:Recibir pareja elegida por match;
+if (S1. ¿Mismo monto Y mismo día?) then (sí)
+  :MATCH, sin propuesta;
+  stop
+endif
+:Conservar la hora; ajustar día si cambió;
+if (S2. ¿Mismo monto?) then (sí)
+  :UPDATE por fecha, líneas originales;
+  stop
+endif
+:adjustedPostings: obtener líneas y advertencia
+(ver grafo de ajuste);
+:UPDATE por descripción similar;
+if (¿Advertencia SPLIT_ENTRY?) then (sí)
+  :Decisión REJECTED;
+else (no)
+  :Decisión ACCEPTED;
+endif
+:Devolver propuesta;
+stop
+@enduml

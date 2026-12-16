@@ -1,0 +1,31 @@
+@startuml
+!include _estilo.iuml
+skinparam defaultFontSize 11
+start
+if (R1. ¿from > to O to < inicio?) then (sí)
+  :Devolver lista vacía;
+  stop
+endif
+:R2. upper = to; si termina en una fecha\nanterior a to, usar esa fecha;
+if (R3. ¿upper < from?) then (sí)
+  :Devolver lista vacía;
+  stop
+endif
+if (R4. ¿Finaliza por cantidad?) then (sí)
+  :Enumerar desde el inicio (R5);\ntomar como máximo count fechas;
+  :Tomar hasta upper;\nconservar fechas >= from;
+else (no)
+  :lowerBound = max(from, inicio);\ncalcular índice inicial cercano;
+  :Enumerar desde ese índice (R5);\ndescartar fechas < lowerBound;\ntomar hasta upper;
+endif
+:Devolver lista ordenada;
+note right
+R5. Auxiliar ejecutado durante ambas enumeraciones:
+calcular fechas por días, semanas, meses o años,
+ajustar días al mes, quitar duplicados y conservar
+fechas desde el inicio. La secuencia termina
+al superar el límite admitido de fechas.
+end note
+
+stop
+@enduml

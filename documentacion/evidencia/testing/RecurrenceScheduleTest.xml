@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="dev.martinl.quickexpense.expense.domain.recurrence.RecurrenceScheduleTest" tests="27" skipped="0" failures="0" errors="0" timestamp="2026-12-15T18:32:19.423Z" time="0.084">
+  <testcase name="should include the start date and every day after" classname="dev.martinl.quickexpense.expense.domain.recurrence.RecurrenceScheduleTest" time="0.001" />
+  <testcase name="should respect intervals greater than 1 and a range starting mid-way" classname="dev.martinl.quickexpense.expense.domain.recurrence.RecurrenceScheduleTest" time="0.001" />
+  <testcase name="should anchor on the start date weekday with intervals" classname="dev.martinl.quickexpense.expense.domain.recurrence.RecurrenceScheduleTest" time="0.001" />
+  <testcase name="should handle a range starting mid-way" classname="dev.martinl.quickexpense.expense.domain.recurrence.RecurrenceScheduleTest" time="0.001" />
+  <testcase name="should produce several days per month in ascending order" classname="dev.martinl.quickexpense.expense.domain.recurrence.RecurrenceScheduleTest" time="0.002" />
+  <testcase name="should drop dates before a mid-month start date" classname="dev.martinl.quickexpense.expense.domain.recurrence.RecurrenceScheduleTest" time="0.001" />
+  <testcase name="should anchor interval 2 on the start month" classname="dev.martinl.quickexpense.expense.domain.recurrence.RecurrenceScheduleTest" time="0.001" />
+  <testcase name="should anchor interval 3 on the start month, skipping a start-month date before start" classname="dev.martinl.quickexpense.expense.domain.recurrence.RecurrenceScheduleTest" time="0.001" />
+  <testcase name="should not drift with day 31 across a whole year" classname="dev.martinl.quickexpense.expense.domain.recurrence.RecurrenceScheduleTest" time="0.001" />
+  <testcase name="should not duplicate Fixed(31) and Last in a 31-day month" classname="dev.martinl.quickexpense.expense.domain.recurrence.RecurrenceScheduleTest" time="0.001" />
+  <testcase name="should not duplicate Fixed(30) and Fixed(31) in February" classname="dev.martinl.quickexpense.expense.domain.recurrence.RecurrenceScheduleTest" time="0.001" />
+  <testcase name="should resolve Last in leap and non-leap February" classname="dev.martinl.quickexpense.expense.domain.recurrence.RecurrenceScheduleTest" time="0.001" />
+  <testcase name="should clamp Feb 29 in non-leap years and return to the 29th in leap years" classname="dev.martinl.quickexpense.expense.domain.recurrence.RecurrenceScheduleTest" time="0.001" />
+  <testcase name="should skip to the next year when the date is before start in the start year" classname="dev.martinl.quickexpense.expense.domain.recurrence.RecurrenceScheduleTest" time="0.001" />
+  <testcase name="should anchor interval 2 on the start year" classname="dev.martinl.quickexpense.expense.domain.recurrence.RecurrenceScheduleTest" time="0.001" />
+  <testcase name="should include a date on the start date in the start year" classname="dev.martinl.quickexpense.expense.domain.recurrence.RecurrenceScheduleTest" time="0.001" />
+  <testcase name="should include the Until date" classname="dev.martinl.quickexpense.expense.domain.recurrence.RecurrenceScheduleTest" time="0.001" />
+  <testcase name="should return nothing when Until is before the range" classname="dev.martinl.quickexpense.expense.domain.recurrence.RecurrenceScheduleTest" time="0.0" />
+  <testcase name="should produce exactly the given number of occurrences" classname="dev.martinl.quickexpense.expense.domain.recurrence.RecurrenceScheduleTest" time="0.001" />
+  <testcase name="should count occurrences before from even though they are not returned" classname="dev.martinl.quickexpense.expense.domain.recurrence.RecurrenceScheduleTest" time="0.0" />
+  <testcase name="should return nothing for a range entirely after the last occurrence" classname="dev.martinl.quickexpense.expense.domain.recurrence.RecurrenceScheduleTest" time="0.0" />
+  <testcase name="should terminate with Never and a huge to" classname="dev.martinl.quickexpense.expense.domain.recurrence.RecurrenceScheduleTest" time="0.001" />
+  <testcase name="should return empty when from is after to" classname="dev.martinl.quickexpense.expense.domain.recurrence.RecurrenceScheduleTest" time="0.0" />
+  <testcase name="should return empty when to is before the start date" classname="dev.martinl.quickexpense.expense.domain.recurrence.RecurrenceScheduleTest" time="0.0" />
+  <testcase name="should never produce dates before the start date" classname="dev.martinl.quickexpense.expense.domain.recurrence.RecurrenceScheduleTest" time="0.001" />
+  <testcase name="should be true for occurrences and false for other dates" classname="dev.martinl.quickexpense.expense.domain.recurrence.RecurrenceScheduleTest" time="0.001" />
+  <testcase name="should be true for clamped dates and false for the unclamped day" classname="dev.martinl.quickexpense.expense.domain.recurrence.RecurrenceScheduleTest" time="0.003" />
+</testsuite>

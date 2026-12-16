@@ -19,6 +19,7 @@
 \usepackage{graphicx}
 \usepackage{rotating} % figuras apaisadas (sidewaysfigure)
 \usepackage{placeins} % \FloatBarrier en los puntos con figuras_en_orden (herramientas/latex/respuesta.lua)
+\usepackage{float} % [H]: figura fija en su lugar (clase .aqui en el .md, herramientas/latex/figuras.lua)
 \graphicspath{{../documentacion/imagenes/}{../documentacion/imagenes/diagramas/}{../documentacion/imagenes/prototipo/}}
 \usepackage[dvipsnames]{xcolor}
 \usepackage{lastpage}
@@ -44,7 +45,7 @@
 
 % Capítulo (punto mayor) a continuación del anterior, sin salto de página, y subtítulos intermedios (2.1, 6.4, 10.6.2, ...)
 \usepackage{needspace} % que el título del capítulo no quede solo al pie de una página
-\newcommand{\capitulo}[1]{\needspace{10\baselineskip}\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\capitulo}[1]{\Needspace{10\baselineskip}\section*{#1}\addcontentsline{toc}{section}{#1}}
 \newcommand{\subcapitulo}[1]{\subsection*{#1}\addcontentsline{toc}{subsection}{#1}}
 \newcommand{\subsubcapitulo}[1]{\subsubsection*{#1}\addcontentsline{toc}{subsubsection}{#1}}
 

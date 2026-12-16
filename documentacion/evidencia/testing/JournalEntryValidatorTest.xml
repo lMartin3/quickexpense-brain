@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="dev.martinl.quickexpense.expense.application.journal.JournalEntryValidatorTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-15T18:32:14.727Z" time="0.05">
+  <testcase name="CP-01: an entry that references the same account twice" classname="dev.martinl.quickexpense.expense.application.journal.JournalEntryValidatorTest" time="0.001" />
+  <testcase name="CP-02: an entry with an account that doesn't exist" classname="dev.martinl.quickexpense.expense.application.journal.JournalEntryValidatorTest" time="0.002" />
+  <testcase name="CP-03: an entry with an account of another workspace" classname="dev.martinl.quickexpense.expense.application.journal.JournalEntryValidatorTest" time="0.002" />
+  <testcase name="CP-04: a multi-currency entry with more than two postings" classname="dev.martinl.quickexpense.expense.application.journal.JournalEntryValidatorTest" time="0.002" />
+  <testcase name="CP-05: a single-currency entry whose debits and credits differ" classname="dev.martinl.quickexpense.expense.application.journal.JournalEntryValidatorTest" time="0.003" />
+  <testcase name="CP-06: a debit to an income account" classname="dev.martinl.quickexpense.expense.application.journal.JournalEntryValidatorTest" time="0.001" />
+  <testcase name="CP-07: a credit to an expense account" classname="dev.martinl.quickexpense.expense.application.journal.JournalEntryValidatorTest" time="0.002" />
+  <testcase name="CP-08: a balanced income credited to an asset" classname="dev.martinl.quickexpense.expense.application.journal.JournalEntryValidatorTest" time="0.002" />
+  <testcase name="CP-09: a balanced split expense paid with a liability" classname="dev.martinl.quickexpense.expense.application.journal.JournalEntryValidatorTest" time="0.002" />
+  <testcase name="CP-10: a two-posting multi-currency entry, whose amounts differ" classname="dev.martinl.quickexpense.expense.application.journal.JournalEntryValidatorTest" time="0.001" />
+</testsuite>

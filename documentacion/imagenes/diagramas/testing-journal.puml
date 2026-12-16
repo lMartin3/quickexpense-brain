@@ -1,0 +1,23 @@
+@startuml
+!include _estilo.iuml
+skinparam defaultFontSize 11
+start
+if (J1. ¿Cuenta repetida?) then (sí)
+  :DuplicateAccountException;
+  stop
+endif
+while (J2. ¿Quedan cuentas por resolver?) is (sí)
+  if (¿Existe la cuenta?) then (no)
+    :AccountNotFoundException;
+    stop
+  endif
+endwhile (no)
+while (J3. ¿Quedan cuentas por comprobar?) is (sí)
+  if (¿Es de otro espacio?) then (sí)
+    :UnauthorizedOperationException;
+    stop
+  endif
+endwhile (no)
+:Continuar en la validación de importes y líneas;
+stop
+@enduml
