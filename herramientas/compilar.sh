@@ -179,7 +179,7 @@ pandoc "$DOC/00 - Preliminares/Carátula.md" -f markdown -t latex \
 
 # --- Preliminares (siempre se incluyen) -------------------------------------------
 {
-  for nombre in "Ficha de seguimiento y revisión" "Descripción del documento"; do
+  for nombre in "Ficha de seguimiento y revisión"; do
     cuerpo="$(convertir "$DOC/00 - Preliminares/$nombre.md" latex -M siempre_incluir=true)"
     [[ -z "$cuerpo" ]] && continue
     echo '\clearpage'
@@ -195,6 +195,7 @@ pandoc "$DOC/00 - Preliminares/Carátula.md" -f markdown -t latex \
     latex_crudo '\clearpage'
     echo "$resumen"
     echo
+    latex_crudo '\clearpage'  # el resumen ocupa una carilla propia
   fi
 
   while IFS= read -r carpeta; do

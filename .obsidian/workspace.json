@@ -230,17 +230,18 @@
   },
   "active": "41d0e72257f6b9cf",
   "lastOpenFiles": [
-    "latex/build/xelatex467143.fls",
-    "latex/build/xelatex467142.fls",
-    "documentacion/sed6ZqfrO",
-    "latex/build/xelatex458808.fls",
-    "latex/build/xelatex458714.fls",
-    "documentacion/imagenes/diagramas/sedJ4NZc5",
-    "herramientas/__pycache__/modelo_financiero.cpython-314.pyc",
-    "latex/build/xelatex452422.fls",
-    "latex/build/xelatex452395.fls",
-    "latex/build/xelatex448381.fls",
-    "latex/build/xelatex446525.fls",
+    "latex/build/xelatex557800.fls",
+    "latex/build/xelatex557795.fls",
+    "latex/build/xelatex555859.fls",
+    "latex/build/xelatex555828.fls",
+    "documentacion/sed2VjItv",
+    "latex/build/xelatex550225.fls",
+    "latex/build/xelatex550215.fls",
+    "herramientas/__pycache__/modelo_financiero.cpython-314.pyc.139678849268832",
+    "latex/build/xelatex545093.fls",
+    "latex/build/xelatex545088.fls",
+    "documentacion/00 - Preliminares/_descartados/Descripción del documento.md",
+    "documentacion/00 - Preliminares/_descartados",
     "documentacion/imagenes/diagramas/testing-matcher-ajuste.svg",
     "documentacion/imagenes/diagramas/testing-journal-importes.svg",
     "documentacion/imagenes/diagramas/testing-matcher.svg",
@@ -274,7 +275,6 @@
     "documentacion/10 - Solución Tecnológica/10.5.1 Diagrama general de casos de uso.md",
     "documentacion/10 - Solución Tecnológica/10.4.5 Alcance del desarrollo y actores.md",
     "documentacion/10 - Solución Tecnológica/10.4.4 Criterios de aceptación.md",
-    "documentacion/10 - Solución Tecnológica/10.8.1 Especificación de casos de prueba y testing estructural.md",
-    "documentacion/10 - Solución Tecnológica/10.6.1 Diagramas de robustez.md"
+    "documentacion/10 - Solución Tecnológica/10.8.1 Especificación de casos de prueba y testing estructural.md"
   ]
 }

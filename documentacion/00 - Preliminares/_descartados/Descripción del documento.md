@@ -30,6 +30,7 @@ Una tabla corta con los metadatos del documento.
 ## Preguntas abiertas y observaciones
 
 - Resuelto (06/10/2026): título "Proyecto Final de Ingeniería en Sistemas Informáticos", creado el 14/04/2026. Última actualización: 16/12/2026.
+- 16/12/2026: el autor decidió que este punto no va en la entrega. Se movió a `_descartados/` y ya no se compila.
 
 ## Respuesta
 

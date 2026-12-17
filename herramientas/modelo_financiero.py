@@ -8,7 +8,7 @@ escenario; cambiarlos acá y volver a correr:
     python3 herramientas/modelo_financiero.py > /tmp/modelo.md
 
 Moneda: USD. Horizonte: año 0 (oct. 2026 a may. 2027, etapa preoperativa)
-y años 1 a 3 (jun. 2027 a may. 2030).
+y años 1 a 5 (jun. 2027 a may. 2032).
 """
 
 from dataclasses import dataclass, replace
@@ -108,10 +108,20 @@ class Supuestos:
     monotributo: float = ars(49_527.18)  # categoría A, ago. 2026
     iibb: float = ars(12_269)  # Santa Fe, régimen simplificado, categoría I
     drei: float = ars(34 * 526)  # Rosario, régimen simplificado, categoría I
-    horas_fundador_mes: float = 10 * 52 / 12
-    valor_hora: float = 10.0
+    # Dedicación del fundador (decisión del autor, 16/12/2026): 10 h por semana en la etapa
+    # preoperativa (≈347 h; la Alpha se alcanza con ≈120 h) y 4,5 h por semana en la operación.
+    horas_preoperativas_mes: float = 10 * 52 / 12
+    horas_fundador_mes: float = 4.5 * 52 / 12
+    # Valor hora: mediana del sueldo bruto mensual de un desarrollador semi senior que cobra en
+    # pesos (Sysarmy 2026.1, datos de enero de 2026: $2.501.629), ajustada por el IPC de enero a
+    # octubre de 2026 (1,263 / 1,029) y dividida por 173,3 h (40 h por semana); sin aguinaldo.
+    valor_hora: float = ars(2_501_629 * 1.263 / 1.029) / (40 * 52 / 12)
     meses_preoperativos: int = 8
     marca_inpi: float = ars(100 * 360)  # 100 UMAPI (valor inicial, Res. INPI 75/2026)
+    # Horizonte de evaluación en años operativos: 5 (decisión del autor, 16/12/2026; antes, 3).
+    # Los años 4 y 5 mantienen los supuestos de los años 2 y 3 (altas, conversión y costos en
+    # dólares) y la categoría A del monotributo y la I de IIBB y DReI en todos los escenarios.
+    anios: int = 5
     tasa: float = 0.0510 + 0.1394  # rf (bono a 10 años de EE. UU.) + prima total de Argentina (Damodaran), beta 1
 
 
@@ -132,7 +142,12 @@ def prueba_whatsapp_mensual(s: Supuestos) -> float:
 
 
 def fundador_mes(s: Supuestos) -> float:
+    """Tiempo del fundador por mes durante la operación."""
     return s.horas_fundador_mes * s.valor_hora
+
+
+def fundador_preoperativo_mes(s: Supuestos) -> float:
+    return s.horas_preoperativas_mes * s.valor_hora
 
 
 def redondear(x: float) -> int:
@@ -140,9 +155,9 @@ def redondear(x: float) -> int:
 
 
 def meses(s: Supuestos):
-    """Una fila por mes operativo (1 a 36)."""
+    """Una fila por mes operativo (1 a 12 × anios)."""
     filas = []
-    for m in range(1, 37):
+    for m in range(1, 12 * s.anios + 1):
         if m <= 12:
             reg = s.registrados_a1[m - 1]
             pagos = s.pagos_a1[m - 1]
@@ -184,7 +199,7 @@ def anual(filas, clave, anio):
 def inversion(s: Supuestos):
     n = s.meses_preoperativos
     items = {
-        "Desarrollo del software (tiempo del fundador)": n * fundador_mes(s),
+        "Desarrollo del software (tiempo del fundador)": n * fundador_preoperativo_mes(s),
         "Servidor durante Alpha y Beta": n * s.servidor,
         "Copias de seguridad durante Alpha y Beta": n * s.copias,
         "IA durante el desarrollo, Alpha y Beta": n * s.ia_desarrollo,
@@ -205,11 +220,11 @@ def flujo(s: Supuestos, incluir_fundador=True):
     filas = meses(s)
     inv = sum(inversion(s).values())
     if not incluir_fundador:
-        inv -= s.meses_preoperativos * fundador_mes(s)
+        inv -= s.meses_preoperativos * fundador_preoperativo_mes(s)
     ct = capital_trabajo(s, filas)
     flujos = [-(inv + ct)]
     detalle = []
-    for a in (1, 2, 3):
+    for a in range(1, s.anios + 1):
         d = {k: anual(filas, k, a) for k in filas[0]
              if k not in ("mes", "registrados", "activos", "pagos", "en_prueba", "gratis_activos")}
         egresos = (d["comision"] + d["ia_variable"] + d["ia_prueba"] + d["whatsapp"] + d["ia_desarrollo"]
@@ -217,14 +232,14 @@ def flujo(s: Supuestos, incluir_fundador=True):
         if incluir_fundador:
             egresos += d["fundador"]
         # Cobranzas netas de la comisión, con el desfase de cobro (las ventas de los últimos
-        # meses del año 3 se cobran al cierre, como el recupero del capital de trabajo).
+        # meses del último año se cobran al cierre, como el recupero del capital de trabajo).
         netos = [f["ingreso_bruto"] - f["comision"] for f in filas]
         lag = s.cobro_diferido
         cobrado = sum(netos[m - lag] for m in range((a - 1) * 12, a * 12) if m - lag >= 0)
-        if a == 3 and lag:
+        if a == s.anios and lag:
             cobrado += sum(netos[-lag:])
         neto = cobrado - (egresos - d["comision"])
-        if a == 3:
+        if a == s.anios:
             neto += ct
         flujos.append(neto)
         detalle.append(d)
@@ -385,7 +400,7 @@ def main():
 
     print("\n## Usuarios y ingresos por trimestre\n")
     rows = []
-    for q in range(12):
+    for q in range(4 * s.anios):
         bloque = filas[q * 3:(q + 1) * 3]
         rows.append([f"A{q // 4 + 1} T{q % 4 + 1}", usd(bloque[-1]["registrados"]),
                      usd(bloque[-1]["activos"]), bloque[-1]["pagos"],
@@ -397,7 +412,7 @@ def main():
     print(tabla(["Año", "Registrados", "Activos", "Suscriptores", "En prueba (activos)", "Gratuitos activos", "Suscriptores promedio"],
                 [[a, usd(filas[a * 12 - 1]["registrados"]), usd(filas[a * 12 - 1]["activos"]), filas[a * 12 - 1]["pagos"],
                   usd2(filas[a * 12 - 1]["en_prueba"]), usd(filas[a * 12 - 1]["gratis_activos"]),
-                  usd2(anual(filas, "pagos", a) / 12)] for a in (1, 2, 3)]))
+                  usd2(anual(filas, "pagos", a) / 12)] for a in range(1, s.anios + 1)]))
 
     flujos, det, inv, ct = flujo(s)
     print("\n## Egresos anuales\n")
@@ -408,24 +423,27 @@ def main():
                  ("Comisión de Mercado Pago (variable)", "comision"), ("Honorarios contables (fijo)", "contador"),
                  ("Monotributo (fijo)", "monotributo"), ("IIBB Santa Fe (fijo)", "iibb"), ("DReI Rosario (fijo)", "drei"),
                  ("Tiempo del fundador, imputado (fijo)", "fundador")]
-    print(tabla(["Concepto", "Año 1", "Año 2", "Año 3"],
+    print(tabla(["Concepto"] + [f"Año {a}" for a in range(1, s.anios + 1)],
                 [[n] + [usd(d[k]) for d in det] for n, k in conceptos]))
 
     print("\n## Inversión\n")
     print(tabla(["Rubro", "USD"], [[k, usd(v)] for k, v in inversion(s).items()] +
                 [["Capital de trabajo (un mes de egresos de caja)", usd(ct)], ["Total", usd(inv + ct)]]))
-    print(f"\nAmortización anual del intangible (3 años): {usd2(inv / 3)}")
+    print(f"\nAmortización anual del intangible ({s.anios} años): {usd2(inv / s.anios)}")
 
     print("\n## Flujo de fondos\n")
     ingresos = [0] + [d["ingreso_bruto"] for d in det]
-    print(tabla(["Concepto", "Año 0", "Año 1", "Año 2", "Año 3"], [
+    print(tabla(["Concepto"] + [f"Año {a}" for a in range(s.anios + 1)], [
         ["Ingresos por suscripciones"] + [usd(x) for x in ingresos],
         ["Flujo neto"] + [usd(x) for x in flujos],
-        ["Flujo acumulado"] + [usd(sum(flujos[:i + 1])) for i in range(4)],
+        ["Flujo acumulado"] + [usd(sum(flujos[:i + 1])) for i in range(s.anios + 1)],
     ]))
     f_sin, _, _, _ = flujo(s, incluir_fundador=False)
     print(f"\nTasa: {pct(s.tasa)} · VAN: {usd(van(s.tasa, flujos))} · TIR: {pct(tir(flujos))} · repago: {repago(flujos) or 'no se alcanza'}")
     print(f"Sin tiempo imputado: flujos {[usd(x) for x in f_sin]} · VAN {usd(van(s.tasa, f_sin))} · TIR {pct(tir(f_sin))}")
+    acum = [sum(f_sin[:i + 1]) for i in range(len(f_sin))]
+    print(f"Acumulado sin tiempo: {[usd(x) for x in acum]} · aporte máximo {usd(-min(acum))} · repago {repago(f_sin)}")
+    print(f"Flujo operativo del último año sin capital de trabajo: {usd(f_sin[-1] - ct)}")
 
     m = margen_por_pago(s)
     print(f"\nMargen por suscriptor (sin cupo gratis de WhatsApp): {usd2(m)} · costo variable por suscriptor: {usd2(costo_var_por_pago(s))}")
@@ -446,11 +464,13 @@ def main():
         fin = meses(e)[-1]
         rows.append([e.nombre, usd(fin["registrados"]), fin["pagos"], usd(sum(x["ingreso_bruto"] for x in d)),
                      usd(van(e.tasa, fl)), pct(tir(fl)), usd(van(e.tasa, fl_sin)), pct(tir(fl_sin))])
-    print(tabla(["Escenario", "Registrados año 3", "Pagos año 3", "Ingresos 3 años", "VAN", "TIR",
+    print(tabla(["Escenario", "Registrados al cierre", "Pagos al cierre", "Ingresos del horizonte", "VAN", "TIR",
                  "VAN sin tiempo imputado", "TIR sin tiempo imputado"], rows))
     for e in escenarios():
         fl, _, _, _ = flujo(e)
-        print(f"{e.nombre}: flujos {[usd(x) for x in fl]}; margen {usd2(margen_por_pago(e))}")
+        fl_sin, _, _, _ = flujo(e, incluir_fundador=False)
+        print(f"{e.nombre}: flujos {[usd(x) for x in fl]}; sin tiempo {[usd(x) for x in fl_sin]}; "
+              f"TIR sin {pct(tir(fl_sin))}; repago sin {repago(fl_sin)}; margen {usd2(margen_por_pago(e))}")
 
     print("\n## Plan de contingencia\n")
     rows = []
@@ -458,12 +478,14 @@ def main():
         fl, d, _, _ = flujo(e)
         fl_sin, _, _, _ = flujo(e, incluir_fundador=False)
         rows.append([e.nombre, usd2(margen_por_pago(e)), usd(sum(x["ingreso_bruto"] for x in d)),
-                     usd(van(e.tasa, fl)), usd(van(e.tasa, fl_sin)), [usd(x) for x in fl_sin]])
-    print(tabla(["Escenario", "Margen por suscriptor", "Ingresos 3 años", "VAN", "VAN sin tiempo", "Flujos sin tiempo"], rows))
+                     usd(van(e.tasa, fl)), usd(van(e.tasa, fl_sin)),
+                     f"{[usd(x) for x in fl_sin]} TIR {pct(tir(fl_sin))} repago {repago(fl_sin)}"])
+    print(tabla(["Escenario", "Margen por suscriptor", "Ingresos del horizonte", "VAN", "VAN sin tiempo", "Flujos sin tiempo"], rows))
     c = contingencia(s)
     for con, texto in ((False, "Equilibrio de caja con contingencia"), (True, "Equilibrio con tiempo imputado y contingencia")):
         n = equilibrio(c, con)
         print(f"{texto}: {n} suscriptores ({n / c.conversion:.0f} registrados)" if n else f"{texto}: no se alcanza")
+
 
 if __name__ == "__main__":
     main()

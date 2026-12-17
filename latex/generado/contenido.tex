@@ -5,21 +5,19 @@
 
 Quickexpense es una aplicación web B2C de administración de finanzas
 personales, instalable en el celular como aplicación web progresiva y
-comercializada como software como servicio con un modelo freemium. Su
-propuesta es reducir al mínimo el esfuerzo de registrar los movimientos:
-el usuario carga gastos y hace consultas en lenguaje natural, con
-textos, audios, fotos de tickets o documentos PDF, a través de un
-asistente conversacional en Telegram y, en el plan premium, en WhatsApp;
-la inteligencia artificial los interpreta, los categoriza y genera
+comercializada como software como servicio con un modelo freemium. El
+usuario carga gastos y hace consultas en lenguaje natural, con textos,
+audios, fotos de tickets o documentos PDF, a través de un asistente
+conversacional en Telegram y, en el plan premium, en WhatsApp; la
+inteligencia artificial los interpreta, los categoriza y genera
 recomendaciones. El registro por mensajería ya existe en otras
-aplicaciones locales, por lo que el diferencial está en otro lugar:
-Quickexpense incorpora la inflación como variable central de la
-planificación. Alerta cuando un gasto recurrente aumenta por encima del
-índice de precios, muestra cómo varía el valor de las tenencias según la
-inflación y el tipo de cambio, y está previsto que advierta cuando los
-gastos estimados del mes se acerquen al límite del presupuesto. Ninguno
-de los competidores locales directos relevados ofrece funciones de este
-tipo.
+aplicaciones locales; el diferencial de Quickexpense es que incorpora la
+inflación como variable central de la planificación: alerta cuando un
+gasto recurrente aumenta por encima del índice de precios, muestra cómo
+varía el valor de las tenencias según la inflación y el tipo de cambio,
+y está previsto que advierta cuando los gastos estimados del mes se
+acerquen al límite del presupuesto. Ninguno de los competidores locales
+directos relevados ofrece funciones de este tipo.
 
 La misión es simplificar la gestión del patrimonio en Argentina mediante
 la automatización con inteligencia artificial, y la visión, convertirse
@@ -28,56 +26,55 @@ es de enfoque con diferenciación (\citeproc{ref-porter1980}{Porter,
 1980}): el negocio se concentra en un segmento acotado y compite por las
 funciones adaptadas a la economía local, no por precio
 (\citeproc{ref-kotler2016}{Kotler \& Keller, 2016}). El público objetivo
-son jóvenes y adultos jóvenes de 18 a 35 años, tanto quienes administran
-sus primeros ingresos como profesionales con finanzas más complejas, y
-la comunicación se concentra en Rosario, cuyo departamento tiene 311.156
-habitantes de 20 a 34 años (\citeproc{ref-correa2023censo}{Correa,
-2023}). En una encuesta propia de 31 respuestas, el 68\% querría más
-control sobre sus finanzas siempre que no le consuma tiempo y el 52\%
-pagaría una suscripción por evitar el registro manual
-(\citeproc{ref-luraschi2026encuesta}{Luraschi, 2026}). El ingreso es
-gradual, con una versión Alpha a fines de 2026, una Beta desde febrero
-de 2027 y el lanzamiento comercial en junio de 2027, y la meta es llegar
-a 450 usuarios registrados al cierre del tercer año, con un 5\% de
-suscriptores.
+son jóvenes y adultos jóvenes de 18 a 35 años, y la comunicación se
+concentra en Rosario, cuyo departamento tiene 311.156 habitantes de 20 a
+34 años (\citeproc{ref-correa2023censo}{Correa, 2023}). En una encuesta
+propia de 31 respuestas, el 68\% querría más control sobre sus finanzas
+siempre que no le consuma tiempo y el 52\% pagaría una suscripción por
+evitar el registro manual (\citeproc{ref-luraschi2026encuesta}{Luraschi,
+2026}). El ingreso es gradual, con una versión Alpha a fines de 2026,
+una Beta desde febrero de 2027 y el lanzamiento comercial en junio de
+2027, y la meta es llegar a 750 usuarios registrados al cierre del
+quinto año, con un 5\% de suscriptores.
 
 La base funcional de la aplicación ya está desarrollada y en uso por el
 autor. El fundador, único integrante del emprendimiento, trabaja en
 tecnología para el sector financiero y domina la arquitectura de
 software y la integración de modelos de lenguaje; dedica 10 horas por
-semana al proyecto, con asesoramiento contable externo y facturación
+semana al proyecto hasta el lanzamiento y 4,5 desde entonces, y factura
 como monotributista. La aplicación corre en un servidor dedicado
 alquilado, y los modelos de inteligencia artificial, la mensajería y el
 cobro son servicios de terceros. El plan gratuito incluye la aplicación
 web, las funciones basadas en la inflación y un asistente en Telegram de
 15 mensajes diarios. El premium cuesta USD 9,99 por mes, cobrados en
 pesos por débito automático con Mercado Pago, y suma el asistente
-completo, WhatsApp, con hasta 60 respuestas por mes, y los espacios de
-trabajo compartidos; todo usuario nuevo lo prueba durante un mes sin
-cargar una tarjeta.
+completo, WhatsApp y los espacios de trabajo compartidos; todo usuario
+nuevo lo prueba durante un mes sin cargar una tarjeta.
 
-Con los supuestos del caso base el proyecto no es rentable en el
-horizonte de tres años, de junio de 2027 a mayo de 2030: con una tasa de
-corte de 19,04\%, el VAN es de USD −17.290 y la inversión no se
-recupera. El 84\% de ese resultado corresponde al tiempo del fundador,
-valorizado a su costo de oportunidad; sin él, el VAN es de USD −2.703 y
-el déficit de caja se reduce año a año. Cada suscriptor deja un margen
-de contribución de USD 3,20 por mes, por lo que el crecimiento mejora el
-resultado: el equilibrio de caja se alcanza con 33 suscriptores, unos
-660 usuarios registrados, una escala que el crecimiento previsto
-alcanzaría durante el quinto año. El riesgo principal son los costos por
-usuario: un aumento del costo de la inteligencia artificial o una
-conversión baja vuelven negativo ese margen. Para ese caso, el plan de
-contingencia prevé cobrar a 35 días, acotar el asistente gratuito,
-quitar WhatsApp de la prueba y usar modelos más económicos, con lo que
-el margen vuelve a ser positivo en todos los escenarios. Si la escala no
-resulta alcanzable, el plan de salida prevé vender el producto,
-reorientarlo hacia pequeños emprendedores o liberarlo como código
-abierto. No se prevén socios ni inversores: el proyecto se financia con
-capital propio. Requiere una inversión inicial de USD 4.215, de los que
-USD 3.467 corresponden al tiempo de desarrollo del fundador, y aportes
-de caja de unos USD 3.300 en tres años y ocho meses, alrededor de USD 75
-por mes, para cubrir los déficits operativos.
+Con los supuestos del caso base, el proyecto no es rentable en el
+horizonte de cinco años, de junio de 2027 a mayo de 2032. Con una tasa
+de corte de 19,04\%, el VAN es de USD −15.012 si se imputa el tiempo del
+fundador, valorizado con el sueldo de mercado de un desarrollador semi
+senior, y de USD −2.801 sin él: el 81\% del resultado negativo
+corresponde a ese tiempo, que no es un desembolso de dinero. Cada
+suscriptor deja un margen de contribución de USD 3,20 por mes, por lo
+que el crecimiento mejora el resultado: el déficit de caja se reduce año
+a año y el equilibrio de caja, de 33 suscriptores, se alcanza en el
+quinto año. El riesgo principal son los costos por usuario: un aumento
+del costo de la inteligencia artificial o una conversión baja vuelven
+negativo ese margen. Para ese caso, el plan de contingencia prevé cobrar
+a 35 días, acotar el asistente gratuito, quitar WhatsApp de la prueba y
+usar modelos más económicos; con esas medidas, los flujos de caja son
+positivos desde el tercer año. En el escenario optimista, el VAN sin el
+tiempo del fundador es positivo aun sin ellas. Si la escala no resulta
+alcanzable, el plan de salida prevé vender el producto, reorientarlo
+hacia emprendedores o liberarlo como código abierto. El proyecto se
+financia con capital propio, sin socios ni inversores: requiere una
+inversión inicial de USD 4.736, de los que USD 3.988 corresponden al
+tiempo de desarrollo del fundador, y aportes de caja que llegan a un
+máximo de USD 3.681, unos USD 66 por mes.
+
+\clearpage
 
 \capitulo{1 Descripción General}
 
@@ -973,7 +970,8 @@ Infraestructura de la empresa & Emprendimiento unipersonal bajo el
 régimen de monotributo, con asesoramiento contable externo (ver 7.1 y
 9.3) \\
 Gestión de recursos humanos & El fundador cubre todas las funciones, con
-una dedicación de 10 horas por semana (ver 7.5) \\
+una dedicación de 10 horas por semana durante el desarrollo y de 4,5
+horas por semana desde el lanzamiento (ver 7.5) \\
 Desarrollo tecnológico & Monolito modular, integración de modelos de IA
 mediante herramientas y abstracción de los canales de mensajería, que
 permite sumar o reemplazar canales (ver 9.1) \\
@@ -1663,10 +1661,9 @@ personalizadas. \\
 }
 
 Con los supuestos actuales, el punto de equilibrio de caja, de unos 33
-suscriptores, no se alcanza dentro del horizonte del plan financiero:
-con el crecimiento previsto llegaría durante el quinto año de operación
-(ver 8.9). El plan de contingencia (8.11) define las medidas para un
-escenario adverso.
+suscriptores, se alcanza recién durante el quinto y último año del
+horizonte del plan financiero (ver 8.9). El plan de contingencia (8.11)
+define las medidas para un escenario adverso.
 
 \capitulo{6 Plan de Marketing}
 
@@ -1837,6 +1834,10 @@ En consecuencia, el objetivo del primer año no es alcanzar una
 participación significativa del mercado, sino validar la propuesta de
 valor en un grupo reducido y comprometido de usuarios, que sirva como
 base para el crecimiento posterior.
+
+El video de marketing sustentable del proyecto (archivo
+\path{marketing-sustentable-v2.mp4}) está disponible en
+\url{https://drive.google.com/drive/folders/1UwBU-7cdfRsmHzhDdC-MxibPObtXDoEX}.
 
 \subsection*{6.3 Metas de
 Posicionamiento}\label{metas-de-posicionamiento}
@@ -2967,9 +2968,10 @@ Facturación, cobros, pagos a proveedores y obligaciones impositivas (ver
 }
 
 Los servicios externos son el asesoramiento contable, contratado por
-honorarios mensuales, y los proveedores de tecnología: el servidor
-dedicado, los modelos de inteligencia artificial, las plataformas de
-mensajería y el medio de cobro.
+honorarios mensuales durante los dos primeros meses de operación, y los
+proveedores de tecnología: el servidor dedicado, los modelos de
+inteligencia artificial, las plataformas de mensajería y el medio de
+cobro.
 
 \subsection*{7.2 Grupo fundador, composición del directorio, principales
 accionistas}\label{grupo-fundador-composiciuxf3n-del-directorio-principales-accionistas}
@@ -3028,8 +3030,9 @@ Perfil buscado
 \bottomrule\noalign{}
 \endlastfoot
 Contabilidad e impuestos & Asesoramiento contable externo, por
-honorarios mensuales & Contador público matriculado en la provincia de
-Santa Fe, con experiencia en monotributo y en servicios digitales \\
+honorarios mensuales durante los dos primeros meses de operación &
+Contador público matriculado en la provincia de Santa Fe, con
+experiencia en monotributo y en servicios digitales \\
 Asesoramiento legal & Consultas puntuales, cuando sean necesarias &
 Abogado con conocimiento de protección de datos personales y defensa del
 consumidor \\
@@ -3049,7 +3052,7 @@ evolución}\label{estructura-prevista-al-lanzamiento-y-evoluciuxf3n}
 y evolución}
 
 La estructura no cambia a lo largo del horizonte del plan (junio de 2027
-a mayo de 2030): el emprendimiento sigue siendo unipersonal en todas las
+a mayo de 2032): el emprendimiento sigue siendo unipersonal en todas las
 etapas.
 
 {\def\LTcaptype{none} % do not increment counter
@@ -3072,8 +3075,9 @@ Estructura
 Desarrollo, Alpha y Beta & Octubre de 2026 a mayo de 2027 & Fundador.
 Sin servicios externos de administración \\
 Lanzamiento y primer año & Junio de 2027 a mayo de 2028 & Fundador, con
-asesoramiento contable externo desde el inicio de la facturación \\
-Años 2 y 3 & Junio de 2028 a mayo de 2030 & Igual que en el
+asesoramiento contable externo durante los dos primeros meses de
+facturación \\
+Años 2 a 5 & Junio de 2028 a mayo de 2032 & Igual que en el
 lanzamiento \\
 \end{longtable}
 }
@@ -3131,11 +3135,13 @@ etapa (Alpha, Beta y luego de forma periódica), en los que se entrevista
 a los usuarios, se analiza el uso y se repriorizan las tareas.
 
 El fundador trabaja en forma \textbf{remota}, con una dedicación de unas
-\textbf{10 horas semanales}. Para que esa dedicación alcance, el proceso
-está automatizado: el código se versiona en Git, cada cambio se prueba
-automáticamente y se despliega en producción mediante integración y
-despliegue continuos, y la infraestructura se define en archivos de
-configuración que permiten reconstruirla.
+\textbf{10 horas semanales} durante el desarrollo y las pruebas Alpha y
+Beta, y de \textbf{4,5 horas semanales} desde el lanzamiento (ver 8.7).
+Para que esa dedicación alcance, el proceso está automatizado: el código
+se versiona en Git, cada cambio se prueba automáticamente y se despliega
+en producción mediante integración y despliegue continuos, y la
+infraestructura se define en archivos de configuración que permiten
+reconstruirla.
 
 \subsection*{7.6 Requerimientos en materia de RRHH: descripción de la
 plantilla en los distintos momentos previstos de evolución de la
@@ -3171,10 +3177,11 @@ Momento de incorporación
 \endlastfoot
 Desarrollo, Alpha y Beta & Fundador & 1 & 10 horas semanales & Ya
 incorporado \\
-Lanzamiento y años 1 a 3 & Fundador & 1 & 10 horas semanales & Ya
+Lanzamiento y años 1 a 5 & Fundador & 1 & 4,5 horas semanales & Ya
 incorporado \\
-Lanzamiento y años 1 a 3 & Asesoramiento contable (servicio externo) & 1
-& Honorario mensual & Junio de 2027, con el inicio de la facturación \\
+Lanzamiento & Asesoramiento contable (servicio externo) & 1 & Honorario
+mensual durante los dos primeros meses de operación & Junio de 2027, con
+el inicio de la facturación \\
 \end{longtable}
 }
 
@@ -3190,8 +3197,8 @@ costo de oportunidad (ver 8.7).
 La única fuente de ingresos es la venta de suscripciones al plan
 premium. La proyección se realiza en dólares estadounidenses, porque el
 precio se fija en esa moneda y los principales costos están dolarizados,
-para un horizonte de tres años de operación: del lanzamiento, en junio
-de 2027, a mayo de 2030. Cada año del plan va de junio a mayo.
+para un horizonte de cinco años de operación: del lanzamiento, en junio
+de 2027, a mayo de 2032. Cada año del plan va de junio a mayo.
 
 \textbf{Supuestos.}
 
@@ -3219,10 +3226,10 @@ a la mitad de los suscriptores del año 1 & Estrategia de precio (6.5.2);
 proporción supuesta \\
 Plan anual & No se considera: se supone que todos los suscriptores
 eligen el plan mensual & Criterio prudente \\
-Usuarios registrados al cierre de cada año & 150, 300 y 450 & Meta del
-primer año (6.1) y 150 altas por año después \\
-Suscriptores & Año 1: 2, 4, 6 y 8 al cierre de cada trimestre. Años 2 y
-3: 5\% de los registrados & Metas de 6.1 \\
+Usuarios registrados al cierre de cada año & 150, 300, 450, 600 y 750 &
+Meta del primer año (6.1) y 150 altas por año después \\
+Suscriptores & Año 1: 2, 4, 6 y 8 al cierre de cada trimestre. Años 2 a
+5: 5\% de los registrados & Metas de 6.1 \\
 Prueba gratuita de un mes & Obligatoria y sin tarjeta para cada usuario
 nuevo desde el lanzamiento; no genera ingresos. Los suscriptores se
 cuentan desde el primer cobro & Estrategia de precio (6.5.2) \\
@@ -3273,11 +3280,23 @@ Año 3, T1 & 338 & 17 & 490 & 38 & 451 \\
 Año 3, T2 & 375 & 19 & 549 & 43 & 507 \\
 Año 3, T3 & 412 & 21 & 599 & 47 & 553 \\
 Año 3, T4 & 450 & 23 & 659 & 51 & 608 \\
+Año 4, T1 & 488 & 24 & 709 & 55 & 654 \\
+Año 4, T2 & 525 & 26 & 769 & 60 & 709 \\
+Año 4, T3 & 562 & 28 & 829 & 64 & 765 \\
+Año 4, T4 & 600 & 30 & 879 & 68 & 811 \\
+Año 5, T1 & 638 & 32 & 939 & 73 & 866 \\
+Año 5, T2 & 675 & 34 & 999 & 78 & 921 \\
+Año 5, T3 & 712 & 36 & 1.049 & 81 & 967 \\
+Año 5, T4 & 750 & 38 & 1.109 & 86 & 1.023 \\
 \textbf{Total año 1} & & & \textbf{442} & \textbf{34} & \textbf{407} \\
 \textbf{Total año 2} & & & \textbf{1.389} & \textbf{108} &
 \textbf{1.281} \\
 \textbf{Total año 3} & & & \textbf{2.298} & \textbf{178} &
 \textbf{2.119} \\
+\textbf{Total año 4} & & & \textbf{3.187} & \textbf{248} &
+\textbf{2.939} \\
+\textbf{Total año 5} & & & \textbf{4.096} & \textbf{318} &
+\textbf{3.778} \\
 \end{longtable}
 }
 
@@ -3385,16 +3404,19 @@ monotributo iban de \$64.825 a \$193.090 en enero de 2026
 en publicidad (ver 6.6.1). Los impuestos se detallan en 8.5 y 8.6, y el
 tiempo del fundador en 8.7.
 
-\textbf{Egresos anuales (USD).}
+\textbf{Egresos anuales (USD).} Los años 4 y 5 mantienen los supuestos
+de los años 2 y 3.
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2277}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2673}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1089}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1188}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1188}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1188}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1653}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1983}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0909}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0992}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0992}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0992}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0992}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0992}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Área
@@ -3408,44 +3430,53 @@ Año 1
 Año 2
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Año 3
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Año 4
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Año 5
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Producción & Servidor dedicado & Fijo & 436 & 436 & 436 \\
-Producción & Copias de seguridad & Fijo & 102 & 102 & 102 \\
+Producción & Servidor dedicado & Fijo & 436 & 436 & 436 & 436 & 436 \\
+Producción & Copias de seguridad & Fijo & 102 & 102 & 102 & 102 & 102 \\
 Producción & Plan de IA para desarrollo y pruebas & Fijo & 290 & 290 &
-290 \\
+290 & 290 & 290 \\
 Producción & IA por uso de suscriptores y gratuitos & Variable & 206 &
-536 & 896 \\
-Comercialización & IA de la prueba gratuita & Variable & 63 & 86 & 86 \\
+536 & 896 & 1.254 & 1.615 \\
+Comercialización & IA de la prueba gratuita & Variable & 63 & 86 & 86 &
+86 & 86 \\
 Producción & WhatsApp de suscriptores y usuarios en prueba & Variable &
-12 & 33 & 179 \\
-Comercialización & Comisión de Mercado Pago & Variable & 34 & 108 &
-178 \\
-Comercialización & Publicidad & Fijo & 0 & 0 & 0 \\
-Administración & Asesoramiento contable & Fijo & 90 & 0 & 0 \\
-Administración & Monotributo (8.5) & Fijo & 386 & 386 & 386 \\
-Administración & Ingresos brutos y DReI (8.6) & Fijo & 235 & 235 &
-235 \\
-Administración & Tiempo del fundador, imputado (8.7) & Fijo & 5.200 &
-5.200 & 5.200 \\
-& \textbf{Total} & & \textbf{7.054} & \textbf{7.411} & \textbf{7.988} \\
+12 & 33 & 179 & 359 & 543 \\
+Comercialización & Comisión de Mercado Pago & Variable & 34 & 108 & 178
+& 248 & 318 \\
+Comercialización & Publicidad & Fijo & 0 & 0 & 0 & 0 & 0 \\
+Administración & Asesoramiento contable & Fijo & 90 & 0 & 0 & 0 & 0 \\
+Administración & Monotributo (8.5) & Fijo & 386 & 386 & 386 & 386 &
+386 \\
+Administración & Ingresos brutos y DReI (8.6) & Fijo & 235 & 235 & 235 &
+235 & 235 \\
+Administración & Tiempo del fundador, imputado (8.7) & Fijo & 2.692 &
+2.692 & 2.692 & 2.692 & 2.692 \\
+& \textbf{Total} & & \textbf{4.546} & \textbf{4.903} & \textbf{5.480} &
+\textbf{6.088} & \textbf{6.703} \\
 & \textbf{Total sin el tiempo del fundador} & & \textbf{1.854} &
-\textbf{2.211} & \textbf{2.788} \\
+\textbf{2.211} & \textbf{2.788} & \textbf{3.396} & \textbf{4.011} \\
 \end{longtable}
 }
 
 No hay costos financieros, porque el proyecto no toma deuda.
 
 El principal costo variable es la inteligencia artificial por uso: en el
-año 3 es de USD 896, el 39\% de los ingresos. Dentro de ella, los
-usuarios gratuitos activos ya cuestan más que los suscriptores (USD 459
-contra 437 en el año 3), por el asistente gratuito de Telegram. Con el
+año 5 es de USD 1.615, el 39\% de los ingresos. Dentro de ella, los
+usuarios gratuitos activos cuestan más que los suscriptores (USD 835
+contra 780 en el año 5), por el asistente gratuito de Telegram. Con el
 tope de 60 respuestas, WhatsApp cuesta USD 179 en el año 3, el 8\% de
 los ingresos, porque la mayor parte de los mensajes entra en los 1.000
-sin cargo del mes. Su peso se analiza en el punto 8.9.
+sin cargo del mes; a medida que crecen los suscriptores, el cupo sin
+cargo pesa menos, y en el año 5 cuesta USD 543, el 13\% de los ingresos.
+Su peso se analiza en el punto 8.9.
 
 \subsection*{8.3 Modelo de Inversión}\label{modelo-de-inversiuxf3n}
 \addcontentsline{toc}{subsection}{8.3 Modelo de Inversión}
@@ -3478,9 +3509,9 @@ USD
 \endlastfoot
 \textbf{Activos fijos} & No se adquieren: se utiliza el equipo
 informático del fundador y la infraestructura se alquila & 0 \\
-\textbf{Activos diferidos (intangibles)} & & \textbf{4.042} \\
-Desarrollo del software & 8 meses de dedicación del fundador, valorizada
-como en 8.7 & 3.467 \\
+\textbf{Activos diferidos (intangibles)} & & \textbf{4.563} \\
+Desarrollo del software & 8 meses de dedicación del fundador (≈347
+horas), valorizada como en 8.7 & 3.988 \\
 Servidor durante el desarrollo y las pruebas & 8 meses, con IVA & 290 \\
 Copias de seguridad durante el desarrollo y las pruebas & 8 meses, con
 IVA & 68 \\
@@ -3493,7 +3524,7 @@ inicial de \$360 por UMAPI (\citeproc{ref-beccar2026umapi}{Beccar
 Varela, 2026}) & 23 \\
 \textbf{Capital de trabajo} & Un mes de egresos de caja del inicio de la
 operación & \textbf{173} \\
-\textbf{Total} & & \textbf{4.215} \\
+\textbf{Total} & & \textbf{4.736} \\
 \end{longtable}
 }
 
@@ -3513,19 +3544,18 @@ Depreciaciones}\label{amortizaciones-y-depreciaciones}
 
 Como no se adquieren activos fijos, no hay depreciaciones. Los activos
 diferidos de la etapa preoperativa (ver 8.3) se amortizan por el método
-de línea recta en tres años, la vida útil estimada del software antes de
-que requiera una reescritura significativa, que coincide con el
-horizonte del plan.
+de línea recta en cinco años, el horizonte del plan. La vida útil es una
+convención contable para distribuir el costo del activo: el software no
+deja de funcionar al cabo de ese plazo, porque el fundador lo mantiene y
+lo sigue desarrollando durante la operación (ver 8.7).
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.2913}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1359}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.0680}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1165}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1165}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1165}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1068}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4125}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0875}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1375}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Activo
@@ -3534,11 +3564,7 @@ Valor de origen (USD)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Vida útil
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Año 1
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Año 2
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Año 3
+Años 1 a 5, por año
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Valor residual
 \end{minipage} \\
@@ -3546,11 +3572,10 @@ Valor residual
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Desarrollo del software, infraestructura e IA preoperativos & 4.019 & 3
-años & 1.340 & 1.340 & 1.340 & 0 \\
-Registro de la marca & 23 & 3 años & 8 & 8 & 8 & 0 \\
-\textbf{Total} & \textbf{4.042} & & \textbf{1.347} & \textbf{1.347} &
-\textbf{1.347} & \textbf{0} \\
+Desarrollo del software, infraestructura e IA preoperativos & 4.540 & 5
+años & 908 & 0 \\
+Registro de la marca & 23 & 5 años & 5 & 0 \\
+\textbf{Total} & \textbf{4.563} & & \textbf{913} & \textbf{0} \\
 \end{longtable}
 }
 
@@ -3577,8 +3602,8 @@ con los aportes previsionales y de obra social en una cuota mensual
 declaración jurada ni se ingresan anticipos.
 
 La categoría se determina por los ingresos brutos de los últimos doce
-meses. Los ingresos máximos del horizonte, de alrededor de USD 2.298 en
-el año 3 (unos \$3,5 millones), quedan muy por debajo del tope de la
+meses. Los ingresos máximos del horizonte, de alrededor de USD 4.096 en
+el año 5 (unos \$6,3 millones), quedan muy por debajo del tope de la
 categoría A, de \$12.009.410,45 anuales
 (\citeproc{ref-calcularsueldo2026monotributo}{Calcular Sueldo, 2026}),
 por lo que el emprendimiento permanece en esa categoría durante todo el
@@ -3664,8 +3689,8 @@ y hasta \$9.616.758 en el del DReI
 montos se suponen constantes en dólares.
 
 Por tratarse de montos fijos, su peso sobre las ventas disminuye a
-medida que crecen: equivalen al 53\% de los ingresos del año 1 y al 10\%
-de los del año 3.
+medida que crecen: equivalen al 53\% de los ingresos del año 1 y al 6\%
+de los del año 5.
 
 \subsection*{8.7 Remuneraciones y cargas
 sociales}\label{remuneraciones-y-cargas-sociales}
@@ -3678,29 +3703,51 @@ la cuota del monotributo (ver 8.5).
 
 El fundador no cobra un sueldo, pero su tiempo de trabajo se
 \textbf{valoriza como costo de oportunidad}, para que el plan refleje el
-costo real del proyecto. Se tomó una dedicación de 10 horas semanales a
-un valor de USD 10 por hora, estimado por el autor.
+costo real del proyecto.
+
+\textbf{Valor hora.} Se tomó la mediana del sueldo bruto mensual de un
+desarrollador semi senior que cobra en pesos según la encuesta de
+sueldos de Sysarmy 2026.1, de \$2.501.629 con datos de enero de 2026
+(\citeproc{ref-sysarmy2026sueldos}{Sysarmy, 2026}). Se ajustó por la
+inflación de enero a octubre de 2026, de 22,7\% (2,9\% en enero y 26,3\%
+acumulado hasta octubre)
+(\citeproc{ref-chequeado2026inflacionoctubre}{Chequeado, 2026};
+\citeproc{ref-infobae2026inflacionenero}{Infobae, 2026}), con lo que
+llega a \$3.070.513, y se dividió por 173,3 horas mensuales (40 horas
+por semana): \$17.714 por hora, o \textbf{USD 11,50} al tipo de cambio
+de \$1.540 (ver 8.2). No incluye el aguinaldo.
+
+\textbf{Dedicación.} En la etapa preoperativa, el fundador dedica 10
+horas por semana, unas 347 horas en total, para completar el producto y
+realizar las pruebas Alpha y Beta; la versión Alpha requiere unas 120 de
+esas horas. En la operación, la dedicación baja a 4,5 horas por semana,
+para el soporte, el mantenimiento, el desarrollo continuo y la
+comunicación.
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5278}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.4583}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3611}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3056}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3056}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Concepto
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Valor
+Etapa preoperativa
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Operación (años 1 a 5)
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Dedicación & 10 horas por semana (≈43,3 horas por mes) \\
-Valor hora & USD 10 \\
-Valor mensual & USD 433 \\
-Valor anual & USD 5.200 \\
-Etapa preoperativa (8 meses) & USD 3.467, incluidos en la inversión
-(8.3) \\
+Dedicación & 10 horas por semana (≈43,3 por mes) & 4,5 horas por semana
+(19,5 por mes) \\
+Horas totales & ≈347 (8 meses) & 1.170 (60 meses) \\
+Valor hora & USD 11,50 & USD 11,50 \\
+Valor mensual & USD 498 & USD 224 \\
+Total & USD 3.988, incluidos en la inversión (8.3) & USD 2.692 por
+año \\
 \end{longtable}
 }
 
@@ -3714,17 +3761,19 @@ resultados sin este costo.
 
 El flujo de fondos integra los ingresos (8.1), los egresos (8.2), la
 inversión (8.3) y los impuestos (8.5 y 8.6). El año 0 corresponde a la
-etapa preoperativa (octubre de 2026 a mayo de 2027) y los años 1 a 3, al
-período de junio de 2027 a mayo de 2030. Los importes están en dólares y
+etapa preoperativa (octubre de 2026 a mayo de 2027) y los años 1 a 5, al
+período de junio de 2027 a mayo de 2032. Los importes están en dólares y
 pueden no sumar exactamente por redondeo.
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4554}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1287}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1287}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1287}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1287}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.3197}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1066}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1066}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1066}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1066}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1066}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1066}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Concepto
@@ -3736,30 +3785,40 @@ Año 1
 Año 2
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Año 3
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Año 4
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Año 5
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Ingresos por suscripciones & 0 & 442 & 1.389 & 2.298 \\
-Comisión de Mercado Pago & & −34 & −108 & −178 \\
-IA por uso de suscriptores y gratuitos & & −206 & −536 & −896 \\
-IA de la prueba gratuita & & −63 & −86 & −86 \\
-WhatsApp de suscriptores y usuarios en prueba & & −12 & −33 & −179 \\
-Servidor dedicado & & −436 & −436 & −436 \\
-Copias de seguridad & & −102 & −102 & −102 \\
-Plan de IA para desarrollo y pruebas & & −290 & −290 & −290 \\
-Asesoramiento contable & & −90 & & \\
-Monotributo & & −386 & −386 & −386 \\
-Ingresos brutos y DReI & & −235 & −235 & −235 \\
-Tiempo del fundador (imputado) & & −5.200 & −5.200 & −5.200 \\
-Inversión en activos diferidos & −4.042 & & & \\
-Capital de trabajo & −173 & & & 173 \\
-\textbf{Flujo neto} & \textbf{−4.215} & \textbf{−6.612} &
-\textbf{−6.022} & \textbf{−5.517} \\
-Flujo acumulado & −4.215 & −10.827 & −16.849 & −22.367 \\
-Factor de actualización (19,04\%) & 1,000 & 0,840 & 0,706 & 0,593 \\
-Valor actual & −4.215 & −5.554 & −4.250 & −3.271 \\
+Ingresos por suscripciones & 0 & 442 & 1.389 & 2.298 & 3.187 & 4.096 \\
+Comisión de Mercado Pago & & −34 & −108 & −178 & −248 & −318 \\
+IA por uso de suscriptores y gratuitos & & −206 & −536 & −896 & −1.254 &
+−1.615 \\
+IA de la prueba gratuita & & −63 & −86 & −86 & −86 & −86 \\
+WhatsApp de suscriptores y usuarios en prueba & & −12 & −33 & −179 &
+−359 & −543 \\
+Servidor dedicado & & −436 & −436 & −436 & −436 & −436 \\
+Copias de seguridad & & −102 & −102 & −102 & −102 & −102 \\
+Plan de IA para desarrollo y pruebas & & −290 & −290 & −290 & −290 &
+−290 \\
+Asesoramiento contable & & −90 & & & & \\
+Monotributo & & −386 & −386 & −386 & −386 & −386 \\
+Ingresos brutos y DReI & & −235 & −235 & −235 & −235 & −235 \\
+Tiempo del fundador (imputado) & & −2.692 & −2.692 & −2.692 & −2.692 &
+−2.692 \\
+Inversión en activos diferidos & −4.563 & & & & & \\
+Capital de trabajo & −173 & & & & & 173 \\
+\textbf{Flujo neto} & \textbf{−4.736} & \textbf{−4.104} &
+\textbf{−3.514} & \textbf{−3.182} & \textbf{−2.900} & \textbf{−2.434} \\
+Flujo acumulado & −4.736 & −8.840 & −12.354 & −15.536 & −18.436 &
+−20.869 \\
+Factor de actualización (19,04\%) & 1,000 & 0,840 & 0,706 & 0,593 &
+0,498 & 0,418 \\
+Valor actual & −4.736 & −3.447 & −2.480 & −1.886 & −1.444 & −1.018 \\
 \end{longtable}
 }
 
@@ -3804,7 +3863,10 @@ referencia, el riesgo país medido por el índice de JP Morgan alcanzó los
 Inversión}\label{evaluaciuxf3n-de-la-inversiuxf3n}
 \addcontentsline{toc}{subsection}{8.9 Evaluación de la Inversión}
 
-\textbf{Resultados.}
+\textbf{Resultados.} El horizonte es de cinco años de operación, de
+junio de 2027 a mayo de 2032 (ver 8.8). Como el tiempo del fundador no
+es un desembolso de dinero, los indicadores se presentan con y sin ese
+costo:
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -3823,22 +3885,25 @@ Sin el tiempo del fundador
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Valor actual neto (VAN) al 19,04\% & USD −17.290 & USD −2.703 \\
+Valor actual neto (VAN) al 19,04\% & USD −15.012 & USD −2.801 \\
 Tasa interna de retorno (TIR) & No existe: todos los flujos son
-negativos & No existe: todos los flujos son negativos \\
+negativos & −60,0\%: solo el flujo del año 5 es positivo \\
 Período de repago & No se recupera la inversión en el horizonte & No se
-recupera \\
+recuperan los aportes en el horizonte \\
 \end{longtable}
 }
 
-La diferencia entre los dos VAN, de USD 14.587, es el tiempo del
+La diferencia entre los dos VAN, de USD 12.211, es el tiempo del
 fundador valorizado a su costo de oportunidad (ver 8.7): no es un
 desembolso de dinero, sino lo que el fundador deja de ganar por
-dedicarle 10 horas por semana al proyecto, y explica el 84\% del VAN
-negativo. Sin ese costo, los flujos netos son de USD −748 en el año 0 y
-de −1.412, −822 y −317 en los años 1 a 3: el déficit se reduce año a
-año. En total, el fundador debe aportar unos USD 3.300 en efectivo a lo
-largo de los tres años y ocho meses, unos USD 75 por mes.
+dedicarle unas 1.520 horas al proyecto en todo el horizonte, y explica
+el 81\% del VAN negativo. Sin ese costo, los flujos netos son de USD
+−748 en el año 0 y de −1.412, −822, −490, −208 y 258 en los años 1 a 5:
+el déficit se reduce año a año y el del año 5 es el primer flujo
+positivo (USD 85 sin la recuperación del capital de trabajo). Los
+aportes de caja acumulados del fundador llegan a su máximo, de USD
+3.681, al cierre del año 4: unos USD 66 por mes durante cuatro años y
+ocho meses.
 
 \textbf{Punto de equilibrio.} El análisis se hace por suscriptor, porque
 cada suscriptor viene acompañado de unos cinco usuarios gratuitos
@@ -3874,16 +3939,17 @@ mensajes sin cargo del mes, el margen es de USD 5,08. Los usuarios en
 prueba usan unas 225 respuestas de ese cupo, por lo que se agota con
 unos 13 suscriptores; a partir de ahí, el margen es de USD 3,20. Como el
 margen es positivo, cada nuevo suscriptor mejora el resultado. Los
-costos que hay que cubrir son los fijos, de USD 121 por mes (USD 554 si
+costos que hay que cubrir son los fijos, de USD 121 por mes (USD 345 si
 se incluye el tiempo del fundador), más unos USD 15 por mes de la prueba
 gratuita de los usuarios nuevos.
 
 El \textbf{punto de equilibrio de caja se alcanza con 33 suscriptores},
 unos 660 usuarios registrados con la conversión del 5\%, y el que
-incluye el tiempo del fundador, con 169 suscriptores (unos 3.380
+incluye el tiempo del fundador, con 103 suscriptores (unos 2.060
 registrados). Con el crecimiento previsto de 150 registrados por año, el
-equilibrio de caja llegaría durante el quinto año de operación, después
-del horizonte del plan.
+equilibrio de caja llega durante el quinto año de operación, que cierra
+con 38 suscriptores; el que incluye el tiempo del fundador no se alcanza
+en el horizonte.
 
 La siguiente tabla muestra el precio mensual que haría falta para cubrir
 todos los costos con distintas cantidades de suscriptores:
@@ -3905,38 +3971,41 @@ Precio de equilibrio con el tiempo del fundador
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-8 (cierre del año 1) & USD 21,87 & USD 80,60 \\
-23 (cierre del año 3) & USD 11,43 & USD 31,85 \\
-50 & USD 8,78 & USD 18,17 \\
-100 & USD 7,65 & USD 12,35 \\
+8 (cierre del año 1) & USD 21,87 & USD 52,27 \\
+38 (cierre del año 5) & USD 9,49 & USD 15,89 \\
+50 & USD 8,78 & USD 13,64 \\
+100 & USD 7,65 & USD 10,08 \\
 \end{longtable}
 }
 
 \textbf{Interpretación.} Con los supuestos del caso base, el proyecto
-\textbf{no es rentable} en el horizonte de tres años: el VAN es negativo
-con y sin el tiempo del fundador, y la inversión no se recupera. El
-resultado tiene dos componentes de distinta naturaleza:
+\textbf{no es rentable} en el horizonte de cinco años: el VAN es
+negativo con y sin el tiempo del fundador, y la inversión no se
+recupera. El resultado tiene dos componentes de distinta naturaleza:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \textbf{El tiempo del fundador}, que explica el 84\% del VAN negativo.
+  \textbf{El tiempo del fundador}, que explica el 81\% del VAN negativo.
   Es un costo de oportunidad, no una salida de dinero.
 \item
   \textbf{La escala}, que explica el resto. El margen por suscriptor es
-  positivo, por lo que el crecimiento mejora el resultado; pero con 23
-  suscriptores al cierre del año 3 los ingresos todavía no cubren los
-  costos fijos de caja, de unos USD 1.450 por año.
+  positivo, por lo que el crecimiento mejora el resultado: los flujos de
+  caja mejoran año a año y se vuelven positivos en el año 5, cuando se
+  supera el equilibrio de 33 suscriptores, pero demasiado tarde para
+  compensar los déficits de los primeros años.
 \end{enumerate}
 
-El resultado es coherente con la etapa del producto: los tres años del
-horizonte son una etapa de validación con un grupo reducido de usuarios
-(ver 6.2). En efectivo, validar la propuesta cuesta unos USD 75 por mes,
-con una pérdida máxima acotada (ver 8.12), y el negocio llega al
-equilibrio de caja si alcanza los 33 suscriptores. El análisis de
-escenarios (8.10) y el plan de contingencia (8.11) evalúan qué pasa si
-la demanda o los costos se apartan de lo previsto.
+El resultado es coherente con la etapa del producto: los primeros años
+son una etapa de validación con un grupo reducido de usuarios (ver 6.2).
+En efectivo, validar la propuesta cuesta unos USD 66 por mes, con una
+pérdida máxima acotada (ver 8.12). Con las medidas del plan de
+contingencia (8.11), los flujos sin el tiempo del fundador son positivos
+desde el año 3, los aportes se recuperan en el año 5 y el VAN sin ese
+costo mejora a USD −787. El análisis de escenarios (8.10) y el plan de
+contingencia (8.11) evalúan qué pasa si la demanda o los costos se
+apartan de lo previsto.
 
 \subsection*{8.10 Escenarios de Riesgo}\label{escenarios-de-riesgo}
 \addcontentsline{toc}{subsection}{8.10 Escenarios de Riesgo}
@@ -3975,9 +4044,9 @@ pesimistas.
 \begin{minipage}[b]{\linewidth}\raggedright
 Escenario
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Registrados / suscriptores al cierre del año 3
+Registrados / suscriptores al cierre del año 5
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Ingresos de los 3 años
+Ingresos de los 5 años
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 VAN
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -3989,31 +4058,36 @@ Margen por suscriptor
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Optimista & 800 / 56 & 9.217 & −16.043 & −1.456 & 3,91 \\
-Base & 450 / 23 & 4.128 & −17.290 & −2.703 & 3,20 \\
-Pesimista 1: baja demanda & 300 / 6 & 1.173 & −18.383 & −3.796 &
+Optimista & 1.400 / 98 & 27.919 & −11.648 & 563 & 3,91 \\
+Base & 750 / 38 & 11.411 & −15.012 & −2.801 & 3,20 \\
+Pesimista 1: baja demanda & 500 / 11 & 3.211 & −17.258 & −5.048 &
 −0,27 \\
-Pesimista 2: costos y precio & 450 / 23 & 3.302 & −21.551 & −6.964 &
+Pesimista 2: costos y precio & 750 / 38 & 9.128 & −23.182 & −10.971 &
 −6,63 \\
 \end{longtable}
 }
 
-Los importes están en dólares.
+Los importes están en dólares; el margen, por mes.
 
-Con el tiempo del fundador, en ningún escenario existe la TIR ni se
-recupera la inversión. Sin él, solo el optimista tiene una TIR, de
-−32,7\%, porque el flujo del año 3 ya es positivo (USD 975).
+Con el tiempo del fundador, en ningún escenario se recupera la
+inversión; solo el optimista tiene un flujo positivo, en el año 5, con
+una TIR de −81,5\%. Sin él, el \textbf{optimista} es rentable: su VAN es
+de USD 563 y su TIR, de 27,4\%, superior a la tasa de corte, con flujos
+de caja positivos desde el año 3 y los aportes recuperados en el año 4.
+En el caso base, la TIR sin el tiempo del fundador es de −60,0\%, y en
+los pesimistas no existe.
 
 Como el margen por suscriptor del caso base es positivo, el orden de los
-escenarios es el esperado: el \textbf{optimista} mejora el resultado y
-los pesimistas lo empeoran. En el \textbf{pesimista 1}, el margen por
+escenarios es el esperado: el optimista mejora el resultado y los
+pesimistas lo empeoran. En el \textbf{pesimista 1}, el margen por
 suscriptor se vuelve negativo: con una conversión del 2,1\%, cada
 suscriptor viene acompañado de unos trece usuarios gratuitos activos,
 cuyo asistente de Telegram cuesta más de lo que deja el suscriptor. Aun
-así, su VAN es solo USD 1.093 peor que el del caso base, porque con
-menos usuarios también hay menos costos variables. El \textbf{pesimista
-2} es el de mayor impacto: con la IA al triple y el precio un 20\% más
-bajo en dólares, cada suscriptor pierde USD 6,63 por mes.
+así, su VAN es USD 2.246 peor que el del caso base, porque con menos
+usuarios también hay menos costos variables. El \textbf{pesimista 2} es
+el de mayor impacto: con la IA al triple y el precio un 20\% más bajo en
+dólares, cada suscriptor pierde USD 6,63 por mes, y el déficit crece año
+a año.
 
 La conclusión es que \textbf{el proyecto es más sensible a los costos
 por usuario que a la demanda}: un aumento del costo de la IA o una
@@ -4128,50 +4202,55 @@ Con las cuatro medidas aplicadas desde el lanzamiento:
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4235}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1529}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1294}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1294}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1294}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4167}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1548}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1310}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1310}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1310}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Escenario con contingencia
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Margen por suscriptor (USD)
+Margen por suscriptor
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Ingresos de los 3 años (USD)
+VAN
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-VAN (USD)
+VAN sin el tiempo del fundador
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-VAN sin el tiempo del fundador (USD)
+TIR sin el tiempo del fundador
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Optimista & 6,50 & 9.217 & −14.097 & 490 \\
-Base & 6,14 & 4.128 & −16.333 & −1.746 \\
-Pesimista 1: baja demanda & 4,41 & 1.173 & −17.949 & −3.362 \\
-Pesimista 2: costos y precio & 0,90 & 3.302 & −19.111 & −4.524 \\
+Optimista & 6,50 & −7.363 & 4.848 & 76,4\% \\
+Base & 6,14 & −12.998 & −787 & 5,0\% \\
+Pesimista 1: baja demanda & 4,41 & −16.369 & −4.158 & No existe \\
+Pesimista 2: costos y precio & 0,90 & −18.070 & −5.860 & No existe \\
 \end{longtable}
 }
+
+Los importes están en dólares; el margen, por mes.
 
 Las medidas vuelven positivo el margen por suscriptor en los dos
 escenarios pesimistas, por lo que en todos los escenarios el crecimiento
 vuelve a mejorar el resultado. En el caso base, el punto de equilibrio
 de caja baja de 33 a 16 suscriptores (unos 320 usuarios registrados), y
-el que incluye el tiempo del fundador, de 169 a 86 suscriptores (unos
-1.720 registrados). En el escenario optimista con contingencia, el VAN
-sin el tiempo del fundador es positivo, con flujos de caja positivos
-desde el año 2.
+el que incluye el tiempo del fundador, de 103 a 52 suscriptores (unos
+1.040 registrados). En el caso base con contingencia, los flujos sin el
+tiempo del fundador son positivos desde el año 3 (USD 245, 803 y 1.895
+en los años 3 a 5) y los aportes de caja se recuperan en el año 5,
+aunque la TIR, de 5,0\%, es inferior a la tasa de corte. En el escenario
+optimista con contingencia, el VAN sin el tiempo del fundador es de USD
+4.848, con flujos de caja positivos desde el año 2 y los aportes
+recuperados en el año 3.
 
 Las medidas 2 y 4 son las de mayor efecto, pero afectan la experiencia
 del usuario, y la medida 1 inmoviliza fondos durante un mes; por eso se
 aplican cuando se activa alguno de los indicadores y no desde el
 lanzamiento. No alcanzan para que el VAN con el tiempo del fundador sea
-positivo en el horizonte de tres años. Si al cabo del horizonte la
-escala no permite acercarse al equilibrio, se activa el plan de salida
-(8.12).
+positivo en el horizonte. Si al cabo del horizonte la escala no permite
+acercarse al equilibrio, se activa el plan de salida (8.12).
 
 \subsection*{8.12 Plan de Salida}\label{plan-de-salida}
 \addcontentsline{toc}{subsection}{8.12 Plan de Salida}
@@ -4385,11 +4464,11 @@ Mercado alcanzable & Personas de ese rango que usan internet: 96,5\% en
 el grupo de 18 a 29 años (\citeproc{ref-indec2025tic}{Instituto Nacional
 de Estadística y Censos, 2025}) & ≈300.000 \\
 Meta del primer año & Usuarios registrados (ver 6.1) & 150 \\
-Meta al cierre del año 3 & Usuarios registrados (ver 8.1) & 450 \\
+Meta al cierre del año 5 & Usuarios registrados (ver 8.1) & 750 \\
 \end{longtable}
 }
 
-Las metas del horizonte representan menos del 0,2\% del mercado
+Las metas del horizonte representan menos del 0,3\% del mercado
 alcanzable, por lo que el tamaño del mercado no es una restricción. El
 límite está en la capacidad de captar usuarios con comunicación orgánica
 y en la conversión al plan pago.
@@ -4489,7 +4568,7 @@ Cómo se resuelve
 Facturación & Emisión de facturas electrónicas tipo C, como corresponde
 al monotributo, a través de los servicios de ARCA. Al principio se
 emiten de forma manual, lo que es manejable con la cantidad de
-suscriptores prevista (23 al cierre del año 3, ver 8.1); a medida que
+suscriptores prevista (38 al cierre del año 5, ver 8.1); a medida que
 crezca la base, la emisión se automatizará con una herramienta de
 facturación \\
 Cobros & Suscripciones de Mercado Pago con débito automático; el dinero
@@ -4500,7 +4579,8 @@ Impuestos & Pago mensual de la cuota del monotributo, del régimen
 simplificado de Ingresos Brutos de Santa Fe y del DReI de Rosario;
 recategorizaciones semestrales (ver 8.5 y 8.6) \\
 Contabilidad y asesoramiento impositivo & Contador externo, por un
-honorario mensual (ver 8.2) \\
+honorario mensual durante los dos primeros meses de operación; después,
+el fundador (ver 8.2) \\
 Atención a los usuarios & El fundador responde las consultas por correo
 electrónico y por el propio asistente \\
 Control de gestión & Revisión trimestral de los indicadores comerciales
@@ -25568,6 +25648,11 @@ Chanchito. (s.~f.). Las mejores apps para controlar gastos en 2026.
 Recuperado 5 de octubre de 2026, de
 \url{https://www.chanchito.app/blog/app-para-controlar-gastos}
 
+\bibitem[\citeproctext]{ref-chequeado2026inflacionoctubre}
+Chequeado. (2026, noviembre). La inflación de octubre de 2026 fue del
+2,2\%, el valor más alto en 6 meses. \emph{Chequeado}. Recuperado de
+\url{https://chequeado.com/el-explicador/la-inflacion-de-octubre-de-2026-fue-del-22-el-valor-mas-alto-en-6-meses/}
+
 \bibitem[\citeproctext]{ref-contadoresenred2026iibb}
 Contadores en Red. (2026, julio 27). Santa Fe: API actualiza las escalas
 del Régimen Simplificado de Ingresos Brutos. \emph{Contadores en Red}.
@@ -25665,6 +25750,11 @@ Giménez, J. (2026b, enero 13). La inflación se aceleró en diciembre,
 pero 2025 cerró con el valor más bajo en 8 años. \emph{Chequeado}.
 Recuperado de
 \url{https://chequeado.com/nota/la-inflacion-se-acelero-en-diciembre-pero-2025-cerro-con-el-valor-mas-bajo-en-8-anos}
+
+\bibitem[\citeproctext]{ref-infobae2026inflacionenero}
+Infobae. (2026, febrero 10). La inflación de enero fue de 2,9\% y
+acumuló 32,4\% en los últimos doce meses. \emph{Infobae}. Recuperado de
+\url{https://www.infobae.com/economia/2026/02/10/la-inflacion-de-enero-fue-de-29-y-acumulo-324-en-los-ultimos-doce-meses/}
 
 \bibitem[\citeproctext]{ref-indec2025tic}
 Instituto Nacional de Estadística y Censos. (2025). \emph{Acceso y uso
@@ -25841,6 +25931,12 @@ Saporosi, G. (2013). \emph{Clínica empresaria}. Buenos Aires: Macchi.
 Statista. (2025). \emph{Most popular social media platforms in Argentina
 as of 2nd quarter 2025, by usage reach} {[}Gráfico{]}. Recuperado de
 \url{https://www.statista.com/statistics/284401/argentina-social-network-penetration/}
+
+\bibitem[\citeproctext]{ref-sysarmy2026sueldos}
+Sysarmy. (2026, marzo 6). Resultados de la Encuesta de sueldos 2026.1.
+Recuperado 16 de diciembre de 2026, de El blog de quienes dan soporte
+website:
+\url{https://sysarmy.com/blog/posts/resultados-de-la-encuesta-de-sueldos-2026-1/}
 
 \bibitem[\citeproctext]{ref-szlak2025}
 Szlak, G. (2025, junio 3). Novedades legislativas en Argentina sobre

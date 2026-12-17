@@ -79,6 +79,33 @@ references:
   collection-title: Informes técnicos
   URL: https://www.indec.gob.ar/uploads/informesdeprensa/ipc_10_268C45A9444C.pdf
 
+- id: sysarmy2026sueldos
+  type: post-weblog
+  author: [{literal: Sysarmy}]
+  issued: {date-parts: [[2026, 3, 6]]}
+  title: Resultados de la Encuesta de sueldos 2026.1
+  container-title: El blog de quienes dan soporte
+  URL: https://sysarmy.com/blog/posts/resultados-de-la-encuesta-de-sueldos-2026-1/
+  accessed: {date-parts: [[2026, 12, 16]]}
+
+- id: infobae2026inflacionenero
+  type: article-newspaper
+  author: [{literal: Infobae}]
+  issued: {date-parts: [[2026, 2, 10]]}
+  title: La inflación de enero fue de 2,9% y acumuló 32,4% en los últimos doce meses
+  container-title: Infobae
+  URL: https://www.infobae.com/economia/2026/02/10/la-inflacion-de-enero-fue-de-29-y-acumulo-324-en-los-ultimos-doce-meses/
+  accessed: {date-parts: [[2026, 12, 16]]}
+
+- id: chequeado2026inflacionoctubre
+  type: article-newspaper
+  author: [{literal: Chequeado}]
+  issued: {date-parts: [[2026, 11]]}
+  title: La inflación de octubre de 2026 fue del 2,2%, el valor más alto en 6 meses
+  container-title: Chequeado
+  URL: https://chequeado.com/el-explicador/la-inflacion-de-octubre-de-2026-fue-del-22-el-valor-mas-alto-en-6-meses/
+  accessed: {date-parts: [[2026, 12, 16]]}
+
 - id: gimenez2025inflacion
   type: article-newspaper
   author: [{family: Giménez, given: José}]
